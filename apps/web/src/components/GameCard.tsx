@@ -1,0 +1,80 @@
+import type { CSSProperties } from 'react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import type { GameWithPrice } from '@cardradar/shared';
+import { mediaUrl } from '../api';
+import { accentForSlug, cx, genreLabel, yearOf } from '../utils';
+import { McScore } from './McScore';
+import { PriceSticker } from './PriceSticker';
+
+interface GameCardProps {
+  game: GameWithPrice;
+  priority?: boolean;
+  showLowest?: boolean;
+}
+
+export function GameCard({ game, priority = false, showLowest = false }: GameCardProps) {
+  const accent = accentForSlug(game.slug);
+  const coverSmall = mediaUrl(game.media.coverSmall ?? game.media.cover);
+  const cover = mediaUrl(game.media.cover);
+  const price = game.price;
+  const isLowest =
+    price?.finalPrice != null &&
+    price.lowestFinal != null &&
+    price.finalPrice <= price.lowestFinal + 0.005 &&
+    Boolean(price.lowestAt && price.observedAt && price.lowestAt < price.observedAt);
+  return (
+    <Link
+      to={`/games/${game.slug}`}
+      className="game-card"
+      style={{ '--card-accent': accent } as CSSProperties}
+      aria-label={`查看 ${game.titleZh} 详情`}
+    >
+      <div className="game-card-art">
+        {coverSmall ? (
+          <img
+            src={coverSmall}
+            srcSet={cover ? `${coverSmall} 380w, ${cover} 600w` : undefined}
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 240px"
+            alt={`${game.titleZh} 封面`}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            decoding="async"
+          />
+        ) : (
+          <div className="cover-fallback">{game.titleZh}</div>
+        )}
+        <div className="game-card-art-top">
+          <McScore score={game.metacritic?.score} size="sm" />
+          {game.featured && (
+            <span className="mini-flag">
+              <Sparkles size={11} /> 精选
+            </span>
+          )}
+        </div>
+        <div className="game-card-art-bottom">
+          {isLowest && showLowest && price?.lowestFinal != null && (
+            <span className="lowest-flag">收录以来最低</span>
+          )}
+          <PriceSticker price={price} size="sm" emptyLabel="待采集" />
+        </div>
+      </div>
+      <div className="game-card-body">
+        <div className="game-card-meta">
+          <span className={cx('platform-pill', game.platform === 'switch2' && 'is-switch2')}>
+            {game.platform === 'switch2' ? 'Switch 2' : 'Switch'}
+          </span>
+          {game.releaseDate && <span>{yearOf(game.releaseDate)}</span>}
+          {game.genres?.[0] && <span>{genreLabel(game.genres[0])}</span>}
+        </div>
+        <h3>{game.titleZh}</h3>
+        <div className="game-card-foot">
+          <span className="game-card-original">{game.titleOriginal}</span>
+          <span className="game-card-arrow" aria-hidden="true">
+            <ArrowUpRight size={15} />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}

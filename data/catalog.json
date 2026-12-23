@@ -1,0 +1,1353 @@
+{
+  "fetchedAt": "2026-12-23T14:42:44.356Z",
+  "games": [
+    {
+      "id": "0100F2C0115B6000",
+      "slug": "zelda-tears-of-the-kingdom",
+      "titleZh": "塞尔达传说 王国之泪",
+      "titleOriginal": "The Legend of Zelda: Tears of the Kingdom",
+      "aliases": [
+        "The Legend of Zelda: Tears of the Kingdom",
+        "The Legend of Zelda™: Tears of the Kingdom"
+      ],
+      "platform": "switch",
+      "releaseDate": "2023-05-12",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Adventure",
+        "Action",
+        "RPG"
+      ],
+      "descriptionZh": "林克在漂浮于海拉鲁天空的岛屿与大地之间展开冒险，运用究极手等新能力组装、改变世界，揭开王国覆灭之谜。",
+      "descriptionOriginal": "An epic adventure across the land and skies of Hyrule awaits in The Legend of Zelda™: Tears of the Kingdom for Nintendo Switch™. The adventure is yours to create in a world fueled by your imagination.\n\nIn this sequel to The Legend of Zelda: Breath of the Wild, you’ll decide your own path through the sprawling landscapes of Hyrule and the mysterious islands floating in the vast skies above. Can you harness the power of Link’s new abilities to fight back against the malevolent forces that threaten the kingdom?\n\nNintendo Switch Online members can buy a pair of Nintendo Switch Game Vouchers and redeem each one for any game in the voucher catalog—including The Legend of Zelda: Tears of the Kingdom.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/zelda-tears-of-the-kingdom-cover.webp",
+        "coverSmall": "/media/zelda-tears-of-the-kingdom-cover-small.webp",
+        "banner": "/media/zelda-tears-of-the-kingdom-banner.webp",
+        "icon": "/media/zelda-tears-of-the-kingdom-icon.webp",
+        "screenshots": [
+          "/media/zelda-tears-of-the-kingdom-screen-1.webp",
+          "/media/zelda-tears-of-the-kingdom-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=uHGShqcAHlQ",
+      "trailerTitle": "The Legend of Zelda: Tears of the Kingdom – Official Trailer #3",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=The%20Legend%20of%20Zelda%3A%20Tears%20of%20the%20Kingdom",
+      "metacritic": {
+        "score": 96,
+        "url": "https://www.metacritic.com/game/the-legend-of-zelda-tears-of-the-kingdom/",
+        "reviewCount": 156,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.321Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100F2C0115B6000",
+      "nsuId": "70010000063714",
+      "featured": true,
+      "tracked": true
+    },
+    {
+      "id": "01007EF00011E000",
+      "slug": "zelda-breath-of-the-wild",
+      "titleZh": "塞尔达传说 旷野之息",
+      "titleOriginal": "The Legend of Zelda: Breath of the Wild",
+      "aliases": [
+        "The Legend of Zelda: Breath of the Wild",
+        "The Legend of Zelda™: Breath of the Wild"
+      ],
+      "platform": "switch",
+      "releaseDate": "2017-03-03",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Adventure",
+        "Action",
+        "RPG",
+        "Other"
+      ],
+      "descriptionZh": "在海拉鲁的广袤大地上自由探索、攀爬、解谜与战斗，用想象力跨越任何关卡，开启开放世界冒险。",
+      "descriptionOriginal": "Forget everything you know about The Legend of Zelda games. Step into a world of discovery, exploration, and adventure in The Legend of Zelda: Breath of the Wild, a boundary-breaking new game in the acclaimed series. Travel across vast fields, through forests, and to mountain peaks as you discover what has become of the kingdom of Hyrule in this stunning Open-Air Adventure. Now on Nintendo Switch, your journey is freer and more open than ever. Take your system anywhere, and adventure as Link any way you like.\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/zelda-breath-of-the-wild-cover.webp",
+        "coverSmall": "/media/zelda-breath-of-the-wild-cover-small.webp",
+        "banner": "/media/zelda-breath-of-the-wild-banner.webp",
+        "icon": "/media/zelda-breath-of-the-wild-icon.webp",
+        "screenshots": [
+          "/media/zelda-breath-of-the-wild-screen-1.webp",
+          "/media/zelda-breath-of-the-wild-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=1rPxiXXxftE",
+      "trailerTitle": "The Legend of Zelda: Breath of the Wild - Official Game Trailer - Nintendo E3 2016",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=The%20Legend%20of%20Zelda%3A%20Breath%20of%20the%20Wild",
+      "metacritic": {
+        "score": 97,
+        "url": "https://www.metacritic.com/game/the-legend-of-zelda-breath-of-the-wild/",
+        "reviewCount": 117,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.321Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01007EF00011E000",
+      "nsuId": "70010000000025",
+      "featured": true,
+      "tracked": true
+    },
+    {
+      "id": "0100000000010000",
+      "slug": "super-mario-odyssey",
+      "titleZh": "超级马力欧 奥德赛",
+      "titleOriginal": "Super Mario Odyssey",
+      "aliases": [
+        "Super Mario Odyssey",
+        "Super Mario Odyssey™"
+      ],
+      "platform": "switch",
+      "releaseDate": "2017-10-27",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "descriptionZh": "马力欧与凯皮环游世界，附身各种物体与敌人，收集力量之月，营救碧姬公主。",
+      "descriptionOriginal": "Explore incredible places far from the Mushroom Kingdom as you join Mario and his new ally Cappy on a massive, globe-trotting 3D adventure. Use amazing new abilities—like the power to capture and control objects, animals, and enemies—to collect Power Moons so you can power up the Odyssey airship and save Princess Peach from Bowser’s wedding plans!\n\nThanks to heroic, hat-shaped Cappy, Mario’s got new moves that’ll make you rethink his traditional run-and-jump gameplay—like cap jump, cap throw, and capture. Use captured cohorts such as enemies, objects, and animals to progress through the game and uncover loads of hidden collectibles. And if you feel like playing with a friend, just pass them a Joy-Con™ controller! Player 1 controls Mario while Player 2 controls Cappy. This sandbox-style 3D Mario adventure—the first since 1996’s beloved Super Mario 64™ and 2002’s Nintendo GameCube™ classic Super Mario Sunshine™—is packed with secrets and surprises, plus exciting new kingdoms to explore.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/super-mario-odyssey-cover.webp",
+        "coverSmall": "/media/super-mario-odyssey-cover-small.webp",
+        "banner": "/media/super-mario-odyssey-banner.webp",
+        "icon": "/media/super-mario-odyssey-icon.webp",
+        "screenshots": [
+          "/media/super-mario-odyssey-screen-1.webp",
+          "/media/super-mario-odyssey-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=wGQHQc_3ycE",
+      "trailerTitle": "Super Mario Odyssey - Game Trailer - Nintendo E3 2017",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Super%20Mario%20Odyssey",
+      "metacritic": {
+        "score": 97,
+        "url": "https://www.metacritic.com/game/super-mario-odyssey/",
+        "reviewCount": 124,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.321Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100000000010000",
+      "nsuId": "70010000001130",
+      "featured": true,
+      "tracked": true
+    },
+    {
+      "id": "0100152000022000",
+      "slug": "mario-kart-8-deluxe",
+      "titleZh": "马力欧卡丁车8 豪华版",
+      "titleOriginal": "Mario Kart 8 Deluxe",
+      "aliases": [
+        "Mario Kart 8 Deluxe",
+        "Mario Kart™ 8 Deluxe"
+      ],
+      "platform": "switch",
+      "releaseDate": "2017-04-28",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Racing",
+        "Multiplayer",
+        "Other"
+      ],
+      "descriptionZh": "收录大量赛道与角色的卡丁车竞速，支持道具对战、反重力赛道，以及本地与在线多人游玩。",
+      "descriptionOriginal": "Burn rubber across Mushroom Kingdom raceways—underwater, in the sky, upside-down in zero-g, and past the finish—for the win! Get revved up for local multiplayer*, online** in-game tournaments, a revamped battle mode, and more!\n\nStay fresh in the Mario Kart™ 8 Deluxe game by playing as guest characters Inkling Girl and Inkling Boy! You can use their Splatoon inspired karts on their battle mode stage, Urchin Underpass. There are also returning items, like Boo, the item-stealing ghost, and the Feather, used exclusively in battle mode. Veterans rejoice—you can hold two items at once! Prove you’re the world’s best racer and battler in online tournaments, or simply race and battle friends online. With many control options and handheld mode, there’s always a way to play on the Nintendo Switch™ system!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/mario-kart-8-deluxe-cover.webp",
+        "coverSmall": "/media/mario-kart-8-deluxe-cover-small.webp",
+        "banner": "/media/mario-kart-8-deluxe-banner.webp",
+        "icon": "/media/mario-kart-8-deluxe-icon.webp",
+        "screenshots": [
+          "/media/mario-kart-8-deluxe-screen-1.webp",
+          "/media/mario-kart-8-deluxe-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=ZKB9FEXhJ68",
+      "trailerTitle": "Mario Kart 8 Deluxe Overview Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Mario%20Kart%208%20Deluxe",
+      "metacritic": {
+        "score": 92,
+        "url": "https://www.metacritic.com/game/mario-kart-8-deluxe/",
+        "reviewCount": 99,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.321Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100152000022000",
+      "nsuId": "70010000000153",
+      "featured": true,
+      "tracked": true
+    },
+    {
+      "id": "01006F8002326000",
+      "slug": "animal-crossing-new-horizons",
+      "titleZh": "集合啦！动物森友会",
+      "titleOriginal": "Animal Crossing: New Horizons",
+      "aliases": [
+        "Animal Crossing: New Horizons",
+        "Animal Crossing™: New Horizons"
+      ],
+      "platform": "switch",
+      "releaseDate": "2020-03-20",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Simulation"
+      ],
+      "descriptionZh": "在无人岛开启悠闲生活，布置岛屿、垂钓捕虫、收集家具，与动物居民成为朋友。",
+      "descriptionOriginal": "Escape to a deserted island and create your own paradise as you explore, create, and customize in the Animal Crossing: New Horizons game. Your island getaway has a wealth of natural resources that can be used to craft everything from tools to creature comforts. You can hunt down insects at the crack of dawn, decorate your paradise throughout the day, or enjoy sunset on the beach while fishing in the ocean. The time of day and season match real life, so each day on your island is a chance to check in and find new surprises all year round. \n\nShow off your island utopia to family and friends—or pack your bags and visit theirs. Whether playing online* or with others beside you**, island living is even better when you can share it. Even without hopping on a flight, you’ll meet a cast of charming animal residents bursting with personality. Friendly faces like Tom Nook and Isabelle will lend their services and happily help you grow your budding community. Escape to your island getaway—however, whenever, and wherever you want.\n\n•\tBuild your community from scratch on a deserted island brimming with possibility\n•\tCreate your personal getaway and customize your character, home, decorations, and even the landscape itself\n•\tCollect materials to construct everything from furniture to tools! Then, use what you create to give your island a personal touch\n•\tWatch as the time of day and seasons match real life—even your hemisphere! Each day holds potential for surprises and discoveries\n•\tGet to know the island residents, garden, fish, decorate, hunt for fossils, and more!\n•\tShow off your paradise – play on the same system with a total of 4 people**, or play together online* or over local wireless** for fun with up to 8 players\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/animal-crossing-new-horizons-cover.webp",
+        "coverSmall": "/media/animal-crossing-new-horizons-cover-small.webp",
+        "banner": "/media/animal-crossing-new-horizons-banner.webp",
+        "icon": "/media/animal-crossing-new-horizons-icon.webp",
+        "screenshots": [
+          "/media/animal-crossing-new-horizons-screen-1.webp",
+          "/media/animal-crossing-new-horizons-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=_3YNL0OWio0",
+      "trailerTitle": "Animal Crossing: New Horizons - Nintendo Switch Trailer - Nintendo E3 2019",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Animal%20Crossing%3A%20New%20Horizons",
+      "metacritic": {
+        "score": 90,
+        "url": "https://www.metacritic.com/game/animal-crossing-new-horizons/",
+        "reviewCount": 122,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.322Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01006F8002326000",
+      "nsuId": "70010000027619",
+      "featured": true,
+      "tracked": true
+    },
+    {
+      "id": "0100C2500FC20000",
+      "slug": "splatoon-3",
+      "titleZh": "斯普拉遁3",
+      "titleOriginal": "Splatoon 3",
+      "aliases": [
+        "Splatoon 3",
+        "Splatoon™ 3"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-09-09",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Shooter",
+        "Multiplayer",
+        "Action"
+      ],
+      "descriptionZh": "4v4 墨汁涂地对战，使用墨水武器与鲑鱼跑合作模式，在蛮颓镇争夺领地。",
+      "descriptionOriginal": "Enter 4-on-4* ink-slinging battles in this colorful action shooter packed with style and attitude. As a squid-like Inkling, quickly cover your surroundings (and opponents) in ink with wild weaponry and swim through your own color to sneak and splat. Dive into the fresh fun with family and friends and make waves as a team. Get splatted by an opponent? No sweat! The goal in Turf War is to cover the most ground, so respawn and jump back into the inky action.\n\nKeep it current with rotating items, seasonal catalogs, and special events\n\nVariety is the spice of an Inkling’s life, so check out shops daily for a changing array of gear that is as fashionable as it is functional. Timed events like Splatfests bring different types of chaotic competition and content updates add even more weapons and stages. Earn points to get in-game items from season-specific catalogs to dress up your own personal locker and show your style.\n\nUse inky new abilities and weapons to compete, cooperate, or clear up the mystery of the Fuzzy Ooze\n\nDynamic new moves like the Squid Surge and Squid Roll will help you and your fellow Inklings cover more ground and avoid enemy ink. Take aim with the bow-like Stringer and get slash happy with sword-like Splatanas—these new weapon types join an arsenal of fresh special weapons and sub weapons, too. Work together to collect Golden Eggs and fend off brand-new swarms of invading Salmonids in the co-op Salmon Run mode. Tackle a solo adventure alongside a Smallfry companion to solve the mystery of the Fuzzy Ooze in the offline story mode.\n\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/splatoon-3-cover.webp",
+        "coverSmall": "/media/splatoon-3-cover-small.webp",
+        "banner": "/media/splatoon-3-banner.webp",
+        "icon": "/media/splatoon-3-icon.webp",
+        "screenshots": [
+          "/media/splatoon-3-screen-1.webp",
+          "/media/splatoon-3-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=GUYDXVDLmns",
+      "trailerTitle": "Splatoon 3 - Announcement Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Splatoon%203",
+      "metacritic": {
+        "score": 83,
+        "url": "https://www.metacritic.com/game/splatoon-3/",
+        "reviewCount": 123,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.322Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100C2500FC20000",
+      "nsuId": "70010000046395",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01006A800016E000",
+      "slug": "super-smash-bros-ultimate",
+      "titleZh": "任天堂明星大乱斗 特别版",
+      "titleOriginal": "Super Smash Bros. Ultimate",
+      "aliases": [
+        "Super Smash Bros. Ultimate",
+        "Super Smash Bros.™ Ultimate"
+      ],
+      "platform": "switch",
+      "releaseDate": "2018-12-07",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action",
+        "Fighting",
+        "Multiplayer"
+      ],
+      "descriptionZh": "系列集大成的大乱斗，收录众多任天堂与客串角色，支持本地与在线对战。",
+      "descriptionOriginal": "Gaming icons clash in the ultimate brawl you can play anytime, anywhere! Smash rivals off the stage as new characters Simon Belmont and King K. Rool join Inkling, Ridley, and every fighter in Super Smash Bros. history. Enjoy enhanced speed and combat at new stages based on the Castlevania series, Super Mario Odyssey, and more!\n\nHaving trouble choosing a stage? Then select the Stage Morph option to transform one stage into another while battling—a series first! Plus, new echo fighters Dark Samus, Richter Belmont, and Chrom join the battle. Whether you play locally or online, savor the faster combat, new attacks, and new defensive options, like a perfect shield. Jam out to 900 different music compositions and go 1-on-1 with a friend, hold a 4-player free-for-all, kick it up to 8-player battles and more! Feel free to bust out your GameCube controllers—legendary couch competitions await—or play together anytime, anywhere!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/super-smash-bros-ultimate-cover.webp",
+        "coverSmall": "/media/super-smash-bros-ultimate-cover-small.webp",
+        "banner": "/media/super-smash-bros-ultimate-banner.webp",
+        "icon": "/media/super-smash-bros-ultimate-icon.webp",
+        "screenshots": [
+          "/media/super-smash-bros-ultimate-screen-1.webp",
+          "/media/super-smash-bros-ultimate-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=WLu7e8RZoYc",
+      "trailerTitle": "Super Smash Bros. Ultimate - Overview Trailer feat. The Announcer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Super%20Smash%20Bros.%20Ultimate",
+      "metacritic": {
+        "score": 93,
+        "url": "https://www.metacritic.com/game/super-smash-bros-ultimate/",
+        "reviewCount": 110,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.322Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01006A800016E000",
+      "nsuId": "70010000012332",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100A3D008C5C000",
+      "slug": "pokemon-scarlet",
+      "titleZh": "宝可梦 朱",
+      "titleOriginal": "Pokémon Scarlet",
+      "aliases": [
+        "Pokémon Scarlet",
+        "Pokémon™ Scarlet"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-11-18",
+      "developer": "Game Freak",
+      "publisher": "Nintendo",
+      "genres": [
+        "Adventure",
+        "RPG"
+      ],
+      "descriptionZh": "在帕底亚地区自由冒险，捕捉宝可梦、挑战道馆，体验开放世界宝可梦。",
+      "descriptionOriginal": "Catch, battle, and train Pokémon in the Paldea region, a vast land filled with lakes, towering peaks, wastelands, small towns, and sprawling cities. Explore a wide-open world at your own pace and traverse land, water, and air by riding on the form-shifting Legendary Pokémon Koraidon. Choose either Sprigatito, Fuecoco, or Quaxly, to be your first partner Pokémon before setting off on your journey through Paldea.\n\nChoose your own path as you strive for Champion Rank, take on Titan Pokémon, and face off against Team Star\n\nThere is no set path on your Paldea adventure, so you can weave freely through your Treasure Hunt consisting of three grand stories. Along Victory Road, you will challenge Gyms in different locations and aim to achieve Champion Rank. On the Path of Legends, take on gigantic Titan Pokémon that guard rare ingredients. And in ★ Starfall Street ★, you’ll use the new Auto Battle feature to take on Team Star grunts from your school in order to reach their boss.\n\nEncounter Pokémon that shine and glimmer thanks to the Terastal Phenomenon\n\nPokémon in the Paldea region have the ability to Terastallize to take on a gemstone-like appearance and gain special power. Each Pokémon has a Tera Type that remains inactive until the Pokémon Terastallizes. For example, most Eevee will have a Normal Tera Type, but some other Eevee have a Water Tera Type! When a Terastallized Pokémon uses a move that matches its Tera Type, the boost to that move’s power will be even greater! Terastallizing holds the key to victory or defeat in battles in the Paldea region.\n\nExplore, trade, raid, and more with friends\n\nBand together with up to three friends* in the Paldea region. Along with series staples, such as trading** and battling** Pokémon, you will be able to explore the various locations of the region in these games and have picnics with your friends and family. Keep an eye out for shining crystal-like structures where you can join Tera Raid Battles, a completely new battle format where you will team up with three other Trainers in order to take on a Terastallized wild Pokémon within a time limit. Work together and you may be able to catch a defeated Tera Pokémon. Collect, manage, and trade even more when Pokémon HOME*** support comes to the Pokémon Scarlet and Pokémon Violet games.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/pokemon-scarlet-cover.webp",
+        "coverSmall": "/media/pokemon-scarlet-cover-small.webp",
+        "banner": "/media/pokemon-scarlet-banner.webp",
+        "icon": "/media/pokemon-scarlet-icon.webp",
+        "screenshots": [
+          "/media/pokemon-scarlet-screen-1.webp",
+          "/media/pokemon-scarlet-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=dAQBo9BGRdA",
+      "trailerTitle": "Pokémon Scarlet & Pokémon Violet – Overview Trailer – Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Pok%C3%A9mon%20Scarlet",
+      "metacritic": {
+        "score": 72,
+        "url": "https://www.metacritic.com/game/pokemon-scarlet/",
+        "reviewCount": 125,
+        "sentiment": "Mixed or average",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.322Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100A3D008C5C000",
+      "nsuId": "70010000053966",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01008F6008C5E000",
+      "slug": "pokemon-violet",
+      "titleZh": "宝可梦 紫",
+      "titleOriginal": "Pokémon Violet",
+      "aliases": [
+        "Pokémon Violet",
+        "Pokémon™ Violet"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-11-18",
+      "developer": "Game Freak",
+      "publisher": "Nintendo",
+      "genres": [
+        "Adventure",
+        "RPG"
+      ],
+      "descriptionZh": "与伙伴一起探索帕底亚地区，在开放世界中捕捉、培育并对战宝可梦。",
+      "descriptionOriginal": "Catch, battle, and train Pokémon in the Paldea region, a vast land filled with lakes, towering peaks, wastelands, small towns, and sprawling cities. Explore a wide-open world at your own pace and traverse land, water, and air by riding on the form-shifting Legendary Pokémon Miraidon. Choose either Sprigatito, Fuecoco, or Quaxly, to be your first partner Pokémon before setting off on your journey through Paldea.\n\nChoose your own path as you strive for Champion Rank, take on Titan Pokémon, and face off against Team Star\n\nThere is no set path on your Paldea adventure, so you can weave freely through your Treasure Hunt consisting of three grand stories. Along Victory Road, you will challenge Gyms in different locations and aim to achieve Champion Rank. On the Path of Legends, take on gigantic Titan Pokémon that guard rare ingredients. And in ★ Starfall Street ★, you’ll use the new Auto Battle feature to take on Team Star grunts from your school in order to reach their boss.\n\nEncounter Pokémon that shine and glimmer thanks to the Terastal Phenomenon\n\nPokémon in the Paldea region have the ability to Terastallize to take on a gemstone-like appearance and gain special power. Each Pokémon has a Tera Type that remains inactive until the Pokémon Terastallizes. For example, most Eevee will have a Normal Tera Type, but some other Eevee have a Water Tera Type! When a Terastallized Pokémon uses a move that matches its Tera Type, the boost to that move’s power will be even greater! Terastallizing holds the key to victory or defeat in battles in the Paldea region.\n\nExplore, trade, raid, and more with friends\n\nBand together with up to three friends* in the Paldea region. Along with series staples, such as trading** and battling** Pokémon, you will be able to explore the various locations of the region in these games and have picnics with your friends and family. Keep an eye out for shining crystal-like structures where you can join Tera Raid Battles, a completely new battle format where you will team up with three other Trainers in order to take on a Terastallized wild Pokémon within a time limit. Work together and you may be able to catch a defeated Tera Pokémon. Collect, manage, and trade even more when Pokémon HOME*** support comes to the Pokémon Scarlet and Pokémon Violet games.\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/pokemon-violet-cover.webp",
+        "coverSmall": "/media/pokemon-violet-cover-small.webp",
+        "banner": "/media/pokemon-violet-banner.webp",
+        "icon": "/media/pokemon-violet-icon.webp",
+        "screenshots": [
+          "/media/pokemon-violet-screen-1.webp",
+          "/media/pokemon-violet-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=dAQBo9BGRdA",
+      "trailerTitle": "Pokémon Scarlet & Pokémon Violet – Overview Trailer – Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Pok%C3%A9mon%20Violet",
+      "metacritic": {
+        "score": 71,
+        "url": "https://www.metacritic.com/game/pokemon-violet/",
+        "reviewCount": 125,
+        "sentiment": "Mixed or average",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.322Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01008F6008C5E000",
+      "nsuId": "70010000053971",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01001F5010DFA000",
+      "slug": "pokemon-legends-arceus",
+      "titleZh": "宝可梦传说 阿尔宙斯",
+      "titleOriginal": "Pokémon Legends: Arceus",
+      "aliases": [
+        "Pokémon Legends: Arceus",
+        "Pokémon™ Legends: Arceus"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-01-28",
+      "developer": "Game Freak",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "descriptionZh": "回到古代洗翠地区，调查宝可梦生态，投掷精灵球捕捉，完成最初的宝可梦图鉴。",
+      "descriptionOriginal": "Get ready for a new kind of grand, Pokémon adventure in Pokémon™ Legends: Arceus, a brand-new game from Game Freak that blends action and exploration with the RPG roots of the Pokémon series. Embark on survey missions in the ancient Hisui region. Explore natural expanses to catch wild Pokémon by learning their behavior, sneaking up, and throwing a well-aimed Poké Ball™. You can also toss the Poké Ball containing your ally Pokémon near a wild Pokémon to seamlessly enter battle. Travel across land, sea, and sky on the backs of Pokémon to explore every corner of the Hisui region.\n\nTravel to the Hisui region—the Sinnoh of old—and build the region’s first Pokédex\n\nYour adventure takes place in the expansive natural majesty of the Hisui region, where you are tasked with studying Pokémon to complete the region’s first Pokédex. Mount Coronet rises from the center, surrounded on all sides by areas with distinct environments. In this era—long before the events of the Pokémon Brilliant Diamond and Pokémon Shining Pearl games—you can find newly discovered Pokémon like Wyrdeer, an evolution of Stantler, and new regional forms like Hisuian Growlithe, Hisuian Zorua, and Hisuian Zoroark! Along the way, uncover the mystery surrounding the Mythical Pokémon known as Arceus.\n\nA free software update brings special mass outbreaks and new challenges \n\nIn the free Daybreak update, you will begin investigating mysterious mass outbreaks of Pokémon that are popping up all over the Hisui region. You’ll also have a chance to battle powerful opponents like Legendary Pokémon in Eternal Battle Reverie and wardens at the Jubilife Village training grounds. Daybreak content will be available after viewing the game’s end credits. The Eternal Battle Reverie will become available after completing all missions. ",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/pokemon-legends-arceus-cover.webp",
+        "coverSmall": "/media/pokemon-legends-arceus-cover-small.webp",
+        "banner": "/media/pokemon-legends-arceus-banner.webp",
+        "icon": "/media/pokemon-legends-arceus-icon.webp",
+        "screenshots": [
+          "/media/pokemon-legends-arceus-screen-1.webp",
+          "/media/pokemon-legends-arceus-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=I4RynqpahT8",
+      "trailerTitle": "Pokémon Legends: Arceus - Overview Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Pok%C3%A9mon%20Legends%3A%20Arceus",
+      "metacritic": {
+        "score": 83,
+        "url": "https://www.metacritic.com/game/pokemon-legends-arceus/",
+        "reviewCount": 125,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01001F5010DFA000",
+      "nsuId": "70010000039945",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "010074F013262000",
+      "slug": "xenoblade-chronicles-3",
+      "titleZh": "异度神剑3",
+      "titleOriginal": "Xenoblade Chronicles 3",
+      "aliases": [
+        "Xenoblade Chronicles 3",
+        "Xenoblade Chronicles™ 3"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-07-29",
+      "developer": "Monolith Soft",
+      "publisher": "Nintendo",
+      "genres": [
+        "RPG"
+      ],
+      "descriptionZh": "六个种族在战争世界交错，六名少年少女为寻找真相踏上旅途，展开宏大叙事与即时战斗。",
+      "descriptionOriginal": "Join Noah and Mio, members of the two opposing nations of Keves and Agnus, on a heartfelt journey through a rich open world to end the cycle of violence. A group of six characters from these nations join together to awaken the colonies of Aionios and expose the true threat both nations face. Traverse massive, fantastical landscapes as you learn how this game connects to the larger Xenoblade Chronicles™ story.\n\nCommand six characters and seamlessly enter real-time, RPG combat\n\nAll six of your core party members jump into action against enemies, auto-attacking with their distinct arts and weapons. Position your team to take advantage of Arts and maximize damage and debuffs. Pairs of characters can Interlink to form a mighty Ouroboros capable of taking down the most threatening enemies with powerful Arts.\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/xenoblade-chronicles-3-cover.webp",
+        "coverSmall": "/media/xenoblade-chronicles-3-cover-small.webp",
+        "banner": "/media/xenoblade-chronicles-3-banner.webp",
+        "icon": "/media/xenoblade-chronicles-3-icon.webp",
+        "screenshots": [
+          "/media/xenoblade-chronicles-3-screen-1.webp",
+          "/media/xenoblade-chronicles-3-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=t-iNpDKuYb8",
+      "trailerTitle": "Xenoblade Chronicles 3 - Announcement Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Xenoblade%20Chronicles%203",
+      "metacritic": {
+        "score": 89,
+        "url": "https://www.metacritic.com/game/xenoblade-chronicles-3/",
+        "reviewCount": 127,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "010074F013262000",
+      "nsuId": "70010000053336",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100A6301214E000",
+      "slug": "fire-emblem-engage",
+      "titleZh": "火焰纹章 Engage",
+      "titleOriginal": "Fire Emblem Engage",
+      "aliases": [
+        "Fire Emblem Engage",
+        "Fire Emblem™ Engage"
+      ],
+      "platform": "switch",
+      "releaseDate": "2023-01-20",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo",
+      "genres": [
+        "RPG",
+        "Strategy"
+      ],
+      "descriptionZh": "与十二位纹章士并肩作战，在艾雷欧斯大陆抵御邪龙，体验策略战棋与角色养成。",
+      "descriptionOriginal": "In a war against the Fell Dragon, four kingdoms worked together with heroes from other worlds to seal away this great evil. One-thousand years later, this seal has weakened and the Fell Dragon is about to reawaken. As a Divine Dragon, use rich strategies and robust customization to meet your destiny—to collect Emblem Rings and bring peace back to the Continent of Elyos.\n\nTeam up with iconic heroes from past Fire Emblem games\n\nSummon valiant heroes like Marth and Celica with the power of Emblem Rings and add their power to yours in this brand-new Fire Emblem story. Aside from merging appearances, Engaging lets you inherit weapons, skills, and more from these battle-tested legends. The turn-based, tactical battle system returns with a fresh cast of characters you can customize and Engage to carefully craft your strategy.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/fire-emblem-engage-cover.webp",
+        "coverSmall": "/media/fire-emblem-engage-cover-small.webp",
+        "banner": "/media/fire-emblem-engage-banner.webp",
+        "icon": "/media/fire-emblem-engage-icon.webp",
+        "screenshots": [
+          "/media/fire-emblem-engage-screen-1.webp",
+          "/media/fire-emblem-engage-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=DMtDNA_kiZ4",
+      "trailerTitle": "Fire Emblem Engage — Launch Trailer — Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Fire%20Emblem%20Engage",
+      "metacritic": {
+        "score": 80,
+        "url": "https://www.metacritic.com/game/fire-emblem-engage/",
+        "reviewCount": 135,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100A6301214E000",
+      "nsuId": "70010000058802",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01004D300C5AE000",
+      "slug": "kirby-forgotten-land",
+      "titleZh": "星之卡比 探索发现",
+      "titleOriginal": "Kirby and the Forgotten Land",
+      "aliases": [
+        "Kirby and the Forgotten Land",
+        "Kirby™ and the Forgotten Land"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-03-25",
+      "developer": "HAL Labs",
+      "publisher": "Nintendo",
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "descriptionZh": "卡比在奇妙异世界探索，复制能力并吸入物体，营救被带走的瓦豆鲁迪。",
+      "descriptionOriginal": "Float off on an adventure as the powerful puffball, Kirby. Explore in 3D platforming stages as you discover a mysterious world with abandoned structures from a past civilization—like a shopping mall?! Copy enemies’ abilities like Drill and Ranger and use them to attack, explore your surroundings, and save the kidnapped Waddle Dees from the ferocious Beast Pack alongside the mysterious Elfilin. Hope you’re hungry for an unforgettable adventure!\n\nGet a mouthful of real-world objects for powerful transformations\n\nFeeling hungry? Kirby can inhale real-world objects and transform using Mouthful Mode! Why get one drink from a vending machine when you can swallow the whole thing? Then, use your boxy body to shoot out cans at baddies. Consume a car to gain some wheels and slam through walls. Sit back and take it all in…literally.\n\nJoin up with a pointy partner, Bandana Waddle Dee, in co-op play\n\nPass a Joy-Con™ controller to a buddy to play as the spear-wielding Bandana Waddle Dee and help each other explore and battle through this colorful world. While Kirby can float and inhale enemies, Bandana Waddle Dee can spin and stab with his sturdy spear. Find friendship in this Forgotten Land and save the Waddle Dees!\n\nFloat over obstacles and fight through enemies on your way to each stage’s goal as you slash, poke, freeze, and hammer using Kirby’s Copy Abilities. The tough puff is truly put to the test in dynamic boss battles that will keep you dancing about the arena. Choose from two difficulty modes for either a light, breezy adventure or a more challenging experience.\n\nEach themed stage you travel through will hide several friendly Waddle Dees in peril! Save them to grow the home base of your adventure, the once-deserted Waddle Dee Town. The Waddle Dees you rescue will unlock shops, leaderboards*, and the ability to evolve Copy Abilities to make them stronger. You’ll also be able to enjoy some of the townsfolk’s favorite games. Use compatible amiibo™ accessories** or Present Codes at Waddle Dee-liveries for useful in-game items. Track down cute collectibles to give Kirby’s house some extra charm either at the Gotcha Machine Alley or during your adventure.\n\nDownload the free Nintendo eShop demo and complete the 3 stages to receive a reward in the full game, once purchased.\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/kirby-forgotten-land-cover.webp",
+        "coverSmall": "/media/kirby-forgotten-land-cover-small.webp",
+        "banner": "/media/kirby-forgotten-land-banner.webp",
+        "icon": "/media/kirby-forgotten-land-icon.webp",
+        "screenshots": [
+          "/media/kirby-forgotten-land-screen-1.webp",
+          "/media/kirby-forgotten-land-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=H3LAkr0ANgw",
+      "trailerTitle": "Kirby and the Forgotten Land – Announcement Trailer – Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Kirby%20and%20the%20Forgotten%20Land",
+      "metacritic": {
+        "score": 85,
+        "url": "https://www.metacritic.com/game/kirby-and-the-forgotten-land/",
+        "reviewCount": 142,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01004D300C5AE000",
+      "nsuId": "70010000046405",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "010093801237C000",
+      "slug": "metroid-dread",
+      "titleZh": "密特罗德 生存恐惧",
+      "titleOriginal": "Metroid Dread",
+      "aliases": [
+        "Metroid Dread",
+        "Metroid™ Dread"
+      ],
+      "platform": "switch",
+      "releaseDate": "2021-10-08",
+      "developer": "Mercury Steam",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "descriptionZh": "萨姆斯在神秘星球 ZDR 探索，面对 E.M.M.I. 的追猎，展开经典横版动作冒险。",
+      "descriptionOriginal": "Upon investigating a mysterious transmission on Planet ZDR, Samus faces a mysterious foe that traps her in this dangerous world. The remote planet has been overrun by vicious alien lifeforms and murderous robots called E.M.M.I. Hunt or be hunted as you make your way through a labyrinth of enemies in Samus’ most intense side-scrolling adventure yet.\n\nSamus is more agile and capable than ever\n\nGuide Samus Aran, an intergalactic bounty hunter raised by an ancient tribe, and traverse the many environments of a dangerous world. Parkour over obstacles, slide through tight spaces, counter enemies, and battle your way through the planet. Through her countless missions, Samus has never experienced a threat like the dread of ZDR.\n\nPower up and find more ways to explore and secrets to uncover\n\nGain abilities and return to previous areas to find new areas and hidden upgrades in classic Metroid™ gameplay. Planet ZDR’s sprawling map is home to many secrets to discover and powers to find. You’ll need to be prepared to evade and destroy E.M.M.I. robots and overcome the dread plaguing ZDR.\n\nNew modes let you ease into ZDR, experience true dread, or take on a boss gauntlet\n\nIf this is your first time sprinting and shooting as Samus, the new Rookie Mode increases health gained from items and decreases damage from bosses. Bounty Hunters looking for a true challenge can face the new Dread Mode, which can be unlocked if the Hard Mode is finished. Complete the game to unlock Boss Rush* and fight Samus’ most formidable foes one-after-another to try to get the best time possible!\n\nA new Samus amiibo™ figure featuring her suit from Metroid Dread and an E.M.M.I. amiibo figure are available in a 2-pack set. Scan the Samus amiibo for an extra energy tank to increase your health by 100; additionally, the Samus amiibo can be tapped again to receive health once per day. The E.M.M.I. amiibo grants Samus a Missile Plus tank, increasing her missile capacity by 10; additionally, the E.M.M.I. amiibo can be tapped again to replenish some missiles once per day.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/metroid-dread-cover.webp",
+        "coverSmall": "/media/metroid-dread-cover-small.webp",
+        "banner": "/media/metroid-dread-banner.webp",
+        "icon": "/media/metroid-dread-icon.webp",
+        "screenshots": [
+          "/media/metroid-dread-screen-1.webp",
+          "/media/metroid-dread-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=8NjCICl7dDo",
+      "trailerTitle": "Metroid Dread – Announcement Trailer – Nintendo Switch | E3 2021",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Metroid%20Dread",
+      "metacritic": {
+        "score": 88,
+        "url": "https://www.metacritic.com/game/metroid-dread/",
+        "reviewCount": 133,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "010093801237C000",
+      "nsuId": "70010000042924",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "010015100B514000",
+      "slug": "super-mario-bros-wonder",
+      "titleZh": "超级马力欧兄弟 惊奇",
+      "titleOriginal": "Super Mario Bros. Wonder",
+      "aliases": [
+        "Super Mario Bros. Wonder",
+        "Super Mario Bros.™ Wonder"
+      ],
+      "platform": "switch",
+      "releaseDate": "2023-10-20",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Platformer",
+        "Action"
+      ],
+      "descriptionZh": "马力欧与伙伴前往花花王国，利用惊奇花改变关卡规则，展开横版动作平台冒险。",
+      "descriptionOriginal": "Classic Mario side-scrolling gameplay is turned on its head with the addition of Wonder Flowers. These game-changing items trigger spectacular moments you have to see to believe...Witness pipes coming alive, float through outer space, wreak havoc as a giant Spike-Ball, and see even more unexpected events called Wonder effects.\n\nPick from heroic Super Mario characters and power-ups to save the Flower Kingdom\n\nChoose from the largest cast of characters in a side-scrolling Mario game, including Mario, Luigi, Peach, Daisy, and Toads. Players of all skill levels can feel the wonder by playing as a Yoshi or Nabbit who don’t take damage! Grab surprising new power-ups like Elephant Fruit to use your trunk to trounce enemies and spray water, on your adventure to save the Flower Kingdom from Bowser’s wonder grip. You can even find and equip new badges to change up your play style to truly make this Mario adventure your own.\n\nShare the wonder with friends and Mario fans near and far\n\nTeam up with up to three friends locally* and gather around one Nintendo Switch™ system to experience the game-bending Wonder effects together as you tackle courses as a team and help each other on your way to the Goal Pole. Online**, you can work together or turn a course into a friend race to finish first. Even when playing solo, connecting online lets you see silhouettes of other Mario fans around the world as they embark on their own journeys. See how they approach each course and get their help when you’re in trouble. Find standees left by other players to help recover from falls—or place your own.\n\nUnlock and equip more than 20 badges with various effects. Want some more midair time? Equip the Parachute Cap. Want an extra boost underwater? Dolphin Kick is your best bet. Having trouble perfecting your platforming? Safety Bounce will save you from a fall. Using your badges together with power-ups is the key to saving the Flower Kingdom!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/super-mario-bros-wonder-cover.webp",
+        "coverSmall": "/media/super-mario-bros-wonder-cover-small.webp",
+        "banner": "/media/super-mario-bros-wonder-banner.webp",
+        "icon": "/media/super-mario-bros-wonder-icon.webp",
+        "screenshots": [
+          "/media/super-mario-bros-wonder-screen-1.webp",
+          "/media/super-mario-bros-wonder-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=ljx3QQ4uApg",
+      "trailerTitle": "Super Mario Bros. Wonder – Overview Trailer – Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Super%20Mario%20Bros.%20Wonder",
+      "metacritic": {
+        "score": 92,
+        "url": "https://www.metacritic.com/game/super-mario-bros-wonder/",
+        "reviewCount": 135,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "010015100B514000",
+      "nsuId": "70010000068688",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100B7C00933A000",
+      "slug": "pikmin-4",
+      "titleZh": "皮克敏4",
+      "titleOriginal": "Pikmin 4",
+      "aliases": [
+        "Pikmin 4",
+        "Pikmin™ 4"
+      ],
+      "platform": "switch",
+      "releaseDate": "2023-07-21",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Strategy"
+      ],
+      "descriptionZh": "带领皮克敏在庭院星球探索、搬运与战斗，并带上忠犬救援队展开救援。",
+      "descriptionOriginal": "Meet Pikmin, small, plantlike creatures you can grow, pluck, guide, and send into battle with enemies multiple times their size! These loyal, curious helpers come in different types, including fire-resistant Red Pikmin and brand-new Ice Pikmin. The fate of your Pikmin is yours to decide—will you carefully avoid danger or rush into situations despite potential...losses?\n\nCreate your own explorer and navigate a big planet from a pint-sized perspective\n\nCustomize your look then embark on a journey to find and rescue fellow explorers. Traverse a world that seems larger than life as you see everyday objects like plants, benches, and pots tower over your explorer and Pikmin. Revisit these diverse areas at night and use brand-new Glow Pikmin to light the way forward...just watch out for berserk wildlife.\n\nGo explorer vs. explorer in Dandori Battles\n\nIn the world of the Pikmin™ 4 game, explorers like to get in on some friendly competition. Throughout the story you’ll encounter characters itching to compete in Dandori Battles—see who can collect the most objects within the time limit. Gathering plenty of Pikmin to carry even more treasure is a key part of Dandori Battle strategy. You can also face off in Dandori Battles on the same system against a friend or family member, with more stages to play as the story progresses.\n\nIf a large group of Pikmin becomes a tasty treat for a hungry creature, use the Rewind Time feature to correct your mistake. Of course, this can also be used for less disastrous mistakes or to simply try a different approach. Get some extra help from another player who can toss pebbles at enemies and use items in the main campaign.\n\nYou get a space dog, too! Oatchi (pronounced oat-chee), resident good boy and dependable partner, can help with things like smashing obstacles and carrying you and your Pikmin throughout your adventure. With the miniscule Pikmin and a capable canine in tow, no challenge is too big!\n\nGive the adventure a try with a free Nintendo eShop demo! Pluck Pikmin, tote treasures, and play until 1500 Sparklium is collected to power up the Rescue Corps spaceship, the S.S. Shepherd. Upon completion, earn a reward for the Pikmin Bloom app*. You can also transfer save data to the full version of the Pikmin 4 game, once purchased!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/pikmin-4-cover.webp",
+        "coverSmall": "/media/pikmin-4-cover-small.webp",
+        "banner": "/media/pikmin-4-banner.webp",
+        "icon": "/media/pikmin-4-icon.webp",
+        "screenshots": [
+          "/media/pikmin-4-screen-1.webp",
+          "/media/pikmin-4-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=tqpbMLVa9EI",
+      "trailerTitle": "Pikmin 4 – Overview Trailer – Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Pikmin%204",
+      "metacritic": {
+        "score": 87,
+        "url": "https://www.metacritic.com/game/pikmin-4/",
+        "reviewCount": 123,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100B7C00933A000",
+      "nsuId": "70010000005308",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01004A4010FEA000",
+      "slug": "bayonetta-3",
+      "titleZh": "猎天使魔女3",
+      "titleOriginal": "Bayonetta 3",
+      "aliases": [
+        "Bayonetta 3",
+        "Bayonetta™ 3"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-10-28",
+      "developer": "PlatinumGames",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action"
+      ],
+      "descriptionZh": "魔女贝优妮塔使用魔导术与召唤兽，对抗跨越多元宇宙的威胁，展开华丽动作战斗。",
+      "descriptionOriginal": "Bayonetta struts through multiple locations in an all-new, over-the-top climax action game. Sporting a wicked new ensemble and somehow familiar pigtails, the titular Umbra Witch must face a mysterious evil using her signature guns and time-slowing Witch Time ability. This time, invading manmade bioweapons called Homunculi find themselves in Bayonetta’s crosshairs. \n\nGet ready for a devilishly good time\n\nTap into Bayonetta’s naughtier side with Demon Masquerade, a new ability that channels the demon linked to her weapon allowing for some exciting action options, not to mention some hair-raising combos. She can also summon her demonic darlings like Gomorrah, Malphas, and Phantasmaraneae during battle, unleashing their demonic powers in the heat of combat and in new, larger-than-life battles where you directly control the action.\n\nA bounty of Bayonettas\n\nFight your way through the streets of Tokyo, the mountains of China, and many other locales! Along the way you’ll meet a virtual coven of Bayonettas, each more fabulous than the last. You’ll also slash and slay as Viola, a feisty witch in training who fights with a sword and a capricious companion, the demon Cheshire. Find out what fate awaits Bayonetta, and if this arcane alliance can really save reality!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/bayonetta-3-cover.webp",
+        "coverSmall": "/media/bayonetta-3-cover-small.webp",
+        "banner": "/media/bayonetta-3-banner.webp",
+        "icon": "/media/bayonetta-3-icon.webp",
+        "screenshots": [
+          "/media/bayonetta-3-screen-1.webp",
+          "/media/bayonetta-3-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=pWSA4p8jprQ",
+      "trailerTitle": "Bayonetta 3 - Overview Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Bayonetta%203",
+      "metacritic": {
+        "score": 86,
+        "url": "https://www.metacritic.com/game/bayonetta-3/",
+        "reviewCount": 131,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01004A4010FEA000",
+      "nsuId": "70010000046400",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100B04011742000",
+      "slug": "monster-hunter-rise",
+      "titleZh": "怪物猎人 崛起",
+      "titleOriginal": "Monster Hunter Rise",
+      "aliases": [
+        "Monster Hunter Rise",
+        "Monster Hunter Rise"
+      ],
+      "platform": "switch",
+      "releaseDate": "2021-03-26",
+      "developer": "Capcom",
+      "publisher": "CAPCOM",
+      "genres": [
+        "Action"
+      ],
+      "descriptionZh": "在神火村接受任务，使用翔虫进行立体狩猎，讨伐大型怪物并收集素材。",
+      "descriptionOriginal": "The critically acclaimed action-RPG series returns to the Nintendo Switch™!\n\nSet in the ninja-inspired land of Kamura Village, explore lush ecosystems and battle fearsome monsters to become the ultimate hunter. It’s been half a century since the last calamity struck, but a terrifying new monster has reared its head and threatens to plunge the land into chaos once again.\n\nHunt solo or in a party with friends to earn rewards that you can use to craft a huge variety of weapons and armor. Brand new gameplay systems such as the high-flying ‘Wire Action’ and your canine companion ‘Palamute’ will add exciting new layers to the already robust combat that Monster Hunter is known for.\n\nWhether it’s at home, on the go, online or offline - you’ll always be ready for your next hunt on the Nintendo Switch™!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/monster-hunter-rise-cover.webp",
+        "coverSmall": "/media/monster-hunter-rise-cover-small.webp",
+        "banner": "/media/monster-hunter-rise-banner.webp",
+        "icon": "/media/monster-hunter-rise-icon.webp",
+        "screenshots": [
+          "/media/monster-hunter-rise-screen-1.webp",
+          "/media/monster-hunter-rise-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=xLtxF5IV0Fg",
+      "trailerTitle": "Monster Hunter Rise - Announcement Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Monster%20Hunter%20Rise",
+      "metacritic": {
+        "score": 88,
+        "url": "https://www.metacritic.com/game/monster-hunter-rise/",
+        "reviewCount": 130,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100B04011742000",
+      "nsuId": "70010000029016",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01005CA01580E000",
+      "slug": "persona-5-royal",
+      "titleZh": "女神异闻录5 皇家版",
+      "titleOriginal": "Persona 5 Royal",
+      "aliases": [
+        "Persona 5 Royal",
+        "Persona 5 Royal"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-10-21",
+      "developer": "Atlus",
+      "publisher": "SEGA",
+      "genres": [
+        "RPG"
+      ],
+      "descriptionZh": "怪盗团潜入心灵宫殿，偷取扭曲欲望，体验校园日常与回合制战斗，系列加强版。",
+      "descriptionOriginal": "Prepare for the award-winning RPG experience in this definitive edition of Persona 5 Royal, featuring a treasure trove of downloadable content included! \n\nForced to transfer to a high school in Tokyo, the protagonist has a strange dream. “You truly are a prisoner of fate. In the near future, ruin awaits you.” With the goal of “rehabilitation” looming overhead, he must save others from distorted desires by donning the mask of a Phantom Thief.\n\nKey Features include:\n-Explore Tokyo, unlock Personas, customize your own personal Thieves Den, experience alternate endings, and more\n-Become the ultimate Phantom Thief and defy conventions, discover the power within, and fight for justice in the definitive version of Persona 5 Royal\n-Includes over 40 items of previously released downloadable content\n-Choose between Japanese and English VO",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/persona-5-royal-cover.webp",
+        "coverSmall": "/media/persona-5-royal-cover-small.webp",
+        "banner": "/media/persona-5-royal-banner.webp",
+        "icon": "/media/persona-5-royal-icon.webp",
+        "screenshots": [
+          "/media/persona-5-royal-screen-1.webp",
+          "/media/persona-5-royal-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=MDSXGIigC3Q",
+      "trailerTitle": "Persona 5 Royal - Take Over Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Persona%205%20Royal",
+      "metacritic": {
+        "score": 94,
+        "url": "https://www.metacritic.com/game/persona-5-royal/",
+        "reviewCount": 26,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01005CA01580E000",
+      "nsuId": "70010000043147",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100A3501946E000",
+      "slug": "octopath-traveler-ii",
+      "titleZh": "歧路旅人 II",
+      "titleOriginal": "Octopath Traveler II",
+      "aliases": [
+        "Octopath Traveler II",
+        "OCTOPATH TRAVELER II"
+      ],
+      "platform": "switch",
+      "releaseDate": "2023-02-24",
+      "developer": "Acquire",
+      "publisher": "SQUARE ENIX",
+      "genres": [
+        "RPG"
+      ],
+      "descriptionZh": "八位旅人各自的故事在索里苏提亚交汇，HD-2D 像素风与回合制 RPG。",
+      "descriptionOriginal": "This game is a brand-new entry in the OCTOPATH TRAVELER series, the first installment of which was initially released in 2018 and sold over 3 million copies worldwide. It takes the series’ HD-2D graphics, a fusion of retro pixel art and 3DCG, to even greater heights.\nIn the world of Solistia, eight new travelers venture forth into an exciting new era.\nWhere will you go? What will you do? Whose tale will you bring to life?\nEvery path is yours to take. \nEmbark on an adventure all your own.\n\n■Selling Points\n1. Begin your adventure as one of eight new travelers, each with their own origins, motivations, and unique skills.\n\n2. The series’ HD-2D graphics, a fusion of retro pixel art and 3DCG, have reached even greater heights.\n\n3. The story takes place in Solistia, where diverse cultures thrive from east to west and the industries of the new era flourish. You can sail the seas and explore every corner of a world that changes from day to night.\n\n4. Each traveler has a unique set of Path Actions they can use to battle townspeople, obtain items, take others along in their travels, and more. Where will you go? What will you do? Every path is yours to take.\n\n5. Familiar mechanics from the original game have been preserved, like the freedom to develop your travelers’ jobs and skills, as well as the Break and Boost system that made battles so exhilarating. New mechanics have also been added.\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/octopath-traveler-ii-cover.webp",
+        "coverSmall": "/media/octopath-traveler-ii-cover-small.webp",
+        "banner": "/media/octopath-traveler-ii-banner.webp",
+        "icon": "/media/octopath-traveler-ii-icon.webp",
+        "screenshots": [
+          "/media/octopath-traveler-ii-screen-1.webp",
+          "/media/octopath-traveler-ii-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=-jXBsqSXD0U",
+      "trailerTitle": "OCTOPATH TRAVELER II - Announcement Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Octopath%20Traveler%20II",
+      "metacritic": {
+        "score": 85,
+        "url": "https://www.metacritic.com/game/octopath-traveler-ii/",
+        "reviewCount": 61,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.323Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100A3501946E000",
+      "nsuId": "70010000058128",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100E65002BB8000",
+      "slug": "stardew-valley",
+      "titleZh": "星露谷物语",
+      "titleOriginal": "Stardew Valley",
+      "aliases": [
+        "Stardew Valley",
+        "Stardew Valley"
+      ],
+      "platform": "switch",
+      "releaseDate": "2017-10-05",
+      "developer": "ConcernedApe",
+      "publisher": "ConcernedApe",
+      "genres": [
+        "RPG",
+        "Simulation"
+      ],
+      "descriptionZh": "继承一座荒废农场，种植、养殖、采矿、钓鱼，在小镇里过自己的田园生活。",
+      "descriptionOriginal": "You’ve inherited your grandfather’s old farm plot in Stardew Valley. Armed with hand-me-down tools and a few coins, you set out to begin your new life. Can you learn to live off the land and turn these overgrown fields into a thriving home? It won’t be easy. Ever since Joja Corporation came to town, the old ways of life have all but disappeared. The community center, once the town’s most vibrant hub of activity, now lies in shambles. But the valley seems full of opportunity. With a little dedication, you might just be the one to restore Stardew Valley to greatness!\n\nNow with Multiplayer! Invite 1-3 players to join you in the valley! Players can work together to build a thriving farm, share resources, and build relationships with townspeople or each other. As more hands are better than one, players have the option to scale profit margin on produce sold for a more challenging experience.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/stardew-valley-cover.webp",
+        "coverSmall": "/media/stardew-valley-cover-small.webp",
+        "banner": "/media/stardew-valley-banner.webp",
+        "icon": "/media/stardew-valley-icon.webp",
+        "screenshots": [
+          "/media/stardew-valley-screen-1.webp",
+          "/media/stardew-valley-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=FjJx6u_5RdU",
+      "trailerTitle": "Stardew Valley - Trailer (Nintendo Switch)",
+      "trailerSource": "Nintendo UK",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Stardew%20Valley",
+      "metacritic": {
+        "score": 87,
+        "url": "https://www.metacritic.com/game/stardew-valley/",
+        "reviewCount": 15,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.324Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100E65002BB8000",
+      "nsuId": "70010000001801",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100633007D48000",
+      "slug": "hollow-knight",
+      "titleZh": "空洞骑士",
+      "titleOriginal": "Hollow Knight",
+      "aliases": [
+        "Hollow Knight",
+        "Hollow Knight"
+      ],
+      "platform": "switch",
+      "releaseDate": "2018-06-12",
+      "developer": "Team Cherry",
+      "publisher": "Team Cherry",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Platformer"
+      ],
+      "descriptionZh": "手绘风虫之国探索，类银河恶魔城动作冒险，挑战首领并寻找隐藏秘密。",
+      "descriptionOriginal": "Hollow Knight is a classically styled 2D action adventure across a vast interconnected world. Explore twisting caverns, ancient cities and deadly wastes; battle tainted creatures and befriend bizarre bugs; and solve ancient mysteries at the kingdom's heart.\n\nIncludes free content packs! All new quests, boss battles and secrets!\n• Hidden Dreams: Mighty new foes emerge! New Boss fights. New Upgrades. New Music.\n• The Grimm Troupe: Light the Nightmare Lantern. Summon the Troupe. New Major Quest. New Boss Fights. New Charms. New Enemies. New Friends.\n• Lifeblood: New mapping tools. New Boss fight. Upgraded Bosses. New Music. Hidden Extras!\n• Godmaster: Take your place amongst the Gods. New Characters and Quests. New Boss Fights. Hidden Surprises!\n\nGame Features\n• Classic side-scrolling action, with all the modern trimmings.\n• Forge your own path! The world of Hallownest is expansive and open. Choose which paths you take, which enemies you face and find your own way forward.\n• Evolve with powerful new skills and abilities! Gain spells, strength and speed. Leap to new heights on ethereal wings. Dash forward in a blazing flash. Blast foes with fiery Soul!\n• Equip Charms! Ancient relics that offer bizarre new powers and abilities. Choose your favourites and make your journey unique!\n• An enormous cast of cute and creepy characters all brought to life with traditional 2D frame-by-frame animation.\n• Over 140 enemies! 30 epic bosses! Face ferocious beasts and vanquish ancient knights on your quest through the kingdom.\n• Chart your journey with extensive mapping tools. Buy compasses, quills, maps and pins to enhance your understanding of Hollow Knight’s many twisting landscapes.\n• A haunting, intimate score accompanies the player on their journey, composed by Christopher Larkin.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/hollow-knight-cover.webp",
+        "coverSmall": "/media/hollow-knight-cover-small.webp",
+        "banner": "/media/hollow-knight-banner.webp",
+        "icon": "/media/hollow-knight-icon.webp",
+        "screenshots": [
+          "/media/hollow-knight-screen-1.webp",
+          "/media/hollow-knight-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=kWo5g-tsBNk",
+      "trailerTitle": "Hollow Knight - Launch Trailer - Nintendo E3 2018",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Hollow%20Knight",
+      "metacritic": {
+        "score": 90,
+        "url": "https://www.metacritic.com/game/hollow-knight/",
+        "reviewCount": 30,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.324Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100633007D48000",
+      "nsuId": "70010000003208",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100535012974000",
+      "slug": "hades",
+      "titleZh": "哈迪斯",
+      "titleOriginal": "Hades",
+      "aliases": [
+        "Hades",
+        "Hades"
+      ],
+      "platform": "switch",
+      "releaseDate": "2020-09-17",
+      "developer": "Supergiant Games",
+      "publisher": "Supergiant Games",
+      "genres": [
+        "Action",
+        "Adventure",
+        "RPG"
+      ],
+      "descriptionZh": "冥界王子尝试逃出地府，每次失败都会变强，体验快节奏 rogue-lite 动作战斗。",
+      "descriptionOriginal": "BATTLE OUT OF HELL\nAs the immortal Prince of the Underworld, you'll wield the powers and mythic weapons of Olympus to break free from the clutches of the god of the dead himself, while growing stronger and unraveling more of the story with each unique escape attempt.\n\nUNLEASH THE FURY OF OLYMPUS\nThe Olympians have your back! Meet Zeus, Athena, Poseidon, and many more, and choose from their dozens of powerful Boons that enhance your abilities. There are thousands of viable character builds to discover as you go.\n\nBEFRIEND GODS, GHOSTS, AND MONSTERS\nA fully-voiced cast of colorful, larger-than-life characters is waiting to meet you! Grow your relationships with them, and experience thousands of unique story events as you learn about what's really at stake for this big, dysfunctional family.\n\nBUILT FOR REPLAYABILITY\nNew surprises await each time you delve into the ever-shifting Underworld, whose guardian bosses will remember you. Use the powerful Mirror of Night to grow permanently stronger, and give yourself a leg up the next time you run away from home.\n\nNOTHING IS IMPOSSIBLE\nPermanent upgrades mean you don't have to be a god yourself to experience the exciting combat and gripping story. Though, if you happen to be one, crank up the challenge and get ready for some white-knuckle action that will put your well-practiced skills to the test.\n\nSIGNATURE SUPERGIANT STYLE\nThe rich, atmospheric presentation and unique melding of gameplay and narrative that's been core to Supergiant's games is here in full force: spectacular hand-painted environments and a blood-pumping original score bring the Underworld to life.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/hades-cover.webp",
+        "coverSmall": "/media/hades-cover-small.webp",
+        "banner": "/media/hades-banner.webp",
+        "icon": "/media/hades-icon.webp",
+        "screenshots": [
+          "/media/hades-screen-1.webp",
+          "/media/hades-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=mD8x5xLHRho",
+      "trailerTitle": "Hades - Launch Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Hades",
+      "metacritic": {
+        "score": 93,
+        "url": "https://www.metacritic.com/game/hades/",
+        "reviewCount": 51,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.324Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100535012974000",
+      "nsuId": "70010000033131",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100D2F00D5C0000",
+      "slug": "nintendo-switch-sports",
+      "titleZh": "任天堂运动",
+      "titleOriginal": "Nintendo Switch Sports",
+      "aliases": [
+        "Nintendo Switch Sports",
+        "Nintendo Switch™ Sports"
+      ],
+      "platform": "switch",
+      "releaseDate": "2022-04-29",
+      "developer": "Nintendo",
+      "publisher": "Nintendo",
+      "genres": [
+        "Sports",
+        "Multiplayer",
+        "Party"
+      ],
+      "descriptionZh": "使用 Joy-Con 游玩网球、保龄球、足球等体感运动，支持本地与在线对战。",
+      "descriptionOriginal": "Get moving* with Basketball**, Golf**, Soccer, Volleyball, Bowling, Tennis, Badminton, and Chambara (swordplay) using Joy-Con™ controllers! Controls are intuitive, so you can hit the court (or lanes, or field, or arena) and get started. With controlled motions you can curve your bowling ball, add spin to a tennis shot, or even use a Joy-Con with the included Leg Strap accessory to kick the ball in Soccer. Family and friends can join in on the fun on the same system*** or online****.\n\nPlay online and face opponents near and far to earn in-game rewards or aim for the Pro League\n\nFace off against opponents worldwide and strive to reach the Pro League in every sport. As you play online in random matchmaking, redeem points you earn for in-game rewards like outfits, sports accessories, gear, and much more for your avatar. The selection of items rotates each week, so check back and see what’s in stock!\n\nPlay with friends and family in the same room or across the world\n\nBowl, spike, and duel with friends in all 8 sports! Pass a Joy-Con controller to a friend for some 1v1, 2v2, or a free-for-all that will get everyone moving. In Bowling, all players can bowl simultaneously—no waiting for your turn. Play each sport online, or team up with a friend on the same system to take on opponents near and far in team sports like Basketball, Volleyball and Tennis.\n\n",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/nintendo-switch-sports-cover.webp",
+        "coverSmall": "/media/nintendo-switch-sports-cover-small.webp",
+        "banner": "/media/nintendo-switch-sports-banner.webp",
+        "icon": "/media/nintendo-switch-sports-icon.webp",
+        "screenshots": [
+          "/media/nintendo-switch-sports-screen-1.webp",
+          "/media/nintendo-switch-sports-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=SqSMxb9txSw",
+      "trailerTitle": "Nintendo Switch Sports - Launch Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Nintendo%20Switch%20Sports",
+      "metacritic": {
+        "score": 72,
+        "url": "https://www.metacritic.com/game/nintendo-switch-sports/",
+        "reviewCount": 118,
+        "sentiment": "Mixed or average",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.324Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100D2F00D5C0000",
+      "nsuId": "70010000049931",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01006FE013472000",
+      "slug": "mario-party-superstars",
+      "titleZh": "马力欧派对 超级明星",
+      "titleOriginal": "Mario Party Superstars",
+      "aliases": [
+        "Mario Party Superstars",
+        "Mario Party™ Superstars"
+      ],
+      "platform": "switch",
+      "releaseDate": "2021-10-29",
+      "developer": "Nd Cube",
+      "publisher": "Nintendo",
+      "genres": [
+        "Party",
+        "Multiplayer"
+      ],
+      "descriptionZh": "收录经典棋盘与迷你游戏的派对游戏，最多四人同乐，适合朋友聚会。",
+      "descriptionOriginal": "Roll your dice and race to get the most stars (and sabotage your opponents) on 5 game boards. Each board is filled with treats and tricks—plant flowers (and Piranha Plants) on the delectable Peach’s Birthday Cake board or go intergalactic on the Space Land board. With minigames, star-stealing ghosts, and the troublemaking Bowser, you can turn the tables on your friends and family in an instant. Want to play with far-off friends and family? All modes can be played online*!\n\nTake on 100 classic minigames fit for the whole family\n\nTry your hand at a superstar collection of minigames from throughout the Mario Party™ series. Whether you are sharpening your skills solo or challenging your family at game night, there is nothing quite like being the last one standing in Booksquirm or surviving a penguin stampede in Pushy Penguins. All minigames are played with button controls, so you can stick to the Joy-Con™ controller or bust out the Nintendo Switch™ Pro Controller or a Nintendo Switch Lite system.\n\nParty with superstars near or far\n\nBring the party anytime, anywhere with same-system**, local wireless**, or online* play. Use stickers to praise or pester fellow players as you race across the board collecting stars. All modes support online multiplayer, so you can hop in with friends for a few minigames or a marathon 30-turn match. Victory is just as sweet (and stealing stars is just as satisfying) from anywhere across the globe.",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/mario-party-superstars-cover.webp",
+        "coverSmall": "/media/mario-party-superstars-cover-small.webp",
+        "banner": "/media/mario-party-superstars-banner.webp",
+        "icon": "/media/mario-party-superstars-icon.webp",
+        "screenshots": [
+          "/media/mario-party-superstars-screen-1.webp",
+          "/media/mario-party-superstars-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=2jEq0F656aY",
+      "trailerTitle": "Mario Party Superstars - Overview Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Mario%20Party%20Superstars",
+      "metacritic": {
+        "score": 80,
+        "url": "https://www.metacritic.com/game/mario-party-superstars/",
+        "reviewCount": 97,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.330Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01006FE013472000",
+      "nsuId": "70010000042934",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "0100DCA0064A6000",
+      "slug": "luigis-mansion-3",
+      "titleZh": "路易吉洋馆3",
+      "titleOriginal": "Luigi's Mansion 3",
+      "aliases": [
+        "Luigi's Mansion 3",
+        "Luigi’s Mansion™ 3"
+      ],
+      "platform": "switch",
+      "releaseDate": "2019-10-31",
+      "developer": "Next Level Games",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "descriptionZh": "路易吉在恐怖酒店用吸尘器捕捉幽灵，一边解谜一边探索酒店楼层。",
+      "descriptionOriginal": "Luigi’s invited to the towering Last Resort hotel, but when Mario and friends go missing, our green-clad hero will have to conquer his fears to save them! Slam, blow away, and vacuum up ghosts with the all-new Poltergust G-00, and join forces with Gooigi to overcome the puzzling contraptions and mischievous boss on each themed floor. And that’s just the Last Resort. Enter the ScareScraper for 8-player local wireless* or online** co-op gameplay. \n\nSee if you can defeat all the ghosts, rescue all the toads, or clear other objectives before time runs out…in the ScareScraper! And for more mini-game madness, compete on teams at the ScreamPark! Whether you play with friends or wander the hotel alone, you’ll be sucked in by the atmospheric music and ghoulish décor of every cobwebby corner you explore. Why not take in the cinematic sights and sounds with a friend? In the main adventure, you and a friend can play together as Luigi and Gooigi in two-player co-op! Gooigi can walk on spikes, slip through tight spaces, and help Luigi overcome obstacles he can’t tackle alone. Never hurts to have a friend in this hotel; it may not be very spooky, but Luigi begs to differ!\n\n•\tCatch ghosts and solve puzzles to rescue Mario and friends in the Last Resort hotel\n•\tEach floor of this towering hotel is themed, from the décor to the puzzles to boss!\n•\tUtilize the functions of the all-new Poltergust G-00: Pummel ghosts with a Slam, break through defenses with the Suction Shot, and blow back groups with a Burst\n•\tLuigi can call upon and control Gooigi, his all-green doppelganger, who can do what Luigi can’t\n•\tGooigi can slip through tight spaces, walk on spikes, and help Luigi overcome obstacles\n•\tChange between Luigi and Gooigi in single player, or let a friend play as Gooigi for 2-player co-op\n•\tUp to 8 players can work together to ascend the ScareScraper via local wireless or online\n•\tIt’s Team Luigi vs. Team Gooigi in a mini-game battle to see which is the ultimate team of ghost hunters",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/luigis-mansion-3-cover.webp",
+        "coverSmall": "/media/luigis-mansion-3-cover-small.webp",
+        "banner": "/media/luigis-mansion-3-banner.webp",
+        "icon": "/media/luigis-mansion-3-icon.webp",
+        "screenshots": [
+          "/media/luigis-mansion-3-screen-1.webp",
+          "/media/luigis-mansion-3-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=rgldcSmxY5o",
+      "trailerTitle": "Luigi’s Mansion 3 - Overview Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Luigi%27s%20Mansion%203",
+      "metacritic": {
+        "score": 86,
+        "url": "https://www.metacritic.com/game/luigis-mansion-3/",
+        "reviewCount": 112,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.330Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100DCA0064A6000",
+      "nsuId": "70010000001620",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "01006C300E9F0000",
+      "slug": "dragon-quest-xi-s",
+      "titleZh": "勇者斗恶龙XI S 寻觅逝去的时光 决定版",
+      "titleOriginal": "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
+      "aliases": [
+        "Dragon Quest XI S: Echoes of an Elusive Age - Definitive Edition",
+        "DRAGON QUEST® XI S: Echoes of an Elusive Age – Definitive Edition"
+      ],
+      "platform": "switch",
+      "releaseDate": "2019-09-27",
+      "developer": "Square Enix",
+      "publisher": "SQUARE ENIX",
+      "genres": [
+        "RPG",
+        "Adventure"
+      ],
+      "descriptionZh": "勇者寻找世界树，与伙伴穿越过去与现在，体验经典日式 RPG 的决定版。",
+      "descriptionOriginal": "You are the Luminary, the hunted hero who will protect the land from destruction in the latest RPG from the iconic DRAGON QUEST® series. With a ragtag band of adventurers, you’ll engage in well-balanced, turn-based battles and embark on quests across the kingdom of Erdrea. Forge gear, develop party members’ skills, and alter their outfits without changing gear in this edition of the game! This version also lets you ride and attack with monsters on the field to earn experience points, as well as change between HD or 16-bit visuals, symphonic or synth music, and English or Japanese audio. Complete the tale with new character-focused stories, and travel to past DRAGON QUEST worlds!\n\nAcross the land, you’ll meet the mysterious Tockles—creatures that allow you to visit 2D, 16-bit versions of areas from popular entries in the series like DRAGON QUEST IV and DRAGON QUEST VIII! It’s fun to see these classic worlds reimagined in retro style, meshing perfectly with the main game’s 2D mode. Like all past DRAGON QUEST games, this one’s character designs are based on the signature style of famed artist Akira Toriyama. Paired with the voiced dialogue, the rich personalities of your most loyal companions and fiercest enemies are brought to life, so you can fully immerse yourself in this quest to discover the Luminary’s true heritage and awaken your power. For a greater challenge, start the game with the Draconian Quest setting, and capture your favorite moments with Photo Mode!",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/dragon-quest-xi-s-cover.webp",
+        "coverSmall": "/media/dragon-quest-xi-s-cover-small.webp",
+        "banner": "/media/dragon-quest-xi-s-banner.webp",
+        "icon": "/media/dragon-quest-xi-s-icon.webp",
+        "screenshots": [
+          "/media/dragon-quest-xi-s-screen-1.webp",
+          "/media/dragon-quest-xi-s-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=PgfOu4dEIDw",
+      "trailerTitle": "DRAGON QUEST XI S: Echoes of an Elusive Age - Definitive Age - Overview Trailer - Nintendo Switch",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Dragon%20Quest%20XI%20S%3A%20Echoes%20of%20an%20Elusive%20Age%20-%20Definitive%20Edition",
+      "metacritic": {
+        "score": 91,
+        "url": "https://www.metacritic.com/game/dragon-quest-xi-s-echoes-of-an-elusive-age/",
+        "reviewCount": 51,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:24.330Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01006C300E9F0000",
+      "nsuId": "70010000021451",
+      "featured": false,
+      "tracked": true
+    },
+    {
+      "id": "010055D009F78000",
+      "slug": "fire-emblem-three-houses",
+      "titleZh": "火焰纹章 风花雪月",
+      "titleOriginal": "Fire Emblem: Three Houses",
+      "aliases": [
+        "Fire Emblem: Three Houses",
+        "Fire Emblem™: Three Houses"
+      ],
+      "platform": "switch",
+      "releaseDate": "2019-07-26",
+      "developer": "Intelligent Systems",
+      "publisher": "Nintendo",
+      "genres": [
+        "RPG",
+        "Strategy"
+      ],
+      "descriptionZh": "在芙朵拉大陆的士官学校，三位级长与主角因命运相遇，围绕纹章与信仰展开策略战棋物语。",
+      "descriptionOriginal": "War is coming to the continent of Fódlan. Here, order is maintained by the Church of Seiros, which hosts the prestigious Officer’s Academy within its headquarters. You are invited to teach one of its three mighty houses, each comprised of students brimming with personality and represented by a royal from one of three territories. As their professor, you must lead your students in their academic lives and in turn-based, tactical RPG battles wrought with strategic, new twists to overcome. Which house, and which path, will you choose? ",
+      "descriptionSource": "Nintendo eShop via Nlib + 人工中文摘要",
+      "media": {
+        "cover": "/media/fire-emblem-three-houses-cover.webp",
+        "coverSmall": "/media/fire-emblem-three-houses-cover-small.webp",
+        "banner": "/media/fire-emblem-three-houses-banner.webp",
+        "icon": "/media/fire-emblem-three-houses-icon.webp",
+        "screenshots": [
+          "/media/fire-emblem-three-houses-screen-1.webp",
+          "/media/fire-emblem-three-houses-screen-2.webp"
+        ]
+      },
+      "trailerUrl": "https://www.youtube.com/watch?v=rkux5h0PeXo",
+      "trailerTitle": "Fire Emblem Three Houses - Official Game Trailer - Nintendo E3 2018",
+      "trailerSource": "Nintendo of America",
+      "officialUrl": "https://www.nintendo.com/us/search/?q=Fire%20Emblem%3A%20Three%20Houses",
+      "metacritic": {
+        "score": 89,
+        "url": "https://www.metacritic.com/game/fire-emblem-three-houses/",
+        "reviewCount": 109,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-23T14:42:44.356Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "010055D009F78000",
+      "nsuId": "70010000007606",
+      "featured": false,
+      "tracked": true
+    }
+  ]
+}

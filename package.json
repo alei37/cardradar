@@ -1,0 +1,26 @@
+{
+  "name": "cardradar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "description": "Switch cartridge price radar — a public price tracker for Pinduoduo 百亿补贴 Switch cartridge prices.",
+  "license": "MIT",
+  "scripts": {
+    "dev:server": "pnpm --filter @cardradar/server dev",
+    "dev:web": "pnpm --filter @cardradar/web dev",
+    "build": "pnpm --filter @cardradar/shared build && pnpm --filter @cardradar/catalog build && pnpm --filter @cardradar/server build && pnpm --filter @cardradar/web build",
+    "start": "pnpm --filter @cardradar/server start",
+    "catalog:fetch": "pnpm --filter @cardradar/catalog run fetch",
+    "seed": "pnpm --filter @cardradar/server seed",
+    "collect": "node tools/collect-brand-feed.mjs",
+    "test": "pnpm --filter @cardradar/server exec node --import tsx --test ../../tests/price.test.ts"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "25.19.0",
+    "sharp": "^0.35.6"
+  }
+}

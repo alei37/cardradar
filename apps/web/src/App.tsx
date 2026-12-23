@@ -1,0 +1,35 @@
+import { Route, Routes } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { Radar } from 'lucide-react';
+import { Layout } from './components/Layout';
+import { AboutPage } from './pages/AboutPage';
+import { CatalogPage } from './pages/CatalogPage';
+import { GamePage } from './pages/GamePage';
+import { HomePage } from './pages/HomePage';
+
+function NotFoundPage() {
+  return (
+    <div className="page-state">
+      <Radar size={42} />
+      <h1>信号丢失了</h1>
+      <p>这个地址没有对应的卡带，也许它被收进了别的收藏柜。</p>
+      <Link to="/catalog" className="button button-primary">
+        回到卡带库
+      </Link>
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="catalog" element={<CatalogPage />} />
+        <Route path="games/:slug" element={<GamePage />} />
+        <Route path="about" element={<AboutPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}

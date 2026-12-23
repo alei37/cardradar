@@ -1,0 +1,321 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpDown, Filter, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import type { GameWithPrice } from '@cardradar/shared';
+import { fetchGames } from '../api';
+import type { GamesResponse } from '../api';
+import { GameCard } from '../components/GameCard';
+import { useDocumentTitle } from '../hooks';
+import { cx, genreLabel } from '../utils';
+
+const SORT_OPTIONS = [
+  { value: 'featured', label: '推荐优先' },
+  { value: 'score_desc', label: 'MC 评分从高到低' },
+  { value: 'price_asc', label: '券后价从低到高' },
+  { value: 'newest', label: '最新发售' },
+  { value: 'name', label: '名称排序' },
+];
+
+const PLATFORM_OPTIONS = [
+  { value: '', label: '全部平台' },
+  { value: 'switch', label: 'Switch' },
+  { value: 'switch2', label: 'Switch 2' },
+];
+
+const SCORE_OPTIONS = [
+  { value: '', label: '全部分数' },
+  { value: '85', label: '85 分以上' },
+  { value: '90', label: '90 分以上' },
+];
+
+const PRICE_OPTIONS = [
+  { value: '', label: '全部价格' },
+  { value: 'under100', label: '¥100 以下' },
+  { value: '100-200', label: '¥100–200' },
+  { value: '200-300', label: '¥200–300' },
+  { value: '300plus', label: '¥300 以上' },
+];
+
+function matchesQuery(game: GameWithPrice, query: string): boolean {
+  if (!query.trim()) return true;
+  const needle = query.trim().toLowerCase().replace(/\s+/g, '');
+  const haystack = [game.titleZh, game.titleOriginal, ...(game.aliases ?? [])]
+    .join(' ')
+    .toLowerCase()
+    .replace(/\s+/g, '');
+  return haystack.includes(needle);
+}
+
+function matchesPrice(game: GameWithPrice, range: string): boolean {
+  if (!range) return true;
+  const price = game.price?.finalPrice;
+  if (price == null) return false;
+  if (range === 'under100') return price < 100;
+  if (range === '100-200') return price >= 100 && price <= 200;
+  if (range === '200-300') return price >= 200 && price <= 300;
+  if (range === '300plus') return price > 300;
+  return true;
+}
+
+function sortGames(games: GameWithPrice[], sort: string): GameWithPrice[] {
+  const score = (game: GameWithPrice) => game.metacritic?.score ?? -1;
+  const price = (game: GameWithPrice) => game.price?.finalPrice ?? Number.POSITIVE_INFINITY;
+  return [...games].sort((a, b) => {
+    switch (sort) {
+      case 'price_asc':
+        return price(a) - price(b) || score(b) - score(a);
+      case 'score_desc':
+        return score(b) - score(a) || a.titleZh.localeCompare(b.titleZh, 'zh-CN');
+      case 'newest':
+        return (b.releaseDate ?? '').localeCompare(a.releaseDate ?? '') || score(b) - score(a);
+      case 'name':
+        return a.titleZh.localeCompare(b.titleZh, 'zh-CN');
+      case 'featured':
+      default:
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || score(b) - score(a);
+    }
+  });
+}
+
+export function CatalogPage() {
+  useDocumentTitle('卡带库 · CardRadar 卡带雷达');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [data, setData] = useState<GamesResponse | null>(null);
+  const [error, setError] = useState('');
+  const [query, setQuery] = useState(searchParams.get('q') ?? '');
+
+  const qParam = searchParams.get('q') ?? '';
+  const sort = searchParams.get('sort') ?? 'featured';
+  const platform = searchParams.get('platform') ?? '';
+  const genre = searchParams.get('genre') ?? '';
+  const score = searchParams.get('score') ?? '';
+  const priceRange = searchParams.get('price') ?? '';
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchGames()
+      .then((result) => {
+        if (!cancelled) setData(result);
+      })
+      .catch((reason: unknown) => {
+        if (!cancelled) setError(reason instanceof Error ? reason.message : '加载失败');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    setQuery(qParam);
+  }, [qParam]);
+
+  const updateParam = (key: string, value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
+  };
+
+  const onQueryChange = (value: string) => {
+    setQuery(value);
+    const next = new URLSearchParams(searchParams);
+    if (value.trim()) next.set('q', value.trim());
+    else next.delete('q');
+    setSearchParams(next, { replace: true });
+  };
+
+  const clearFilters = () => {
+    setQuery('');
+    setSearchParams(new URLSearchParams(), { replace: true });
+  };
+
+  const games = data?.games ?? [];
+  const filtered = useMemo(() => {
+    let list = games.filter((game) => matchesQuery(game, qParam));
+    if (platform) list = list.filter((game) => game.platform === platform);
+    if (genre) list = list.filter((game) => game.genres.includes(genre));
+    if (score) list = list.filter((game) => (game.metacritic?.score ?? -1) >= Number(score));
+    list = list.filter((game) => matchesPrice(game, priceRange));
+    return sortGames(list, sort);
+  }, [games, qParam, platform, genre, score, priceRange, sort]);
+
+  const genres = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const game of games) {
+      for (const item of game.genres) counts.set(item, (counts.get(item) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([value]) => value);
+  }, [games]);
+
+  const hasFilters = Boolean(qParam || sort !== 'featured' || platform || genre || score || priceRange);
+  const pricedCount = games.filter((game) => game.price?.finalPrice != null).length;
+
+  return (
+    <div className="catalog-page">
+      <div className="page-heading">
+        <div>
+          <span className="section-kicker">
+            <SlidersHorizontal size={13} /> CARTRIDGE LIBRARY
+          </span>
+          <h1>卡带库</h1>
+          <p>
+            共收录 {games.length} 款卡带，其中 {pricedCount} 款有已核实报价。按评分、价格或类型慢慢挑。
+          </p>
+        </div>
+        <div className="catalog-count">
+          <strong>{filtered.length}</strong>
+          <span>款符合条件</span>
+        </div>
+      </div>
+
+      <div className="filter-panel">
+        <div className="filter-search">
+          <Search size={19} aria-hidden="true" />
+          <input
+            value={query}
+            onChange={(event) => onQueryChange(event.target.value)}
+            placeholder="搜索：塞尔达、马力欧、RPG…"
+            aria-label="搜索卡带库"
+          />
+          {query && (
+            <button type="button" className="clear-input" onClick={() => onQueryChange('')} aria-label="清空搜索">
+              ×
+            </button>
+          )}
+        </div>
+        <div className="filter-sort">
+          <label htmlFor="catalog-sort">
+            <ArrowUpDown size={15} /> 排序
+          </label>
+          <select id="catalog-sort" value={sort} onChange={(event) => updateParam('sort', event.target.value)}>
+            {SORT_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="filter-groups">
+        <div className="filter-row">
+          <span className="filter-label">
+            <Filter size={13} /> 平台
+          </span>
+          <div className="filter-pills">
+            {PLATFORM_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', platform === option.value && 'is-active')}
+                onClick={() => updateParam('platform', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">评分</span>
+          <div className="filter-pills">
+            {SCORE_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', score === option.value && 'is-active')}
+                onClick={() => updateParam('score', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">价格</span>
+          <div className="filter-pills">
+            {PRICE_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', priceRange === option.value && 'is-active')}
+                onClick={() => updateParam('price', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {genres.length > 0 && (
+          <div className="filter-row">
+            <span className="filter-label">类型</span>
+            <div className="filter-pills">
+              <button
+                type="button"
+                className={cx('filter-pill', !genre && 'is-active')}
+                onClick={() => updateParam('genre', '')}
+              >
+                全部
+              </button>
+              {genres.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={cx('filter-pill', genre === item && 'is-active')}
+                  onClick={() => updateParam('genre', genre === item ? '' : item)}
+                >
+                  {genreLabel(item)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {hasFilters && (
+          <button type="button" className="clear-filters" onClick={clearFilters}>
+            <RotateCcw size={14} /> 清除筛选
+          </button>
+        )}
+      </div>
+
+      {error && (
+        <div className="inline-error">
+          <strong>加载失败：</strong> {error}
+          <button type="button" onClick={() => window.location.reload()}>
+            重试
+          </button>
+        </div>
+      )}
+
+      {!data && !error ? (
+        <div className="game-grid skeleton-grid">
+          {Array.from({ length: 8 }, (_, index) => (
+            <div className="skeleton-card" key={index}>
+              <span className="skeleton-art" />
+              <span className="skeleton-line" />
+              <span className="skeleton-line short" />
+            </div>
+          ))}
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="empty-state">
+          <div className="empty-icon">
+            <Search size={28} />
+          </div>
+          <h2>这盒卡带还没上架</h2>
+          <p>换一个关键词，或者把筛选条件放松一点。</p>
+          <button type="button" className="button button-primary" onClick={clearFilters}>
+            清除筛选
+          </button>
+        </div>
+      ) : (
+        <div className="game-grid">
+          {filtered.map((game, index) => (
+            <GameCard key={game.id} game={game} priority={index < 4} showLowest />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

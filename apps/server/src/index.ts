@@ -1,0 +1,218 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
+import { z } from 'zod';
+import {
+  getGameWithPrice,
+  getHistory,
+  getObservations,
+  getOffers,
+  getPriceSummaries,
+  getStats,
+  ingestObservations,
+  DATA_DIR,
+  listGamesWithPrice,
+  openDb,
+  findGame,
+  ROOT,
+  seedFromCatalog,
+  type DB,
+} from './db.js';
+
+try {
+  process.loadEnvFile(path.join(ROOT, '.env'));
+} catch {
+  // No local env file is fine.
+}
+
+const db: DB = openDb();
+const existingGames = (db.prepare('SELECT COUNT(*) AS c FROM games').get() as { c: number }).c;
+if (existingGames === 0) {
+  const seeded = seedFromCatalog(db);
+  if (seeded > 0) console.log(`[seed] loaded ${seeded} games from data/catalog.json`);
+}
+
+const app = new Hono();
+const WEB_DIST = path.join(ROOT, 'apps', 'web', 'dist');
+
+app.use('*', cors({ origin: '*', allowMethods: ['GET', 'POST', 'OPTIONS'], allowHeaders: ['Content-Type', 'Authorization'] }));
+
+app.get('/api/health', (c) =>
+  c.json({
+    ok: true,
+    service: 'cardradar',
+    time: new Date().toISOString(),
+    games: (db.prepare('SELECT COUNT(*) AS c FROM games').get() as { c: number }).c,
+  }),
+);
+
+app.get('/api/stats', (c) => c.json(getStats(db)));
+
+function normalize(value: string): string {
+  return value.toLowerCase().replace(/[\s™®©\-_:：·]/g, '');
+}
+
+function sortGames(games: ReturnType<typeof listGamesWithPrice>, sort: string) {
+  const byScore = (a: (typeof games)[number], b: (typeof games)[number]) =>
+    (b.metacritic?.score ?? -1) - (a.metacritic?.score ?? -1);
+  const price = (game: (typeof games)[number]) => game.price?.finalPrice ?? Number.POSITIVE_INFINITY;
+  return [...games].sort((a, b) => {
+    switch (sort) {
+      case 'price_asc':
+        return price(a) - price(b) || byScore(a, b);
+      case 'price_desc':
+        return (b.price?.finalPrice ?? -1) - (a.price?.finalPrice ?? -1) || byScore(a, b);
+      case 'score_desc':
+        return byScore(a, b);
+      case 'newest':
+        return (b.releaseDate ?? '').localeCompare(a.releaseDate ?? '') || byScore(a, b);
+      case 'name':
+        return a.titleZh.localeCompare(b.titleZh, 'zh-CN');
+      case 'featured':
+      default:
+        return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || byScore(a, b);
+    }
+  });
+}
+
+app.get('/api/games', (c) => {
+  const q = c.req.query('q')?.trim() ?? '';
+  const platform = c.req.query('platform');
+  const genre = c.req.query('genre')?.trim() ?? '';
+  const featured = c.req.query('featured') === '1';
+  const minScore = c.req.query('minScore') ? Number(c.req.query('minScore')) : undefined;
+  const maxScore = c.req.query('maxScore') ? Number(c.req.query('maxScore')) : undefined;
+  const minPrice = c.req.query('minPrice') ? Number(c.req.query('minPrice')) : undefined;
+  const maxPrice = c.req.query('maxPrice') ? Number(c.req.query('maxPrice')) : undefined;
+  const sort = c.req.query('sort') ?? 'featured';
+
+  let games = listGamesWithPrice(db);
+  if (q) {
+    const needle = normalize(q);
+    games = games.filter((game) =>
+      normalize([game.titleZh, game.titleOriginal, ...(game.aliases ?? [])].join(' ')).includes(needle),
+    );
+  }
+  if (platform) games = games.filter((game) => game.platform === platform);
+  if (genre) {
+    const g = genre.toLowerCase();
+    games = games.filter((game) => game.genres.some((item) => item.toLowerCase() === g));
+  }
+  if (featured) games = games.filter((game) => game.featured);
+  if (minScore != null) games = games.filter((game) => (game.metacritic?.score ?? -1) >= minScore);
+  if (maxScore != null) games = games.filter((game) => (game.metacritic?.score ?? 101) <= maxScore);
+  if (minPrice != null) games = games.filter((game) => (game.price?.finalPrice ?? -1) >= minPrice);
+  if (maxPrice != null) games = games.filter((game) => (game.price?.finalPrice ?? Infinity) <= maxPrice);
+
+  games = sortGames(games, sort);
+
+  return c.json({
+    games,
+    stats: getStats(db),
+    filters: {
+      platforms: Array.from(new Set(games.map((game) => game.platform))),
+      genres: Array.from(new Set(games.flatMap((game) => game.genres))).sort(),
+    },
+  });
+});
+
+app.get('/api/games/:slug', (c) => {
+  const game = findGame(db, c.req.param('slug'));
+  if (!game) return c.json({ error: 'NOT_FOUND', message: '游戏不存在' }, 404);
+  const summary = getPriceSummaries(db).get(game.id);
+  return c.json({
+    game: getGameWithPrice(db, game, summary),
+    offers: getOffers(db, game.id),
+    history: getHistory(db, game.id),
+    observations: getObservations(db, game.id, 40),
+    stats: getStats(db),
+  });
+});
+
+const observationSchema = z
+  .object({
+    goodsId: z.string().min(2).max(80),
+    gameId: z.string().max(120).optional(),
+    title: z.string().min(1).max(500),
+    shopName: z.string().max(200).optional(),
+    url: z.string().max(2000).optional(),
+    imageUrl: z.string().max(2000).optional(),
+    listPrice: z.number().finite().nonnegative().nullable().optional(),
+    finalPrice: z.number().finite().nonnegative().nullable().optional(),
+    subsidy: z.boolean().optional(),
+    verifiedSubsidy: z.boolean().optional(),
+    couponText: z.string().max(500).optional(),
+    source: z.enum(['search', 'detail', 'activity']).optional(),
+    observedAt: z.string().max(50).optional(),
+    region: z.string().max(40).optional(),
+    edition: z.string().max(120).optional(),
+  })
+  .refine((value) => value.listPrice != null || value.finalPrice != null, {
+    message: 'listPrice 和 finalPrice 至少需要一个',
+  });
+
+const ingestSchema = z.object({
+  observations: z.array(observationSchema).min(1).max(1000),
+});
+
+app.post('/api/ingest/observations', async (c) => {
+  const token = process.env.INGEST_TOKEN;
+  if (token) {
+    const auth = c.req.header('authorization') ?? '';
+    const supplied = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7) : c.req.query('token');
+    if (supplied !== token) return c.json({ error: 'UNAUTHORIZED', message: 'invalid ingest token' }, 401);
+  } else if (process.env.NODE_ENV === 'production') {
+    return c.json({ error: 'INGEST_DISABLED', message: 'INGEST_TOKEN is not configured' }, 503);
+  }
+
+  const body = await c.req.json().catch(() => null);
+  const parsed = ingestSchema.safeParse(body);
+  if (!parsed.success) {
+    return c.json(
+      { error: 'INVALID_BODY', message: '请求格式不正确', issues: parsed.error.issues.slice(0, 10) },
+      400,
+    );
+  }
+  const result = ingestObservations(db, parsed.data.observations);
+  return c.json(result);
+});
+
+// Media and built web assets. API routes above take precedence.
+app.use('/media/*', async (c, next) => {
+  await next();
+  if (c.res.status === 200) {
+    c.header('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+  }
+});
+app.use('/assets/*', async (c, next) => {
+  await next();
+  if (c.res.status === 200) {
+    c.header('Cache-Control', 'public, max-age=31536000, immutable');
+  }
+});
+app.use('/media/*', serveStatic({ root: DATA_DIR }));
+app.use('/*', serveStatic({ root: WEB_DIST }));
+app.get('*', serveStatic({ root: WEB_DIST, path: 'index.html' }));
+
+app.notFound((c) => {
+  if (c.req.path.startsWith('/api/')) return c.json({ error: 'NOT_FOUND' }, 404);
+  if (fs.existsSync(path.join(WEB_DIST, 'index.html'))) {
+    return c.body(fs.readFileSync(path.join(WEB_DIST, 'index.html'), 'utf8'), 200, {
+      'content-type': 'text/html; charset=utf-8',
+    });
+  }
+  return c.text('CardRadar API is running. Web UI is not built yet.', 404);
+});
+
+app.onError((error, c) => {
+  console.error('[server]', error);
+  return c.json({ error: 'INTERNAL_ERROR', message: '服务器开小差了，请稍后再试' }, 500);
+});
+
+const port = Number(process.env.PORT ?? 8787);
+serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, (info) => {
+  console.log(`[cardradar] API + web on http://0.0.0.0:${info.port}`);
+});

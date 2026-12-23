@@ -1,0 +1,148 @@
+# 卡带雷达 · CardRadar
+
+Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多官方「百亿补贴」活动页或商品详情页的明确标注，**不估算、不补零、不伪造报价**；不提供支付、下单、代购或自动兑换积分。
+
+当前是 M0/M1 的公开网页 MVP：28 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187）。
+
+![首页](docs/screenshots/home.webp)
+![卡带库](docs/screenshots/catalog.webp)
+![详情与价格](docs/screenshots/detail.webp)
+
+## 现在能做什么
+
+- **首页**：3D 卡带盒舞台、拖拽旋转/双击回正/卡带盒↔卡带切换、精选 shelf、价格雷达面板、卡带库预览。
+- **卡带库**：搜索、平台/评分/价格/类型筛选、排序，筛选条件同步到 URL。
+- **游戏详情**：动态主色、3D 舞台、百亿补贴价格面板、价格走势图、在售报价、游戏档案、截图灯箱、官方宣传片外链、相关推荐。
+- **价格说明**：券前/券后口径、数据来源、更新节奏与不做什么，全部写清楚。
+- **移动端**：390px 宽度已验证首页、卡带库、详情页布局。
+- **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，Caddy 负责压缩，页面 JS 约 105KB gzip。
+
+## 本地运行
+
+要求 Node >= 22.12、pnpm 12。
+
+```bash
+pnpm install
+pnpm build                 # shared → catalog → server → web
+pnpm seed                  # 将 data/catalog.json 写入 SQLite（保留已有价格）
+pnpm dev:server            # http://127.0.0.1:8787
+```
+
+开发前端时另开一个终端：
+
+```bash
+pnpm dev:web               # http://127.0.0.1:5173，/api 与 /media 代理到 8787
+```
+
+生产模式直接用后端托管已构建的网页：
+
+```bash
+pnpm build && pnpm start
+```
+
+## 目录
+
+```
+apps/server        Hono + node:sqlite API、静态资源、价格入库
+apps/web           React 19 + Vite + 纯 CSS 前端
+packages/shared    类型、价格计算与展示工具
+packages/catalog   Nlib / Metacritic 抓取、媒体转 WebP、生成 catalog.json
+tools/             真实价格采集、预告片查找、自定义封面等脚本
+data/catalog.json  28 款游戏的静态元数据
+data/media/        封面、横幅、图标、截图（WebP）
+data/cardradar.db  SQLite，记录报价与历史
+docs/              截图与说明
+Dockerfile / docker-compose.yml / Caddyfile
+```
+
+## 数据与 API
+
+- `GET /api/games`：支持 `q / sort / platform / score / price / genre` 查询。
+- `GET /api/games/:slug`：游戏、价格摘要、历史、在售报价、相关推荐。
+- `GET /api/stats`：收录数、已有报价数、快照数、最近更新时间。
+- `POST /api/ingest/observations`：采集器推送报价。存在 `INGEST_TOKEN` 时要求 `Authorization: Bearer <token>`；`NODE_ENV=production` 且未配置 token 时直接关闭写入。
+- `/media/*`：WebP 媒体；带 7 天缓存与 stale-while-revalidate。
+- `/assets/*`：Vite 哈希资源；带一年 immutable 缓存。
+
+价格口径：
+
+- `listPrice` 是百亿补贴活动页/商品页展示的券前参考价。
+- `finalPrice` 是活动页/商品页展示的券后或补贴参考价；实际下单金额以下单结算页为准。
+- 只有 `verifiedSubsidy=true` 的报价才展示；`lowestFinal` 只从收录当天起算，不宣称“全网最低”。
+
+## 价格采集
+
+### 当前可用的采集方式：官方百亿补贴活动页
+
+拼多多搜索页在当前登录态下会跳转到官方「安全验证」页，需要人工完成滑块；本项目**不绕过验证**。因此 `tools/collect-brand-feed.mjs` 改为读取公开的百亿补贴活动页 `brand_activity_subsidy.html`，滚动加载商品卡片，按目录匹配合格的 Switch 卡带，读取页面展示价，用真实鼠标点击卡片取得 `goods_id`，再入库。
+
+它复用了本机已有拼多多助手（`dsh-pdd-web-assistant`）的登录 Chrome profile。若路径不同：
+
+```bash
+export PDD_ASSISTANT_PATH=/path/to/dsh-pdd-web-assistant
+# 只把数据写本地 JSON，不推送
+node tools/collect-brand-feed.mjs --game=super-mario-odyssey --dry-run
+# 推送到本地/线上 API
+CARD_INGEST_URL=http://127.0.0.1:8787/api/ingest/observations \
+INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
+```
+
+注意事项：
+
+- 活动页每次加载的商品集合会变化，不能保证一次跑完所有游戏；脚本遇到找不到的卡片会跳过并继续。
+- 活动页价格不是商品详情页结算价；详情页目前对未登录/安全验证状态会隐藏价格。两边都明确标注“百亿补贴”才入库，展示时保留来源与提示。
+- 采集器只把报价 JSON 推到云端，不保存或上传拼多多账号 Cookie。
+- 当前登录 profile 与用户已有的拼多多助手定时任务共享；避免并发打开同一个 profile。
+
+### 预览 / 其他脚本
+
+- `tools/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图、最新视频候选。视频候选可能包含更新/DLC；`tools/find-trailers.mjs` + `tools/apply-trailers.mjs` 已按官方 Nintendo YouTube 频道重新挑选并写入 `trailerUrl`。
+- `tools/make-custom-covers.mjs`：针对 Metacritic 封面来自 PS4/PC 的条目（女神异闻录5 皇家版、哈迪斯、星露谷物语），用官方 eShop 图标生成统一的 Switch 风格封面。
+- 已知限制：Metacritic 只在部分条目上给出 Switch 专属封面；自定义封面会保留 `CARD RADAR` 标记，避免误认作官方盒绘。
+
+## 部署
+
+服务器已有已备案域名、约 5Mbps 带宽。推荐只部署一台 2C2G 级别 ECS：
+
+1. 在项目根目录创建 `.env`：
+
+   ```env
+   DOMAIN=cardradar.example.com
+   INGEST_TOKEN=一个很长的随机串
+   ```
+
+2. 把 `data/catalog.json` 与 `data/media/` 同步到服务器项目目录的 `data/`（SQLite 与媒体会通过 bind mount 持久化）。首次启动时如果 `cardradar.db` 不存在，服务会自动用 `catalog.json` 建库。
+
+3. 服务器开放 80/443，运行：
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+   Caddy 会自动申请 HTTPS 证书并反向代理到应用；应用只在内部 8787 暴露。
+
+4. 验证：
+
+   ```bash
+   curl https://你的域名/api/health
+   ```
+
+带宽策略：网页不托管视频，宣传片只外链；所有图片已转 WebP；构建产物哈希化并长缓存；Caddy 开启 zstd/gzip。当前 5Mbps 足够支撑首屏（约 300–500KB 图片 + 100KB 级 JS）。
+
+> 当前仓库已通过本地 Docker 构建与容器运行验证；尚未部署到具体阿里云主机，因为还需要服务器 SSH 访问方式与最终域名。
+
+## 已知限制与下一步
+
+- 目前只有 1 款游戏有价格；采集范围受官方活动页当前可见商品限制，后续需要扩大品类轮询和定时任务。
+- Switch 2 已作为平台筛选项预留，但目录目前 28 款仍是 Switch 卡带；Switch 2 版卡带尚未加入。
+- 搜索页需要人工通过官方安全验证；目前没有实现自动完成验证。
+- 搜索/详情页的券前/券后价格尚未在登录态下稳定取得；当前用活动页展示价并在页面明确说明。
+- 3D 舞台已支持拖拽、键盘、双击回正；移动端与 5Mbps 仍可继续优化。
+- 下一步 M2：把采集器迁移到独立 `packages/core`，并使用 DSH 插件 API 封装「看板 + 热销/百亿补贴卡片」；当前 DSH 插件还未实现。
+
+## 数据来源与声明
+
+- 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
+- 官方宣传片：Nintendo 官方 YouTube 频道；站内仅外链，不搬运视频。
+- 拼多多价格来自公开的百亿补贴活动页/商品页，仅作信息展示；不提供购买或支付能力，不保证价格持续有效。
+- 本项目与任天堂、Metacritic、拼多多无关联。代码以 MIT 许可证开源；游戏名、商标与图片归各自权利人所有。
