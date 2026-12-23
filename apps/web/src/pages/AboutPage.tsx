@@ -47,8 +47,8 @@ export function AboutPage() {
           <span className="section-kicker">THE SHORT VERSION</span>
           <h2>我们只做三件事：收录卡带、观察价格、如实标注。</h2>
           <p>
-            CardRadar 追踪拼多多百亿补贴的 Switch / Switch 2 实体卡带。价格来自商品页的公开信息，
-            由已登录的采集器核实后入库；本站不提供支付、下单、代购、优惠券兑换或账号服务。
+            CardRadar 追踪拼多多百亿补贴的 Switch / Switch 2 实体卡带。价格来自官方百亿补贴活动页 / 商品页的公开信息，
+            由采集器核对标识后入库；本站不提供支付、下单、代购、优惠券兑换或账号服务。
           </p>
           <div className="about-hero-actions">
             <Link to="/catalog" className="button button-primary">
@@ -98,7 +98,7 @@ export function AboutPage() {
               <BadgeCheck size={16} />
               <div>
                 <strong>游戏资料</strong>
-                <span>任天堂 eShop 元数据（经 Nlib 公开接口）、Metacritic 平台评分与视频链接；中文简介为人工摘要，原文简介标注来源。</span>
+                <span>任天堂 eShop 元数据（经 Nlib 公开接口）、Metacritic 平台评分；官方宣传片来自 Nintendo YouTube 频道。中文简介为人工摘要，原文简介标注来源。</span>
               </div>
             </li>
             <li>
@@ -120,21 +120,21 @@ export function AboutPage() {
               <History size={16} />
               <div>
                 <strong>价格有变化时</strong>
-                <span>立即记录一笔新的 observation，并刷新当天的最低价。</span>
+                <span>每次采集发现新价格都会写入一笔 observation，并刷新当天的最低价。</span>
               </div>
             </li>
             <li>
               <History size={16} />
               <div>
                 <strong>价格没变化时</strong>
-                <span>大约每 6 小时留一条采样，用来证明“这个价格持续存在”。</span>
+                <span>采集器每次运行都会留下采样；当前未内置定时器，部署侧可按约 6 小时调度。</span>
               </div>
             </li>
             <li>
               <History size={16} />
               <div>
                 <strong>超过 7 天没见到</strong>
-                <span>报价会被标记为可能已失效；页面仍保留历史，但不会把它当作当前有效报价。</span>
+                <span>报价会标注为可能已失效，仍保留历史供参考；重新核实到有效报价后会恢复正常。</span>
               </div>
             </li>
           </ul>

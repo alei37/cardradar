@@ -2,7 +2,7 @@
 
 Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多官方「百亿补贴」活动页或商品详情页的明确标注，**不估算、不补零、不伪造报价**；不提供支付、下单、代购或自动兑换积分。
 
-当前是 M0/M1 的公开网页 MVP：28 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187）。
+当前是 M0/M1 的公开网页 MVP：28 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
 
 ![首页](docs/screenshots/home.webp)
 ![卡带库](docs/screenshots/catalog.webp)
@@ -96,7 +96,7 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 
 ### 预览 / 其他脚本
 
-- `tools/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图、最新视频候选。视频候选可能包含更新/DLC；`tools/find-trailers.mjs` + `tools/apply-trailers.mjs` 已按官方 Nintendo YouTube 频道重新挑选并写入 `trailerUrl`。
+- `packages/catalog/src/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图、最新视频候选。视频候选可能包含更新/DLC；`tools/find-trailers.mjs` + `tools/apply-trailers.mjs` 已按官方 Nintendo YouTube 频道重新挑选并写入 `trailerUrl`。
 - `tools/make-custom-covers.mjs`：针对 Metacritic 封面来自 PS4/PC 的条目（女神异闻录5 皇家版、哈迪斯、星露谷物语），用官方 eShop 图标生成统一的 Switch 风格封面。
 - 已知限制：Metacritic 只在部分条目上给出 Switch 专属封面；自定义封面会保留 `CARD RADAR` 标记，避免误认作官方盒绘。
 

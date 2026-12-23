@@ -110,13 +110,14 @@ export function PriceChart({ history, accent = '#e60012' }: PriceChartProps) {
       y: PAD.top + ((max - value) / (max - min)) * plotH,
     }));
 
-    const xTicks =
-      points.length <= 1
-        ? points.map((point) => ({ x: point.x, label: dayLabel(point.t) }))
-        : [points[0]!, points[Math.floor((points.length - 1) / 2)]!, points[points.length - 1]!].map((point) => ({
-            x: point.x,
-            label: dayLabel(point.t),
-          }));
+    const tickIndices =
+      points.length <= 3
+        ? points.map((_, index) => index)
+        : [0, Math.floor((points.length - 1) / 2), points.length - 1];
+    const xTicks = tickIndices.map((index) => {
+      const point = points[index]!;
+      return { x: point.x, label: dayLabel(point.t) };
+    });
 
     return {
       points,
@@ -139,7 +140,7 @@ export function PriceChart({ history, accent = '#e60012' }: PriceChartProps) {
         </span>
         <div>
           <strong>价格曲线正在积累</strong>
-          <p>数据从上线当天开始记录，通常每 6 小时采样一次；有了历史点后会自动画出券前 / 券后走势。</p>
+          <p>数据从上线当天开始记录，采集器每次运行都会留下采样；有了历史点后会自动画出券前 / 券后走势。</p>
         </div>
       </div>
     );

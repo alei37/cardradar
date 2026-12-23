@@ -12,6 +12,11 @@ import type {
 } from '@cardradar/shared';
 
 export const ROOT = path.resolve(import.meta.dirname, '../../..');
+try {
+  process.loadEnvFile(path.join(ROOT, '.env'));
+} catch {
+  // No local env file is fine.
+}
 export const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, 'data');
 export const DB_PATH = process.env.DB_PATH ? path.resolve(process.env.DB_PATH) : path.join(DATA_DIR, 'cardradar.db');
 export const CATALOG_PATH = path.join(DATA_DIR, 'catalog.json');
@@ -352,7 +357,12 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
   db.exec('BEGIN');
   try {
     for (const input of inputs) {
-      const observedAt = input.observedAt ? toDate(input.observedAt).toISOString() : now;
+      const observedDate = input.observedAt ? new Date(input.observedAt) : new Date(now);
+      if (Number.isNaN(observedDate.getTime())) {
+        result.invalid += 1;
+        continue;
+      }
+      const observedAt = observedDate.toISOString();
       const resolvedBefore = resolveGameId(db, input.gameId, input.title);
       const existingListing = db.prepare('SELECT game_id FROM listings WHERE goods_id = ?').get(input.goodsId) as
         | { game_id: string | null }
@@ -441,12 +451,17 @@ function latestOffers(db: DB): LatestObservationRow[] {
     .prepare(
       `SELECT po.*
        FROM price_observations po
-       JOIN (
-         SELECT goods_id, MAX(id) AS max_id
-         FROM price_observations
-         GROUP BY goods_id
-       ) latest ON latest.max_id = po.id
        WHERE po.verified_subsidy = 1
+         AND po.final_price IS NOT NULL
+         AND po.id = (
+           SELECT p2.id
+           FROM price_observations p2
+           WHERE p2.goods_id = po.goods_id
+             AND p2.verified_subsidy = 1
+             AND p2.final_price IS NOT NULL
+           ORDER BY p2.observed_at DESC, p2.id DESC
+           LIMIT 1
+         )
        ORDER BY po.final_price ASC, po.observed_at DESC`,
     )
     .all() as unknown as LatestObservationRow[];
@@ -498,14 +513,17 @@ export function getPriceSummaries(db: DB): Map<string, GamePriceSummary> {
     const best = sorted[0];
     const lowFinal = lowFinalStmt.get(gameId) as { final_price: number; observed_at: string } | undefined;
     const lowList = lowListStmt.get(gameId) as { low: number | null } | undefined;
+    const observedAt = rows.reduce((latestAt, row) => (row.observed_at > latestAt ? row.observed_at : latestAt), '');
+    const observedTime = Date.parse(observedAt);
     result.set(gameId, {
       finalPrice: best?.final_price ?? null,
       listPrice: best?.list_price ?? null,
       lowestFinal: lowFinal?.final_price ?? null,
       lowestList: lowList?.low ?? null,
       lowestAt: lowFinal?.observed_at ?? null,
-      observedAt: rows.reduce((latestAt, row) => (row.observed_at > latestAt ? row.observed_at : latestAt), ''),
+      observedAt: observedAt || null,
       listingCount: rows.length,
+      stale: Number.isFinite(observedTime) && Date.now() - observedTime > 7 * 24 * 60 * 60 * 1000,
     });
   }
   return result;

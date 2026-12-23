@@ -129,8 +129,8 @@ export function Layout() {
           </div>
           <div className="footer-col">
             <strong>数据说明</strong>
-            <span>价格来自拼多多商品页</span>
-            <span>仅展示详情页核实过的报价</span>
+            <span>价格来自拼多多百亿补贴活动页 / 商品页</span>
+            <span>仅展示标注百亿补贴的报价</span>
             <span>历史最低 = 收录以来最低</span>
           </div>
           <div className="footer-col">

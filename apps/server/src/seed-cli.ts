@@ -1,11 +1,4 @@
-import path from 'node:path';
-import { getStats, openDb, ROOT, seedFromCatalog } from './db.js';
-
-try {
-  process.loadEnvFile(path.join(ROOT, '.env'));
-} catch {
-  // ignore missing env
-}
+import { getStats, openDb, seedFromCatalog } from './db.js';
 
 const db = openDb();
 const seeded = seedFromCatalog(db);

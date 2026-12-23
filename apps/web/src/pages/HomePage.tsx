@@ -44,7 +44,8 @@ export function HomePage() {
     const featured = games.filter((game) => game.featured);
     return (featured.length > 0 ? featured : games).slice(0, 5);
   }, [games]);
-  const heroGame = heroGames[heroIndex] ?? games[0];
+  const safeHeroIndex = Math.min(heroIndex, Math.max(heroGames.length - 1, 0));
+  const heroGame = heroGames[safeHeroIndex] ?? games[0];
   const scoreLeaders = useMemo(
     () => [...games].sort((a, b) => (b.metacritic?.score ?? 0) - (a.metacritic?.score ?? 0)).slice(0, 8),
     [games],
@@ -144,9 +145,9 @@ export function HomePage() {
                   key={game.id}
                   type="button"
                   role="tab"
-                  aria-selected={index === heroIndex}
+                  aria-selected={index === safeHeroIndex}
                   aria-label={`切换到 ${game.titleZh}`}
-                  className={cx('hero-thumb', index === heroIndex && 'is-active')}
+                  className={cx('hero-thumb', index === safeHeroIndex && 'is-active')}
                   onClick={() => setHeroIndex(index)}
                 >
                   <img src={mediaUrl(game.media.coverSmall)} alt="" loading="lazy" decoding="async" />
@@ -175,7 +176,7 @@ export function HomePage() {
           <div>
             <strong>首批百亿补贴报价正在核实</strong>
             <p>
-              价格只会展示“详情页确认过的百亿补贴”商品；还未核实到的卡带会如实显示“待采集”，不会用估算数字填充。
+              价格只会展示官方百亿补贴活动页 / 商品详情页确认过的商品；还未核实到的卡带会如实显示“待采集”，不会用估算数字填充。
               收录从上线当天开始，报价和走势会随采集逐步长出来。
             </p>
           </div>
@@ -219,7 +220,7 @@ export function HomePage() {
             </p>
             <div className="radar-meta">
               <span>
-                <BadgeCheck size={15} /> 详情页核实百亿补贴
+                <BadgeCheck size={15} /> 活动页 / 详情页核实百亿补贴
               </span>
               <span>
                 <History size={15} /> 历史从上线日开始
@@ -293,7 +294,7 @@ export function HomePage() {
             <span className="method-number">02</span>
             <h3>只认核实过的百亿补贴</h3>
             <p>
-              搜索页只会产生候选商品；只有打开详情页、确认“官方补贴 / 百亿补贴”后，才会进入公开报价。
+              搜索页只会产生候选商品；只有官方百亿补贴活动页 / 详情页明确标注“官方补贴 / 百亿补贴”后，才会进入公开报价。
             </p>
           </article>
           <article className="method-card method-card-yellow">

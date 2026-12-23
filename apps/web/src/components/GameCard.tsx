@@ -53,8 +53,12 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
           )}
         </div>
         <div className="game-card-art-bottom">
-          {isLowest && showLowest && price?.lowestFinal != null && (
-            <span className="lowest-flag">收录以来最低</span>
+          {price?.stale ? (
+            <span className="stale-flag">可能失效</span>
+          ) : (
+            isLowest && showLowest && price?.lowestFinal != null && (
+              <span className="lowest-flag">收录以来最低</span>
+            )
           )}
           <PriceSticker price={price} size="sm" emptyLabel="待采集" />
         </div>

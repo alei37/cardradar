@@ -36,6 +36,7 @@ import {
   formatDate,
   formatDateTime,
   genreLabel,
+  isHttpUrl,
   pddSearchUrl,
   relativeTime,
   sentimentLabel,
@@ -44,7 +45,7 @@ import {
 
 function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
   const percent = discountPercent(offer.listPrice, offer.finalPrice);
-  const href = offer.url || pddSearchUrl(offer.title);
+  const href = isHttpUrl(offer.url) ? offer.url : pddSearchUrl(offer.title);
   return (
     <article className="offer-card" style={{ '--offer-accent': accent } as CSSProperties}>
       <div className="offer-head">
@@ -104,6 +105,8 @@ export function GamePage() {
     let cancelled = false;
     setLoading(true);
     setError('');
+    setData(null);
+    setAllGames(null);
     setActiveShot(null);
     setDescOpen(false);
     Promise.all([fetchGame(slug), fetchGames()])
@@ -176,12 +179,13 @@ export function GamePage() {
   const price = game.price;
   const hasPrice = price?.finalPrice != null;
   const bestOffer = data.offers[0];
-  const bestHref = bestOffer?.url || pddSearchUrl(`${game.titleZh} switch 卡带`);
+  const bestHref = isHttpUrl(bestOffer?.url) ? bestOffer.url : pddSearchUrl(`${game.titleZh} switch 卡带`);
   const discount = discountPercent(price?.listPrice ?? null, price?.finalPrice ?? null);
   const cover = mediaUrl(game.media.cover ?? game.media.coverSmall);
   const screenshots = (game.media.screenshots ?? []).map(mediaUrl).filter(Boolean);
   const historyStart = data.history[0]?.t ?? null;
   const priceUpdated = price?.observedAt ?? null;
+  const priceStale = Boolean(price?.stale);
 
   return (
     <div className="detail-page" style={{ '--accent': accent } as CSSProperties}>
@@ -213,6 +217,7 @@ export function GamePage() {
               </span>
             )}
             {hasPrice && <span className="data-pill">数据更新 {relativeTime(priceUpdated)}</span>}
+            {priceStale && <span className="data-pill stale-pill">可能已失效</span>}
           </div>
           <h1>{game.titleZh}</h1>
           <p className="detail-original">{game.titleOriginal}</p>
@@ -282,7 +287,7 @@ export function GamePage() {
               </div>
             )}
             <p className="price-disclaimer">
-              <Info size={13} /> 到手参考价来自百亿补贴活动页 / 商品页展示价，实际以下单结算页为准；本站不提供支付、下单或代购。
+              <Info size={13} /> 到手参考价来自百亿补贴活动页 / 商品页展示价，实际以下单结算页为准；本站不提供支付、下单或代购。{priceStale ? ' 最近核实已超过 7 天，当前报价可能已失效。' : ''}
             </p>
           </div>
 
@@ -336,7 +341,7 @@ export function GamePage() {
         <PriceChart history={data.history} accent={accent} />
         <div className="price-history-note">
           <span>
-            <ShieldCheck size={14} /> 只统计详情页核实为官方补贴 / 百亿补贴的报价
+            <ShieldCheck size={14} /> 只统计官方百亿补贴活动页 / 详情页核实的报价
           </span>
           <span>
             <Info size={14} /> “收录以来最低”不是历史全网最低
@@ -368,7 +373,7 @@ export function GamePage() {
             <div>
               <strong>还没有核实到的报价</strong>
               <p>
-                采集器会先搜索候选商品，再打开详情页确认“官方补贴 / 百亿补贴”，确认后才会出现在这里。
+                采集器会读取官方百亿补贴活动页或商品详情页，核对“官方补贴 / 百亿补贴”标识后才会出现在这里。
                 价格数据从上线当天开始积累。
               </p>
             </div>

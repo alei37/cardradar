@@ -11,6 +11,8 @@ const DATA_DIR = path.join(ROOT, 'data');
 const MEDIA_DIR = path.join(DATA_DIR, 'media');
 const CACHE_DIR = path.join(DATA_DIR, '.cache', 'meta');
 const FORCE = process.argv.includes('--refresh');
+const CUSTOM_COVER_SLUGS = new Set(['persona-5-royal', 'hades', 'stardew-valley']);
+let TRAILER_MAP: Record<string, { videoId: string; title: string; channel: string }> = {};
 
 async function mapLimit<T, R>(items: T[], limit: number, task: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const results = new Array<R>(items.length);
@@ -62,11 +64,11 @@ async function getMetacritic(seed: SeedGame): Promise<MetacriticGame> {
 async function downloadAndProcess(
   url: string | undefined | null,
   outputBase: string,
-  options: { width: number; height?: number; quality?: number; fit?: 'cover' | 'inside' },
+  options: { width: number; height?: number; quality?: number; fit?: 'cover' | 'inside'; preserveExisting?: boolean },
 ): Promise<string | undefined> {
   if (!url) return undefined;
   const outputFile = `${outputBase}.webp`;
-  if (!FORCE) {
+  if (options.preserveExisting || !FORCE) {
     try {
       await fs.access(outputFile);
       return `/media/${path.basename(outputFile)}`;
@@ -106,14 +108,15 @@ async function buildGame(seed: SeedGame): Promise<Game> {
   const base = path.join(MEDIA_DIR, seed.slug);
 
   const [cover, coverSmall, banner, icon, screen1, screen2] = await Promise.all([
-    downloadAndProcess(mc.coverUrl, `${base}-cover`, { width: 600, height: 900, fit: 'cover', quality: 80 }),
-    downloadAndProcess(mc.coverUrl, `${base}-cover-small`, { width: 380, height: 570, fit: 'cover', quality: 76 }),
+    downloadAndProcess(mc.coverUrl, `${base}-cover`, { width: 600, height: 900, fit: 'cover', quality: 80, preserveExisting: CUSTOM_COVER_SLUGS.has(seed.slug) }),
+    downloadAndProcess(mc.coverUrl, `${base}-cover-small`, { width: 380, height: 570, fit: 'cover', quality: 76, preserveExisting: CUSTOM_COVER_SLUGS.has(seed.slug) }),
     downloadAndProcess(nlib.banner, `${base}-banner`, { width: 1280, height: 720, fit: 'cover', quality: 76 }),
     downloadAndProcess(nlib.icon, `${base}-icon`, { width: 256, height: 256, fit: 'cover', quality: 80 }),
     downloadAndProcess(nlib.screens?.screenshots?.[0], `${base}-screen-1`, { width: 960, fit: 'inside', quality: 76 }),
     downloadAndProcess(nlib.screens?.screenshots?.[1], `${base}-screen-2`, { width: 960, fit: 'inside', quality: 76 }),
   ]);
 
+  const trailer = TRAILER_MAP[seed.slug];
   return {
     id: seed.tid,
     slug: seed.slug,
@@ -135,9 +138,9 @@ async function buildGame(seed: SeedGame): Promise<Game> {
       icon: icon ?? nlib.icon ?? undefined,
       screenshots: [screen1, screen2].filter((value): value is string => Boolean(value)),
     },
-    trailerUrl: mc.trailerUrl,
-    trailerTitle: mc.trailerTitle,
-    trailerSource: mc.trailerUrl ? 'Metacritic 视频（官方宣传片来源）' : undefined,
+    trailerUrl: trailer ? `https://www.youtube.com/watch?v=${trailer.videoId}` : undefined,
+    trailerTitle: trailer?.title,
+    trailerSource: trailer?.channel,
     officialUrl: `https://www.nintendo.com/us/search/?q=${encodeURIComponent(seed.titleOriginal)}`,
     metacritic: {
       score: mc.score,
@@ -156,6 +159,7 @@ async function buildGame(seed: SeedGame): Promise<Game> {
 }
 
 async function main(): Promise<void> {
+  TRAILER_MAP = (await getJson<Record<string, { videoId: string; title: string; channel: string }>>(path.join(DATA_DIR, 'trailers.json'))) ?? {};
   await fs.mkdir(MEDIA_DIR, { recursive: true });
   await fs.mkdir(CACHE_DIR, { recursive: true });
   console.log(`Fetching ${SEED_GAMES.length} games...`);

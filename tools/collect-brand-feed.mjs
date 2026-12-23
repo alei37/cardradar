@@ -93,7 +93,13 @@ function cleanPrice(text) {
 
 function isAccessory(text) {
   const lower = String(text || '').toLowerCase();
-  return ACCESSORY_WORDS.some((word) => lower.includes(word));
+  return ACCESSORY_WORDS.some((word) => {
+    if (/^[a-z0-9][a-z0-9 -]*$/i.test(word)) {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`, 'i').test(lower);
+    }
+    return lower.includes(word);
+  });
 }
 
 function isSwitch2Title(text) {
@@ -178,7 +184,7 @@ async function main() {
           lines.find((line) => /switch|ns2|任天堂/i.test(line) && line.length > 8) ||
           lines[0] ||
           '';
-        const key = `${game.slug}|${finalPrice}`;
+        const key = `${game.slug}|${finalPrice}|${normalize(titleLine)}`;
         if (!candidates.has(key)) {
           candidates.set(key, {
             game,

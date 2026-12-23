@@ -108,3 +108,7 @@ export function sentimentLabel(value?: string): string {
       return value ?? '';
   }
 }
+
+export function isHttpUrl(value?: string | null): value is string {
+  return Boolean(value && /^https?:\/\//i.test(value));
+}

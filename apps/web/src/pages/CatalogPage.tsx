@@ -38,11 +38,9 @@ const PRICE_OPTIONS = [
 
 function matchesQuery(game: GameWithPrice, query: string): boolean {
   if (!query.trim()) return true;
-  const needle = query.trim().toLowerCase().replace(/\s+/g, '');
-  const haystack = [game.titleZh, game.titleOriginal, ...(game.aliases ?? [])]
-    .join(' ')
-    .toLowerCase()
-    .replace(/\s+/g, '');
+  const clean = (value: string) => value.toLowerCase().replace(/[\s™®©\-_:：·]+/g, '');
+  const needle = clean(query);
+  const haystack = clean([game.slug, game.titleZh, game.titleOriginal, ...(game.aliases ?? [])].join(' '));
   return haystack.includes(needle);
 }
 
@@ -51,9 +49,9 @@ function matchesPrice(game: GameWithPrice, range: string): boolean {
   const price = game.price?.finalPrice;
   if (price == null) return false;
   if (range === 'under100') return price < 100;
-  if (range === '100-200') return price >= 100 && price <= 200;
-  if (range === '200-300') return price >= 200 && price <= 300;
-  if (range === '300plus') return price > 300;
+  if (range === '100-200') return price >= 100 && price < 200;
+  if (range === '200-300') return price >= 200 && price < 300;
+  if (range === '300plus') return price >= 300;
   return true;
 }
 
@@ -133,8 +131,12 @@ export function CatalogPage() {
   const filtered = useMemo(() => {
     let list = games.filter((game) => matchesQuery(game, qParam));
     if (platform) list = list.filter((game) => game.platform === platform);
-    if (genre) list = list.filter((game) => game.genres.includes(genre));
-    if (score) list = list.filter((game) => (game.metacritic?.score ?? -1) >= Number(score));
+    if (genre) {
+      const target = genre.toLowerCase();
+      list = list.filter((game) => game.genres.some((item) => item.toLowerCase() === target));
+    }
+    const minScore = Number(score);
+    if (score && Number.isFinite(minScore)) list = list.filter((game) => (game.metacritic?.score ?? -1) >= minScore);
     list = list.filter((game) => matchesPrice(game, priceRange));
     return sortGames(list, sort);
   }, [games, qParam, platform, genre, score, priceRange, sort]);
@@ -144,11 +146,16 @@ export function CatalogPage() {
     for (const game of games) {
       for (const item of game.genres) counts.set(item, (counts.get(item) ?? 0) + 1);
     }
-    return Array.from(counts.entries())
+    const result = Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1])
       .slice(0, 12)
       .map(([value]) => value);
-  }, [games]);
+    if (genre && !result.includes(genre)) {
+      const selected = games.flatMap((game) => game.genres).find((item) => item.toLowerCase() === genre.toLowerCase());
+      if (selected) result.unshift(selected);
+    }
+    return result;
+  }, [games, genre]);
 
   const hasFilters = Boolean(qParam || sort !== 'featured' || platform || genre || score || priceRange);
   const pricedCount = games.filter((game) => game.price?.finalPrice != null).length;

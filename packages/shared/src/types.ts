@@ -102,6 +102,7 @@ export interface GamePriceSummary {
   lowestAt: string | null;
   observedAt: string | null;
   listingCount: number;
+  stale: boolean;
 }
 
 export interface GameWithPrice extends Game {

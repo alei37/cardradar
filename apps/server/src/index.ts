@@ -22,18 +22,9 @@ import {
   type DB,
 } from './db.js';
 
-try {
-  process.loadEnvFile(path.join(ROOT, '.env'));
-} catch {
-  // No local env file is fine.
-}
-
 const db: DB = openDb();
-const existingGames = (db.prepare('SELECT COUNT(*) AS c FROM games').get() as { c: number }).c;
-if (existingGames === 0) {
-  const seeded = seedFromCatalog(db);
-  if (seeded > 0) console.log(`[seed] loaded ${seeded} games from data/catalog.json`);
-}
+const seeded = seedFromCatalog(db);
+if (seeded > 0) console.log(`[seed] synced ${seeded} games from data/catalog.json`);
 
 const app = new Hono();
 const WEB_DIST = path.join(ROOT, 'apps', 'web', 'dist');
@@ -78,22 +69,30 @@ function sortGames(games: ReturnType<typeof listGamesWithPrice>, sort: string) {
   });
 }
 
+function queryNumber(value: string | undefined): number | undefined {
+  const trimmed = value?.trim();
+  if (!trimmed) return undefined;
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) ? parsed : undefined;
+}
+
 app.get('/api/games', (c) => {
   const q = c.req.query('q')?.trim() ?? '';
   const platform = c.req.query('platform');
   const genre = c.req.query('genre')?.trim() ?? '';
   const featured = c.req.query('featured') === '1';
-  const minScore = c.req.query('minScore') ? Number(c.req.query('minScore')) : undefined;
-  const maxScore = c.req.query('maxScore') ? Number(c.req.query('maxScore')) : undefined;
-  const minPrice = c.req.query('minPrice') ? Number(c.req.query('minPrice')) : undefined;
-  const maxPrice = c.req.query('maxPrice') ? Number(c.req.query('maxPrice')) : undefined;
+  const minScore = queryNumber(c.req.query('minScore'));
+  const maxScore = queryNumber(c.req.query('maxScore'));
+  const minPrice = queryNumber(c.req.query('minPrice'));
+  const maxPrice = queryNumber(c.req.query('maxPrice'));
   const sort = c.req.query('sort') ?? 'featured';
 
-  let games = listGamesWithPrice(db);
+  const allGames = listGamesWithPrice(db);
+  let games = allGames;
   if (q) {
     const needle = normalize(q);
     games = games.filter((game) =>
-      normalize([game.titleZh, game.titleOriginal, ...(game.aliases ?? [])].join(' ')).includes(needle),
+      normalize([game.slug, game.titleZh, game.titleOriginal, ...(game.aliases ?? [])].join(' ')).includes(needle),
     );
   }
   if (platform) games = games.filter((game) => game.platform === platform);
@@ -113,8 +112,8 @@ app.get('/api/games', (c) => {
     games,
     stats: getStats(db),
     filters: {
-      platforms: Array.from(new Set(games.map((game) => game.platform))),
-      genres: Array.from(new Set(games.flatMap((game) => game.genres))).sort(),
+      platforms: Array.from(new Set(allGames.map((game) => game.platform))),
+      genres: Array.from(new Set(allGames.flatMap((game) => game.genres))).sort(),
     },
   });
 });
@@ -132,14 +131,19 @@ app.get('/api/games/:slug', (c) => {
   });
 });
 
+const externalUrl = z
+  .string()
+  .max(2000)
+  .refine((value) => /^https?:\/\//i.test(value), { message: '只接受 http(s) 地址' });
+
 const observationSchema = z
   .object({
     goodsId: z.string().min(2).max(80),
     gameId: z.string().max(120).optional(),
     title: z.string().min(1).max(500),
     shopName: z.string().max(200).optional(),
-    url: z.string().max(2000).optional(),
-    imageUrl: z.string().max(2000).optional(),
+    url: externalUrl.optional(),
+    imageUrl: externalUrl.optional(),
     listPrice: z.number().finite().nonnegative().nullable().optional(),
     finalPrice: z.number().finite().nonnegative().nullable().optional(),
     subsidy: z.boolean().optional(),
@@ -162,7 +166,7 @@ app.post('/api/ingest/observations', async (c) => {
   const token = process.env.INGEST_TOKEN;
   if (token) {
     const auth = c.req.header('authorization') ?? '';
-    const supplied = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7) : c.req.query('token');
+    const supplied = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7).trim() : '';
     if (supplied !== token) return c.json({ error: 'UNAUTHORIZED', message: 'invalid ingest token' }, 401);
   } else if (process.env.NODE_ENV === 'production') {
     return c.json({ error: 'INGEST_DISABLED', message: 'INGEST_TOKEN is not configured' }, 503);
@@ -183,22 +187,30 @@ app.post('/api/ingest/observations', async (c) => {
 // Media and built web assets. API routes above take precedence.
 app.use('/media/*', async (c, next) => {
   await next();
-  if (c.res.status === 200) {
+  if (c.res.status === 200 && !(c.res.headers.get('content-type') ?? '').includes('text/html')) {
     c.header('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
   }
 });
 app.use('/assets/*', async (c, next) => {
   await next();
-  if (c.res.status === 200) {
+  if (c.res.status === 200 && !(c.res.headers.get('content-type') ?? '').includes('text/html')) {
     c.header('Cache-Control', 'public, max-age=31536000, immutable');
   }
 });
 app.use('/media/*', serveStatic({ root: DATA_DIR }));
 app.use('/*', serveStatic({ root: WEB_DIST }));
-app.get('*', serveStatic({ root: WEB_DIST, path: 'index.html' }));
 
 app.notFound((c) => {
-  if (c.req.path.startsWith('/api/')) return c.json({ error: 'NOT_FOUND' }, 404);
+  const pathname = c.req.path;
+  const isApi = pathname === '/api' || pathname.startsWith('/api/');
+  const isStatic =
+    pathname === '/media' ||
+    pathname.startsWith('/media/') ||
+    pathname === '/assets' ||
+    pathname.startsWith('/assets/') ||
+    /\.[a-z0-9]+$/i.test(pathname);
+  if (isApi) return c.json({ error: 'NOT_FOUND' }, 404);
+  if (isStatic) return c.text('Not found', 404);
   if (fs.existsSync(path.join(WEB_DIST, 'index.html'))) {
     return c.body(fs.readFileSync(path.join(WEB_DIST, 'index.html'), 'utf8'), 200, {
       'content-type': 'text/html; charset=utf-8',

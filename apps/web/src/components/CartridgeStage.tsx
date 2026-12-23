@@ -158,7 +158,7 @@ export function CartridgeStage({ game, variant = 'hero' }: CartridgeStageProps) 
                   </div>
                 </div>
                 <div className="box-face box-right">
-                  <span className="box-spine-top">SWITCH</span>
+                  <span className="box-spine-top">{game.platform === 'switch2' ? 'SWITCH 2' : 'SWITCH'}</span>
                   <span className="box-spine-title">{title}</span>
                   <span className="box-spine-bottom">{game.platform === 'switch2' ? 'SWITCH 2' : 'NS'}</span>
                 </div>
@@ -173,9 +173,9 @@ export function CartridgeStage({ game, variant = 'hero' }: CartridgeStageProps) 
                 <div className="cart-label">
                   {coverSmall && <img src={coverSmall} alt="" draggable={false} />}
                   <div className="cart-label-copy">
-                    <span className="cart-label-kicker">NINTENDO SWITCH</span>
+                    <span className="cart-label-kicker">{game.platform === 'switch2' ? 'NINTENDO SWITCH 2' : 'NINTENDO SWITCH'}</span>
                     <strong>{title}</strong>
-                    <span className="cart-label-bottom">{game.platform === 'switch2' ? 'SWITCH 2' : 'NS2'} · GAME CARD</span>
+                    <span className="cart-label-bottom">{game.platform === 'switch2' ? 'SWITCH 2' : 'SWITCH'} · GAME CARD</span>
                   </div>
                 </div>
                 <span className="cart-serial">HAC-008</span>
