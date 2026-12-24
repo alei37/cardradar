@@ -132,3 +132,12 @@ export function popularityLabel(value?: string): string {
   if (value === 'niche') return '小众';
   return '';
 }
+
+/** 发售日期晚于今天（Asia/Shanghai）视为预售。 */
+export function isPreorder(releaseDate?: string | null): boolean {
+  if (!releaseDate) return false;
+  const match = /^(\d{4}-\d{2}-\d{2})/.exec(releaseDate);
+  if (!match) return false;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+  return match[1]! > today;
+}

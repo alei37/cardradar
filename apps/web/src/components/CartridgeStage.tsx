@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react';
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Move3d, RotateCcw } from 'lucide-react';
 import type { CardType, GameWithPrice } from '@cardradar/shared';
-import { defaultCardTypeForPlatform } from '@cardradar/shared';
+import { cardTypeShortLabel, defaultCardTypeForPlatform } from '@cardradar/shared';
 import { mediaUrl } from '../api';
 import { useDominantColor } from '../hooks';
 import { accentForSlug, cx } from '../utils';
@@ -62,6 +62,8 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
   const [mode, setMode] = useState<StageViewMode>('box');
   const [previewCardType, setPreviewCardType] = useState<CardType>(defaultType);
   const [resetToken, setResetToken] = useState(0);
+  const pressStartRef = useRef<{ x: number; y: number } | null>(null);
+  const pendingClickRef = useRef<number | null>(null);
 
   useEffect(() => {
     const preferred = availableTypes.some((item) => item.value === defaultType)
@@ -70,23 +72,78 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
     setPreviewCardType(preferred);
   }, [availableTypes, defaultType, game.slug]);
 
+  useEffect(() => {
+    setMode('box');
+  }, [game.slug]);
+
+  useEffect(
+    () => () => {
+      if (pendingClickRef.current != null) window.clearTimeout(pendingClickRef.current);
+    },
+    [],
+  );
+
+  const clearPendingClick = () => {
+    if (pendingClickRef.current != null) {
+      window.clearTimeout(pendingClickRef.current);
+      pendingClickRef.current = null;
+    }
+  };
+
+  const advanceStage = () => {
+    setMode((current) => (current === 'box' ? 'open' : current === 'open' ? 'cart' : 'box'));
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    clearPendingClick();
+    pressStartRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = pressStartRef.current;
+    pressStartRef.current = null;
+    if (!start) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 7) return;
+    clearPendingClick();
+    pendingClickRef.current = window.setTimeout(() => {
+      pendingClickRef.current = null;
+      advanceStage();
+    }, 280);
+  };
+
+  const handlePointerCancel = () => {
+    pressStartRef.current = null;
+    clearPendingClick();
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    clearPendingClick();
+    advanceStage();
+  };
+
+  const hasVariantPrices = Boolean(game.variantPrices && Object.keys(game.variantPrices).length > 0);
+  const activePrice = hasVariantPrices ? game.variantPrices?.[previewCardType] : game.price;
+
   const style = {
     '--accent': accent,
   } as CSSProperties;
 
   return (
     <div className={cx('cartridge-wrap', `stage-${variant}`)} style={style}>
-      <div className="stage-bg" aria-hidden="true">
-        <span className="stage-bg-blob" />
-        <span className="stage-bg-ring ring-one" />
-        <span className="stage-bg-ring ring-two" />
-        <span className="stage-bg-dots" />
-      </div>
-
       <div
         className="stage stage-3d"
+        tabIndex={0}
+        data-mode={mode}
         role="group"
-        aria-label={`${game.titleZh} 的 3D 卡带展示。支持 360 度拖拽旋转、开盒查看、双击回正。`}
+        aria-label={`${game.titleZh} 的 3D 卡带展示。点击卡带盒开盒，点击卡带取出卡带；支持 360 度拖拽旋转、双击回正、回车开盒。`}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onDoubleClick={clearPendingClick}
+        onKeyDown={handleKeyDown}
       >
         <div className="stage-shadow" aria-hidden="true" />
         <Suspense
@@ -112,14 +169,12 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
 
         <div className="stage-stickers" aria-hidden="true">
           <McScore score={game.metacritic?.score} size="lg" label="MC" />
-          {game.price?.finalPrice != null ? (
-            <PriceSticker price={game.price} size="lg" />
-          ) : (
-            <span className="stage-note-sticker">
-              <small>价格雷达</small>
-              <strong>采集中</strong>
-            </span>
-          )}
+          <PriceSticker
+            price={activePrice}
+            size="lg"
+            label={`${cardTypeShortLabel(previewCardType)} 券后`}
+            emptyLabel="待采集"
+          />
         </div>
       </div>
 
@@ -181,7 +236,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
           <RotateCcw size={15} />
         </button>
         <span className="stage-hint">
-          <Move3d size={14} /> 360° 拖拽 · 双击回正
+          <Move3d size={14} /> 点盒开盒 · 点卡取卡 · 拖拽旋转
         </span>
       </div>
     </div>

@@ -11,6 +11,7 @@ import {
   type Game,
   type GamePriceSummary,
   type GameWithPrice,
+  type VariantPriceSummary,
   type ListingOffer,
   type PriceObservation,
   type PriceObservationInput,
@@ -741,14 +742,79 @@ export function getPriceSummaries(db: DB, filter?: VariantFilter): Map<string, G
   return result;
 }
 
-export function getGameWithPrice(db: DB, game: Game, summary?: GamePriceSummary): GameWithPrice {
-  const summaries = summary ? null : getPriceSummaries(db);
-  return { ...game, price: summary ?? summaries?.get(game.id) };
+export function getGameWithPrice(
+  db: DB,
+  game: Game,
+  summary?: GamePriceSummary | null,
+): GameWithPrice {
+  const price =
+    summary === undefined ? getPriceSummaries(db).get(game.id) : summary ?? undefined;
+  return {
+    ...game,
+    price,
+    variantPrices: getVariantPriceSummaries(db).get(game.id),
+  };
 }
 
 export function listGamesWithPrice(db: DB, filter?: VariantFilter): GameWithPrice[] {
   const summaries = getPriceSummaries(db, filter);
-  return listGames(db).map((game) => ({ ...game, price: summaries.get(game.id) }));
+  const variantSummaries = getVariantPriceSummaries(db);
+  return listGames(db).map((game) => ({
+    ...game,
+    price: summaries.get(game.id),
+    variantPrices: variantSummaries.get(game.id),
+  }));
+}
+
+/** 按 game + cardType 聚合每张卡带形态的当前核实价，避免详情/列表把 NS1 与 NS2 价格揉在一起。 */
+export function getVariantPriceSummaries(
+  db: DB,
+): Map<string, Partial<Record<CardType, VariantPriceSummary>>> {
+  const grouped = new Map<string, Map<CardType, LatestObservationRow[]>>();
+  for (const row of latestOffers(db)) {
+    if (!row.game_id || row.final_price == null) continue;
+    const cardType = normalizeCardType(row.card_type, 'ns1');
+    const byType = grouped.get(row.game_id) ?? new Map<CardType, LatestObservationRow[]>();
+    const list = byType.get(cardType) ?? [];
+    list.push(row);
+    byType.set(cardType, list);
+    grouped.set(row.game_id, byType);
+  }
+
+  const result = new Map<string, Partial<Record<CardType, VariantPriceSummary>>>();
+  for (const [gameId, byType] of grouped) {
+    const out: Partial<Record<CardType, VariantPriceSummary>> = {};
+    for (const [cardType, rows] of byType) {
+      const sorted = [...rows].sort(
+        (a, b) =>
+          (a.final_price ?? Infinity) - (b.final_price ?? Infinity) ||
+          Date.parse(b.observed_at) - Date.parse(a.observed_at),
+      );
+      const best = sorted[0];
+      const observedAt = rows.reduce(
+        (latest, row) => (row.observed_at > latest ? row.observed_at : latest),
+        '',
+      );
+      const observedTime = Date.parse(observedAt);
+      out[cardType] = {
+        finalPrice: best?.final_price ?? null,
+        listPrice: best?.list_price ?? null,
+        observedAt: observedAt || null,
+        listingCount: rows.length,
+        stale:
+          Number.isFinite(observedTime) && Date.now() - observedTime > 7 * 24 * 60 * 60 * 1000,
+        regions: Array.from(
+          new Set(
+            rows
+              .map((row) => normalizeRegion(row.region))
+              .filter((value): value is string => Boolean(value)),
+          ),
+        ),
+      };
+    }
+    result.set(gameId, out);
+  }
+  return result;
 }
 
 export function getOffers(db: DB, gameId: string, limit = 20, filter?: VariantFilter): ListingOffer[] {

@@ -49,6 +49,7 @@ import {
   formatDate,
   genreLabel,
   isHttpUrl,
+  isPreorder,
   partyLabel,
   popularityLabel,
   pddSearchUrl,
@@ -128,6 +129,8 @@ export function GamePage() {
 
   useEffect(() => {
     setSelectedVariant(null);
+    setData(null);
+    setError('');
   }, [slug]);
 
   useEffect(() => {
@@ -278,6 +281,11 @@ export function GamePage() {
                 <SubsidyShieldIcon size={14} /> 百亿补贴已核实
               </span>
             )}
+            {isPreorder(game.releaseDate) && (
+              <span className="preorder-flag">
+                <CalendarDays size={13} /> 预售 · {formatDate(game.releaseDate)}
+              </span>
+            )}
             {hasPrice && <span className="data-pill">数据更新 {relativeTime(priceUpdated)}</span>}
             {priceStale && <span className="data-pill stale-pill">可能已失效</span>}
           </div>
@@ -351,7 +359,7 @@ export function GamePage() {
                 <div className="price-panel-top">
                   <div>
                     <span className="price-panel-kicker">
-                      百亿补贴 · {selectedVariant ? `${selectedVariant.label} · ` : ''}券后参考价
+                      百亿补贴 · {selectedVariant ? selectedVariant.label : '全部版本最低价'} · 券后参考价
                     </span>
                     <div className="price-panel-main">
                       <strong>{formatYuan(price?.finalPrice)}</strong>

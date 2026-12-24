@@ -136,8 +136,20 @@ export interface GamePriceSummary {
   hasKeyCard?: boolean;
 }
 
+/** 同一游戏按 NS1 / NS2 / 钥匙卡形态拆开的价格摘要。 */
+export interface VariantPriceSummary {
+  finalPrice: number | null;
+  listPrice: number | null;
+  observedAt: string | null;
+  listingCount: number;
+  stale: boolean;
+  regions?: string[];
+}
+
 export interface GameWithPrice extends Game {
   price?: GamePriceSummary;
+  /** 各卡带形态各自的当前最低核实价，供列表卡片按 NS1/NS2 分开显示。 */
+  variantPrices?: Partial<Record<CardType, VariantPriceSummary>>;
 }
 
 export interface CatalogStats {

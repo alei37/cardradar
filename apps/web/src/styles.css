@@ -4966,3 +4966,85 @@ html[data-theme="dark"] .keycard-callout {
   justify-content: center;
   margin-top: 28px;
 }
+
+/* Top recommendations, variant prices and preorder tags */
+.recommend-section {
+  padding-top: 22px;
+}
+
+.recommend-empty {
+  margin-top: 18px;
+  padding: 26px;
+  border: 2px dashed var(--outline);
+  border-radius: 18px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.preorder-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.2;
+  box-shadow: 2px 2px 0 rgba(23, 21, 18, 0.35);
+  transform: rotate(-2deg);
+}
+
+.card-variant-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.card-variant-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 2px 2px 0 rgba(23, 21, 18, 0.35);
+}
+
+.card-variant-row span {
+  color: var(--muted-ink);
+  font-size: 8px;
+  letter-spacing: 0.01em;
+}
+
+.card-variant-row strong {
+  font-family: var(--display);
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+
+.card-variant-row s {
+  color: var(--muted-ink);
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.card-variant-row.is-empty {
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+.card-variant-row.is-empty strong {
+  color: var(--muted-ink);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+}

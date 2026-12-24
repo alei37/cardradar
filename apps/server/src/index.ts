@@ -7,7 +7,7 @@ import { etag } from 'hono/etag';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { z } from 'zod';
-import type { CardType } from '@cardradar/shared';
+import { normalizeRegion, type CardType } from '@cardradar/shared';
 import {
   getCommunityHistory,
   getGameWithPrice,
@@ -137,7 +137,8 @@ app.get('/api/games', (c) => {
     games = games.filter((game) => game.genres.some((item) => item.toLowerCase() === g));
   }
   if (region) {
-    games = games.filter((game) => game.price?.regions?.includes(region));
+    const normalizedRegion = normalizeRegion(region) ?? region;
+    games = games.filter((game) => game.price?.regions?.includes(normalizedRegion));
   }
   if (cardType) {
     games = games.filter((game) => game.cardType === cardType || game.price?.cardTypes?.includes(cardType));
@@ -193,7 +194,7 @@ app.get('/api/games/:slug', (c) => {
   const excludeKeyCard = c.req.query('excludeKeyCard') === '1' || c.req.query('excludeKeyCard') === 'true';
   const filter: VariantFilter | undefined =
     region || edition || cardType || excludeKeyCard ? { region, edition, cardType, excludeKeyCard } : undefined;
-  const summary = getPriceSummaries(db, filter).get(game.id);
+  const summary = getPriceSummaries(db, filter).get(game.id) ?? null;
   c.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
   return c.json({
     game: getGameWithPrice(db, game, summary),

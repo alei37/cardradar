@@ -1,10 +1,18 @@
 import type { CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { GameWithPrice } from '@cardradar/shared';
-import { cardTypeShortLabel } from '@cardradar/shared';
+import type { CardType, GameWithPrice } from '@cardradar/shared';
+import { cardTypeShortLabel, formatYuan } from '@cardradar/shared';
 import { mediaUrl } from '../api';
-import { accentForSlug, cx, genreLabel, partyShortLabel, popularityLabel, yearOf } from '../utils';
+import {
+  accentForSlug,
+  cx,
+  genreLabel,
+  isPreorder,
+  partyShortLabel,
+  popularityLabel,
+  yearOf,
+} from '../utils';
 import {
   GameTagIcon,
   KeyCardBadgeIcon,
@@ -23,6 +31,8 @@ interface GameCardProps {
   showLowest?: boolean;
 }
 
+const VARIANT_ORDER: CardType[] = ['ns1', 'ns2_full', 'ns2_hybrid', 'key_card'];
+
 export function GameCard({ game, priority = false, showLowest = false }: GameCardProps) {
   const accent = accentForSlug(game.slug);
   // Always load coverSmall in grid cards so Retina screens don't download 150KB+ full covers
@@ -35,6 +45,13 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
     Boolean(price.lowestAt && price.observedAt && price.lowestAt < price.observedAt);
   const isKeyCard = game.cardType === 'key_card' || Boolean(price?.hasKeyCard);
   const primaryRegion = price?.regions?.[0];
+  const preorder = isPreorder(game.releaseDate);
+  const variantTypes = VARIANT_ORDER.filter(
+    (type) => game.cardTypes?.includes(type) || game.cardType === type || game.variantPrices?.[type],
+  );
+  const variants = variantTypes.length > 0 ? variantTypes : [game.cardType ?? 'ns1'];
+  const hasVariantBreakdown = variants.length > 1;
+  const singleType = variants[0] ?? game.cardType ?? 'ns1';
 
   return (
     <Link
@@ -58,6 +75,7 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
         <div className="game-card-art-top">
           <McScore score={game.metacritic?.score} size="sm" />
           <div className="game-card-top-flags">
+            {preorder && <span className="preorder-flag">预售</span>}
             {isKeyCard && (
               <span className="keycard-flag" title="钥匙卡：不含游戏本体，首次需联网下载">
                 <KeyCardBadgeIcon size={12} /> 钥匙卡
@@ -80,7 +98,36 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
               </span>
             )
           )}
-          <PriceSticker price={price} size="sm" emptyLabel="待采集" />
+          {hasVariantBreakdown ? (
+            <div className="card-variant-stack">
+              {variants.map((type) => {
+                const variantPrice =
+                  game.variantPrices?.[type] ??
+                  (!game.variantPrices && type === game.cardType ? price : undefined);
+                const value = variantPrice?.finalPrice ?? null;
+                const listValue = variantPrice?.listPrice ?? null;
+                return (
+                  <div
+                    key={type}
+                    className={cx('card-variant-row', value == null && 'is-empty')}
+                  >
+                    <span>{cardTypeShortLabel(type)}</span>
+                    <strong>{value == null ? '待采集' : formatYuan(value)}</strong>
+                    {value != null && listValue != null && listValue > value && (
+                      <s>{formatYuan(listValue)}</s>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <PriceSticker
+              price={price}
+              size="sm"
+              label={`${cardTypeShortLabel(singleType)} 券后`}
+              emptyLabel="待采集"
+            />
+          )}
         </div>
       </div>
       <div className="game-card-body">
