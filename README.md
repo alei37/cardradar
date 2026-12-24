@@ -2,7 +2,7 @@
 
 Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多官方「百亿补贴」活动页或商品详情页的明确标注，**不估算、不补零、不伪造报价**；不提供支付、下单、代购或自动兑换积分。
 
-线上：<https://card.hebeijiantan.com>
+线上：<https://card.hebeijiantan.com>（阿里云 ECS；A 记录指向该主机后由 certbot 签发证书）
 
 当前是 M0/M1 的公开网页 MVP：28 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
 
@@ -132,6 +132,8 @@ ssh root@<server> 'tar -xzf /tmp/cardradar-deploy.tgz -C /srv/cardradar && chown
 # 4. 重启服务
 ssh root@<server> 'systemctl restart cardradar && curl -s localhost:8790/api/health'
 ```
+
+> ⚠️ 不要直接拷贝运行中的 `cardradar.db`：SQLite 默认 WAL 模式，未 checkpoint 时最近的报价还在 `-wal` 里，只拷 `.db` 会丢数据。生产库要么由采集器重新 ingest，要么先在本地执行 `PRAGMA wal_checkpoint(TRUNCATE)` 再打包。
 
 `/srv/cardradar/.env`：
 
