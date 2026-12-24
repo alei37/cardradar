@@ -108,11 +108,18 @@ pnpm catalog:expand -- --limit=20 --refresh
    - 手工往 `data/catalog.json` 追加条目（适合有特殊简介 / 宣传片的重点作品）。
 4. 处理完可以把对应项从 `unmatched-candidates.json` 删掉，或整份重建。
 
-## 手动标记已知的 Switch 2 钥匙卡
+## 手动标记卡带形态（含已知的 Switch 2 钥匙卡）
+
+`Game` 的 `cardType` 是默认展示形态，`cardTypes` 是「这款游戏实际存在哪些形态」的列表：
+详情页的 3D 卡带形态切换器只展示 `cardTypes` 里的选项，没有的形态不会出现。
+
+- 只有 Switch 1 黑卡的《王国之泪》：`"cardType": "ns1", "cardTypes": ["ns1"]`。
+- 同时有 Switch 1 黑卡和 Switch 2 红卡：`"cardTypes": ["ns1", "ns2_full"]`。
+- 某个形态从未被观测到，但确实存在（例如官方公布的 Switch 2 Edition）：也只能**手动**加进 `cardTypes`，新条目默认按平台只写一种形态。
 
 `Game-Key Card`（实体盒里只有下载码）在 eShop 上没有独立 SKU，只能在数据里标：
 
-- 单款游戏：编辑 `data/catalog.json`，把该条目的 `cardType` 改成 `key_card`（或 `ns2_full` / `ns2_hybrid`）。
+- 单款游戏：编辑 `data/catalog.json`，把该条目的 `cardType` 改成 `key_card`（或 `ns2_full` / `ns2_hybrid`），并把 `key_card` 加入 `cardTypes`。
 - 批量：在 `data/catalog-zh.json` 同级放一份 `data/catalog-candidates.json`：
 
   ```json
