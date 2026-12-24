@@ -4,7 +4,7 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多�
 
 线上：<https://card.hebeijiantan.com>（阿里云 ECS；A 记录指向该主机后由 certbot 签发证书）
 
-当前是 M0/M1 的公开网页 MVP：28 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
+当前是 M0/M1 的公开网页 MVP：31 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
 
 ![首页](docs/screenshots/home.webp)
 ![卡带库](docs/screenshots/catalog.webp)
@@ -70,7 +70,7 @@ apps/web           React 19 + Vite + 纯 CSS 前端
 packages/shared    类型、价格计算与展示工具
 packages/catalog   Nlib / Metacritic 抓取、媒体转 WebP、生成 catalog.json
 tools/             真实价格采集、预告片查找、自定义封面等脚本
-data/catalog.json  28 款游戏的静态元数据
+data/catalog.json  31 款游戏的静态元数据
 data/media/        封面、横幅、图标、截图（WebP）
 data/cardradar.db  SQLite，记录报价与历史
 docs/              截图与说明
@@ -118,7 +118,7 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 
 ### 预览 / 其他脚本
 
-- `packages/catalog/src/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图、最新视频候选。视频候选可能包含更新/DLC；`tools/find-trailers.mjs` + `tools/apply-trailers.mjs` 已按官方 Nintendo YouTube 频道重新挑选并写入 `trailerUrl`。
+- `packages/catalog/src/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图。官方宣传片默认指向哔哩哔哩，由 `tools/apply-bilibili-trailers.mjs` 统一写入 `data/trailers.json` 与 `trailerUrl`（也可在 `trailers.json` 里给某款游戏填 `bvid` 直链）。
 - `tools/make-custom-covers.mjs`：针对 Metacritic 封面来自 PS4/PC 的条目（女神异闻录5 皇家版、哈迪斯、星露谷物语），用官方 eShop 图标生成统一的 Switch 风格封面。
 - 已知限制：Metacritic 只在部分条目上给出 Switch 专属封面；自定义封面会保留 `CARD RADAR` 标记，避免误认作官方盒绘。
 
@@ -194,7 +194,7 @@ nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 
 ## 已知限制与下一步
 
 - 目前只有 1 款游戏有价格；采集范围受官方活动页当前可见商品限制，后续需要扩大品类轮询和定时任务。
-- Switch 2 已作为平台筛选项预留，但目录目前 28 款仍是 Switch 卡带；Switch 2 版卡带尚未加入。
+- Switch 2 已作为平台筛选项预留，但目录目前 31 款仍是 Switch 卡带；Switch 2 版卡带尚未加入。
 - 搜索页需要人工通过官方安全验证；目前没有实现自动完成验证。
 - 搜索/详情页的券前/券后价格尚未在登录态下稳定取得；当前用活动页展示价并在页面明确说明。
 - 3D 舞台已支持拖拽、键盘、双击回正；移动端与 5Mbps 仍可继续优化。
@@ -203,6 +203,6 @@ nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 
 ## 数据来源与声明
 
 - 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
-- 官方宣传片：Nintendo 官方 YouTube 频道；站内仅外链，不搬运视频。
+- 官方宣传片：默认哔哩哔哩来源（搜索页或人工确认的 BV 直链）；站内仅外链，不搬运视频。
 - 拼多多价格来自公开的百亿补贴活动页/商品页，仅作信息展示；不提供购买或支付能力，不保证价格持续有效。
 - 本项目与任天堂、Metacritic、拼多多无关联。代码以 MIT 许可证开源；游戏名、商标与图片归各自权利人所有。
