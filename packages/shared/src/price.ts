@@ -15,9 +15,13 @@ export function discountPercent(listPrice: number | null, finalPrice: number | n
 }
 
 export function bestOffer(offers: ListingOffer[]): ListingOffer | null {
-  const usable = offers.filter(
+  const allUsable = offers.filter(
     (offer) => offer.verifiedSubsidy && offer.finalPrice != null && offer.finalPrice > 0,
   );
+  const verified = allUsable;
+  const usable = verified.length > 0
+    ? verified
+    : offers.filter((offer) => offer.finalPrice != null && offer.finalPrice > 0);
   if (usable.length === 0) return null;
   return usable.sort((a, b) => {
     const priceDiff = (a.finalPrice ?? Infinity) - (b.finalPrice ?? Infinity);

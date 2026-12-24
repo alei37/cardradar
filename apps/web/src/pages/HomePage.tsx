@@ -129,7 +129,7 @@ export function HomePage() {
               </div>
               <div>
                 <strong>{hasPrices ? stats?.listings : '—'}</strong>
-                <span>已核实报价</span>
+                <span>已采集报价</span>
               </div>
               <div>
                 <strong>{hasPrices ? stats?.observations : '—'}</strong>

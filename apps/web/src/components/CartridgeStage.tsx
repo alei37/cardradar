@@ -126,6 +126,10 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
 
   const hasVariantPrices = Boolean(game.variantPrices && Object.keys(game.variantPrices).length > 0);
   const activePrice = hasVariantPrices ? game.variantPrices?.[previewCardType] : game.price;
+  const priceLabel =
+    activePrice?.finalPrice != null
+      ? `${activePrice.subsidyVerified === false ? '普通店' : '百亿补贴'} · ${cardTypeShortLabel(previewCardType)}`
+      : cardTypeShortLabel(previewCardType);
 
   const style = {
     '--accent': accent,
@@ -172,7 +176,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
           <PriceSticker
             price={activePrice}
             size="lg"
-            label={`${cardTypeShortLabel(previewCardType)} 券后`}
+            label={priceLabel}
             emptyLabel="待采集"
           />
         </div>

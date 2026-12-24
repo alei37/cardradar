@@ -134,6 +134,20 @@ export interface GamePriceSummary {
   regions?: string[];
   cardTypes?: CardType[];
   hasKeyCard?: boolean;
+  /** 当前展示价是否来自百亿补贴核实价；false 表示普通店铺价。 */
+  subsidyVerified?: boolean;
+}
+
+export interface EshopPrice {
+  country: string;
+  nsuid: string | null;
+  salesStatus: string;
+  regularPrice: number | null;
+  discountPrice: number | null;
+  currency: string | null;
+  discountStart?: string | null;
+  discountEnd?: string | null;
+  observedAt: string;
 }
 
 /** 同一游戏按 NS1 / NS2 / 钥匙卡形态拆开的价格摘要。 */
@@ -144,12 +158,15 @@ export interface VariantPriceSummary {
   listingCount: number;
   stale: boolean;
   regions?: string[];
+  subsidyVerified?: boolean;
 }
 
 export interface GameWithPrice extends Game {
   price?: GamePriceSummary;
   /** 各卡带形态各自的当前最低核实价，供列表卡片按 NS1/NS2 分开显示。 */
   variantPrices?: Partial<Record<CardType, VariantPriceSummary>>;
+  /** 官方 Nintendo eShop 电子版价格（按区服）。 */
+  eshopPrices?: EshopPrice[];
 }
 
 export interface CatalogStats {

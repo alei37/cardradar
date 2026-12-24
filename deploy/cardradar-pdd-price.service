@@ -1,0 +1,17 @@
+[Unit]
+Description=CardRadar 拼多多普通店铺卡带报价采集（白天最多 4 次/天）
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/home/ljl/.config/cardradar/collector.env
+Environment=PDD_WEB_DATA_DIR=/home/ljl/.dsh/pdd-web
+Environment=DISPLAY=:0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+WorkingDirectory=/home/ljl/dsh/forfun/cardradar
+ExecStart=-/usr/bin/flock -w 600 /home/ljl/dsh/forfun/dsh-pdd-web-assistant/logs/pdd-browser.lock /home/ljl/.nvm/versions/node/v26.15.0/bin/node /home/ljl/dsh/forfun/cardradar/tools/collect-pdd-search.mjs --limit=40
+ExecStart=-/home/ljl/.nvm/versions/node/v26.15.0/bin/node /home/ljl/dsh/forfun/cardradar/tools/sync-eshop-prices.mjs
+StandardOutput=append:/home/ljl/dsh/forfun/cardradar/logs/pdd-price-collect.log
+StandardError=append:/home/ljl/dsh/forfun/cardradar/logs/pdd-price-collect.err.log
+TimeoutStartSec=1200

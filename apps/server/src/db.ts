@@ -8,6 +8,7 @@ import {
   parseListingVariant,
   type CardType,
   type CommunityPricePoint,
+  type EshopPrice,
   type Game,
   type GamePriceSummary,
   type GameWithPrice,
@@ -140,6 +141,20 @@ CREATE TABLE IF NOT EXISTS daily_best (
   final_price REAL,
   updated_at TEXT NOT NULL,
   PRIMARY KEY (game_id, region_key, edition_key, card_type_key, day)
+);
+
+CREATE TABLE IF NOT EXISTS eshop_prices (
+  game_id TEXT NOT NULL,
+  country TEXT NOT NULL,
+  nsuid TEXT,
+  sales_status TEXT NOT NULL,
+  regular_price REAL,
+  discount_price REAL,
+  currency TEXT,
+  discount_start TEXT,
+  discount_end TEXT,
+  observed_at TEXT NOT NULL,
+  PRIMARY KEY (game_id, country)
 );
 `;
 
@@ -623,15 +638,13 @@ function latestOffers(db: DB): LatestObservationRow[] {
     .prepare(
       `SELECT po.*
        FROM price_observations po
-       WHERE po.verified_subsidy = 1
-         AND po.final_price IS NOT NULL
+       WHERE po.final_price IS NOT NULL
          AND po.id = (
            SELECT p2.id
            FROM price_observations p2
            WHERE p2.goods_id = po.goods_id
-             AND p2.verified_subsidy = 1
              AND p2.final_price IS NOT NULL
-           ORDER BY p2.observed_at DESC, p2.id DESC
+           ORDER BY p2.verified_subsidy DESC, p2.observed_at DESC, p2.id DESC
            LIMIT 1
          )
        ORDER BY po.final_price ASC, po.observed_at DESC`,
@@ -701,7 +714,9 @@ export function getPriceSummaries(db: DB, filter?: VariantFilter): Map<string, G
 
   const result = new Map<string, GamePriceSummary>();
   for (const [gameId, rows] of groupedFiltered) {
-    const sorted = [...rows].sort((a, b) => (a.final_price ?? Infinity) - (b.final_price ?? Infinity));
+    const verifiedRows = rows.filter((row) => row.verified_subsidy === 1);
+    const sourceRows = verifiedRows.length > 0 ? verifiedRows : rows;
+    const sorted = [...sourceRows].sort((a, b) => (a.final_price ?? Infinity) - (b.final_price ?? Infinity));
     const best = sorted[0];
     const allRowsForGame = groupedAll.get(gameId) ?? rows;
     const history = getHistory(db, gameId, filter);
@@ -717,7 +732,10 @@ export function getPriceSummaries(db: DB, filter?: VariantFilter): Map<string, G
         lowestList = pt.listPrice;
       }
     }
-    const observedAt = rows.reduce((latestAt, row) => (row.observed_at > latestAt ? row.observed_at : latestAt), '');
+    const observedAt = sourceRows.reduce(
+      (latestAt, row) => (row.observed_at > latestAt ? row.observed_at : latestAt),
+      '',
+    );
     const observedTime = Date.parse(observedAt);
     const regions = Array.from(
       new Set(allRowsForGame.map((r) => normalizeRegion(r.region)).filter((v): v is string => Boolean(v))),
@@ -732,11 +750,12 @@ export function getPriceSummaries(db: DB, filter?: VariantFilter): Map<string, G
       lowestList,
       lowestAt,
       observedAt: observedAt || null,
-      listingCount: rows.length,
+      listingCount: sourceRows.length,
       stale: Number.isFinite(observedTime) && Date.now() - observedTime > 7 * 24 * 60 * 60 * 1000,
       regions,
       cardTypes,
       hasKeyCard: cardTypes.includes('key_card'),
+      subsidyVerified: verifiedRows.length > 0,
     });
   }
   return result;
@@ -753,7 +772,91 @@ export function getGameWithPrice(
     ...game,
     price,
     variantPrices: getVariantPriceSummaries(db).get(game.id),
+    eshopPrices: getEshopPrices(db, game.id),
   };
+}
+
+export interface EshopPriceInput {
+  gameId: string;
+  country: string;
+  nsuid?: string | null;
+  salesStatus: string;
+  regularPrice?: number | null;
+  discountPrice?: number | null;
+  currency?: string | null;
+  discountStart?: string | null;
+  discountEnd?: string | null;
+  observedAt?: string;
+}
+
+export function ingestEshopPrices(db: DB, inputs: EshopPriceInput[]): { upserted: number } {
+  const now = new Date().toISOString();
+  const statement = db.prepare(`
+    INSERT INTO eshop_prices (
+      game_id, country, nsuid, sales_status, regular_price, discount_price,
+      currency, discount_start, discount_end, observed_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(game_id, country) DO UPDATE SET
+      nsuid = excluded.nsuid,
+      sales_status = excluded.sales_status,
+      regular_price = excluded.regular_price,
+      discount_price = excluded.discount_price,
+      currency = excluded.currency,
+      discount_start = excluded.discount_start,
+      discount_end = excluded.discount_end,
+      observed_at = excluded.observed_at
+  `);
+  let upserted = 0;
+  db.exec('BEGIN');
+  try {
+    for (const input of inputs) {
+      statement.run(
+        input.gameId,
+        input.country.toUpperCase(),
+        input.nsuid ?? null,
+        input.salesStatus,
+        input.regularPrice ?? null,
+        input.discountPrice ?? null,
+        input.currency ?? null,
+        input.discountStart ?? null,
+        input.discountEnd ?? null,
+        input.observedAt ?? now,
+      );
+      upserted += 1;
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return { upserted };
+}
+
+export function getEshopPrices(db: DB, gameId: string): EshopPrice[] {
+  const rows = db
+    .prepare('SELECT * FROM eshop_prices WHERE game_id = ? ORDER BY country')
+    .all(gameId) as Array<{
+    country: string;
+    nsuid: string | null;
+    sales_status: string;
+    regular_price: number | null;
+    discount_price: number | null;
+    currency: string | null;
+    discount_start: string | null;
+    discount_end: string | null;
+    observed_at: string;
+  }>;
+  return rows.map((row) => ({
+    country: row.country,
+    nsuid: row.nsuid,
+    salesStatus: row.sales_status,
+    regularPrice: row.regular_price,
+    discountPrice: row.discount_price,
+    currency: row.currency,
+    discountStart: row.discount_start,
+    discountEnd: row.discount_end,
+    observedAt: row.observed_at,
+  }));
 }
 
 export function listGamesWithPrice(db: DB, filter?: VariantFilter): GameWithPrice[] {
@@ -785,13 +888,15 @@ export function getVariantPriceSummaries(
   for (const [gameId, byType] of grouped) {
     const out: Partial<Record<CardType, VariantPriceSummary>> = {};
     for (const [cardType, rows] of byType) {
-      const sorted = [...rows].sort(
+      const verifiedRows = rows.filter((row) => row.verified_subsidy === 1);
+      const sourceRows = verifiedRows.length > 0 ? verifiedRows : rows;
+      const sorted = [...sourceRows].sort(
         (a, b) =>
           (a.final_price ?? Infinity) - (b.final_price ?? Infinity) ||
           Date.parse(b.observed_at) - Date.parse(a.observed_at),
       );
       const best = sorted[0];
-      const observedAt = rows.reduce(
+      const observedAt = sourceRows.reduce(
         (latest, row) => (row.observed_at > latest ? row.observed_at : latest),
         '',
       );
@@ -800,16 +905,17 @@ export function getVariantPriceSummaries(
         finalPrice: best?.final_price ?? null,
         listPrice: best?.list_price ?? null,
         observedAt: observedAt || null,
-        listingCount: rows.length,
+        listingCount: sourceRows.length,
         stale:
           Number.isFinite(observedTime) && Date.now() - observedTime > 7 * 24 * 60 * 60 * 1000,
         regions: Array.from(
           new Set(
-            rows
+            sourceRows
               .map((row) => normalizeRegion(row.region))
               .filter((value): value is string => Boolean(value)),
           ),
         ),
+        subsidyVerified: verifiedRows.length > 0,
       };
     }
     result.set(gameId, out);
@@ -1031,13 +1137,13 @@ export function getStats(db: DB): Stats {
   const games = (db.prepare('SELECT COUNT(*) AS c FROM games').get() as { c: number }).c;
   const tracked = (db.prepare('SELECT COUNT(*) AS c FROM games WHERE tracked = 1').get() as { c: number }).c;
   const listings = (
-    db.prepare('SELECT COUNT(DISTINCT goods_id) AS c FROM price_observations WHERE verified_subsidy = 1').get() as {
+    db.prepare('SELECT COUNT(DISTINCT goods_id) AS c FROM price_observations WHERE final_price IS NOT NULL').get() as {
       c: number;
     }
   ).c;
   const observations = (db.prepare('SELECT COUNT(*) AS c FROM price_observations').get() as { c: number }).c;
   const last = db
-    .prepare('SELECT MAX(observed_at) AS last FROM price_observations WHERE verified_subsidy = 1')
+    .prepare('SELECT MAX(observed_at) AS last FROM price_observations WHERE final_price IS NOT NULL')
     .get() as { last: string | null };
   return { games, tracked, listings, observations, lastObservedAt: last.last ?? null };
 }

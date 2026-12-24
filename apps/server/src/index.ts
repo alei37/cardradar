@@ -17,6 +17,7 @@ import {
   getPriceSummaries,
   getStats,
   getVariants,
+  ingestEshopPrices,
   ingestObservations,
   DATA_DIR,
   listGamesWithPrice,
@@ -259,6 +260,47 @@ app.post('/api/ingest/observations', async (c) => {
   }
   const result = ingestObservations(db, parsed.data.observations);
   return c.json(result);
+});
+
+const eshopIngestSchema = z.object({
+  prices: z
+    .array(
+      z.object({
+        gameId: z.string().min(1).max(120),
+        country: z.string().regex(/^[A-Za-z]{2}$/),
+        nsuid: z.string().max(30).nullable().optional(),
+        salesStatus: z.string().min(1).max(40),
+        regularPrice: z.number().finite().nonnegative().nullable().optional(),
+        discountPrice: z.number().finite().nonnegative().nullable().optional(),
+        currency: z.string().max(8).nullable().optional(),
+        discountStart: z.string().max(50).nullable().optional(),
+        discountEnd: z.string().max(50).nullable().optional(),
+        observedAt: z.string().max(50).optional(),
+      }),
+    )
+    .min(1)
+    .max(1000),
+});
+
+app.post('/api/ingest/eshop-prices', async (c) => {
+  const token = process.env.INGEST_TOKEN;
+  if (token) {
+    const auth = c.req.header('authorization') ?? '';
+    const supplied = auth.toLowerCase().startsWith('bearer ') ? auth.slice(7).trim() : '';
+    if (supplied !== token) return c.json({ error: 'UNAUTHORIZED', message: 'invalid ingest token' }, 401);
+  } else if (process.env.NODE_ENV === 'production') {
+    return c.json({ error: 'INGEST_DISABLED', message: 'INGEST_TOKEN is not configured' }, 503);
+  }
+
+  const body = await c.req.json().catch(() => null);
+  const parsed = eshopIngestSchema.safeParse(body);
+  if (!parsed.success) {
+    return c.json(
+      { error: 'INVALID_BODY', message: '请求格式不正确', issues: parsed.error.issues.slice(0, 10) },
+      400,
+    );
+  }
+  return c.json(ingestEshopPrices(db, parsed.data.prices));
 });
 
 app.use('/media/*', async (c, next) => {
