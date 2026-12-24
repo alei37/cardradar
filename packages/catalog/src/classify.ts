@@ -44,10 +44,12 @@ export function classifyParty(publisher?: string | null, developer?: string | nu
 }
 
 export function classifyPopularity(name: string, publisher?: string | null, developer?: string | null): PopularityTier {
-  const rank = curatedRank(name);
+  let rank = curatedRank(name);
   if (rank != null) {
-    if (rank < 55) return 'hot';
-    if (rank < 150) return 'normal';
+    // 1000+ 是前缀匹配结果，用基准排名分段，避免把「Hades (Deluxe)」误判为小众。
+    if (rank >= 1000) rank -= 1000;
+    if (rank < 80) return 'hot';
+    if (rank < 220) return 'normal';
     return 'niche';
   }
   const party = classifyParty(publisher, developer);

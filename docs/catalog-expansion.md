@@ -113,7 +113,7 @@ pnpm catalog:expand -- --limit=20 --refresh
 - `data/catalog-overrides.json`：按 title id 写 `titleZh` / `titleOriginal` / `slug` / `cardTypes` / `aliases` 等人工修正，运行
   `node tools/apply-catalog-overrides.mjs` 可重复应用，不会覆盖其他字段。
 - `party`（`first_party` / `third_party`）按发行商/开发商自动标注（含 Nintendo 即第一方）；
-  `popularity`（`hot` / `normal` / `niche`）按 `packages/catalog/src/popular.ts` 的人工热度榜前 55 / 150 名分段，
+  `popularity`（`hot` / `normal` / `niche`）按 `packages/catalog/src/popular.ts` 的人工热度榜前 80 / 220 名分段（前缀匹配按基准排名计），
   未上榜的任天堂游戏按热门、其他厂商按普通/小众兜底。卡带库和 API 都支持按这两项筛选。
 - 目录条目默认只写平台对应的单一 `cardTypes`；已确认存在 Switch 2 Edition 的游戏由 overrides 追加 `ns2_full`，钥匙卡追加 `key_card`。
 

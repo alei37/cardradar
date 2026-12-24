@@ -15,7 +15,7 @@ test('popularity rank and tier follow the curated list', () => {
   assert.equal(curatedRank(`${POPULAR_TITLES[0]} (Deluxe)`), 1000);
   assert.equal(classifyPopularity(POPULAR_TITLES[0], 'Nintendo'), 'hot');
   assert.equal(classifyPopularity(POPULAR_TITLES[80], 'SEGA'), 'normal');
-  assert.equal(classifyPopularity(POPULAR_TITLES[200], 'Some Indie'), 'niche');
+  assert.equal(classifyPopularity(POPULAR_TITLES[220], 'Some Indie'), 'niche');
   assert.equal(classifyPopularity('Unknown Tiny Game', 'Indie Studio'), 'niche');
   assert.equal(classifyPopularity('Unknown Nintendo Game', 'Nintendo'), 'hot');
   assert.equal(normalizeTitleKey('The Legend of Zelda™: Tears of the Kingdom'), 'the legend of zelda tears of the kingdom');
