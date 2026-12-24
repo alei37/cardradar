@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T13:34:56.437Z",
+  "fetchedAt": "2026-12-24T13:50:20.147Z",
   "games": [
     {
       "id": "0100F2C0115B6000",
@@ -3317,7 +3317,7 @@
     {
       "id": "01002B00111A2000",
       "slug": "hyrule-warriors-age-of-calamity",
-      "titleZh": "ZELDA无双 灾厄启示录",
+      "titleZh": "塞尔达无双 灾厄启示录",
       "titleOriginal": "Hyrule Warriors: Age of Calamity",
       "aliases": [
         "Hyrule Warriors: Age of Calamity",
@@ -3365,8 +3365,8 @@
       "nsuId": "70010000034760",
       "featured": false,
       "tracked": true,
-      "trailerUrl": "https://search.bilibili.com/video?keyword=ZELDA%E6%97%A0%E5%8F%8C%20%E7%81%BE%E5%8E%84%E5%90%AF%E7%A4%BA%E5%BD%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-      "trailerTitle": "ZELDA无双 灾厄启示录 官方宣传片",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E6%97%A0%E5%8F%8C%20%E7%81%BE%E5%8E%84%E5%90%AF%E7%A4%BA%E5%BD%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "塞尔达无双 灾厄启示录 官方宣传片",
       "trailerSource": "哔哩哔哩"
     },
     {
@@ -5292,7 +5292,7 @@
     {
       "id": "0100CD801CE5E000",
       "slug": "balatro",
-      "titleZh": "Balatro",
+      "titleZh": "小丑牌",
       "titleOriginal": "Balatro",
       "aliases": [
         "Balatro"
@@ -5336,8 +5336,8 @@
       "nsuId": "70010000072051",
       "featured": false,
       "tracked": true,
-      "trailerUrl": "https://search.bilibili.com/video?keyword=Balatro%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-      "trailerTitle": "Balatro 官方宣传片",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%B0%8F%E4%B8%91%E7%89%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "小丑牌 官方宣传片",
       "trailerSource": "哔哩哔哩"
     },
     {
@@ -5700,7 +5700,7 @@
     {
       "id": "010092A0172E4000",
       "slug": "it-takes-two",
-      "titleZh": "It Takes Two",
+      "titleZh": "双人成行",
       "titleOriginal": "It Takes Two",
       "aliases": [
         "It Takes Two"
@@ -5746,8 +5746,8 @@
       "nsuId": "70010000049281",
       "featured": false,
       "tracked": true,
-      "trailerUrl": "https://search.bilibili.com/video?keyword=It%20Takes%20Two%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-      "trailerTitle": "It Takes Two 官方宣传片",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%8F%8C%E4%BA%BA%E6%88%90%E8%A1%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "双人成行 官方宣传片",
       "trailerSource": "哔哩哔哩"
     },
     {
@@ -6639,7 +6639,7 @@
     {
       "id": "0100E46006708000",
       "slug": "terraria",
-      "titleZh": "Terraria",
+      "titleZh": "泰拉瑞亚",
       "titleOriginal": "Terraria",
       "aliases": [
         "Terraria"
@@ -6684,8 +6684,8 @@
       "nsuId": "70010000001702",
       "featured": false,
       "tracked": true,
-      "trailerUrl": "https://search.bilibili.com/video?keyword=Terraria%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-      "trailerTitle": "Terraria 官方宣传片",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%B3%B0%E6%8B%89%E7%91%9E%E4%BA%9A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "泰拉瑞亚 官方宣传片",
       "trailerSource": "哔哩哔哩"
     },
     {
@@ -7886,7 +7886,7 @@
     {
       "id": "01005270232F2000",
       "slug": "octopath-traveler-0",
-      "titleZh": "OCTOPATH TRAVELER 0",
+      "titleZh": "歧路旅人0",
       "titleOriginal": "OCTOPATH TRAVELER 0",
       "aliases": [
         "OCTOPATH TRAVELER 0"
@@ -7929,8 +7929,8 @@
       "nsuId": "70010000096471",
       "featured": false,
       "tracked": true,
-      "trailerUrl": "https://search.bilibili.com/video?keyword=OCTOPATH%20TRAVELER%200%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-      "trailerTitle": "OCTOPATH TRAVELER 0 官方宣传片",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%AD%A7%E8%B7%AF%E6%97%85%E4%BA%BA0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "歧路旅人0 官方宣传片",
       "trailerSource": "哔哩哔哩"
     },
     {
@@ -8355,7 +8355,7 @@
     {
       "id": "010097F018538000",
       "slug": "dave-the-diver",
-      "titleZh": "DAVE THE DIVER",
+      "titleZh": "潜水员戴夫",
       "titleOriginal": "DAVE THE DIVER",
       "aliases": [
         "DAVE THE DIVER"
@@ -8363,7 +8363,8 @@
       "platform": "switch",
       "cardType": "ns1",
       "cardTypes": [
-        "ns1"
+        "ns1",
+        "ns2_full"
       ],
       "party": "third_party",
       "popularity": "niche",
@@ -8401,8 +8402,8 @@
       "nsuId": "70010000060372",
       "featured": false,
       "tracked": true,
-      "trailerUrl": "https://search.bilibili.com/video?keyword=DAVE%20THE%20DIVER%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-      "trailerTitle": "DAVE THE DIVER 官方宣传片",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%BD%9C%E6%B0%B4%E5%91%98%E6%88%B4%E5%A4%AB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "潜水员戴夫 官方宣传片",
       "trailerSource": "哔哩哔哩"
     },
     {
@@ -13246,6 +13247,357 @@
       "tracked": true,
       "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%85%B1%E7%94%9F%E4%B8%98%E6%AF%94%E7%89%B9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
       "trailerTitle": "共生丘比特 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "0100DD901ED24000",
+      "slug": "story-of-seasons-grand-bazaar",
+      "titleZh": "牧场物语 风之繁华市集",
+      "titleOriginal": "Story of Seasons: Grand Bazaar",
+      "aliases": [
+        "Story of Seasons: Grand Bazaar",
+        "Story of Seasons Grand Bazaar",
+        "Story of Seasons"
+      ],
+      "platform": "switch",
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1",
+        "ns2_full"
+      ],
+      "party": "third_party",
+      "popularity": "normal",
+      "releaseDate": "2025-08-27",
+      "publisher": "Marvelous Europe",
+      "genres": [
+        "Simulation"
+      ],
+      "descriptionOriginal": "Bring the winds of change to Zephyr Town\nBuild your farm in Zephyr Town and breathe new life into the once-famous bazaar. Set up your stall to sell produce and goods from the crops and animals you raise on your farm, and meet charming townsfolk to befriend and romance as you help the close-knit community thrive.\n\nKey Features\n\n■Breathe the refreshing alpine air!\nBegin your idyllic new life on a farm and enjoy the daily rhythms of rural living. Nurture a variety of crops and care for adorable animals in the picturesque mountainside settlement of Zephyr Town.\n\n■Soar to Success in the Weekly Bazaar\nSell your farm's produce and goods at the lively weekly bazaar. Customise your stall and take charge of your sales to build buzz, power up profits and put Zephyr Town’s Grand Bazaar back on the map. \n\n■An Easy-Breezy New Life \nHarness the power of the wind! Catch a breeze to effortlessly drift across the town on your glider, and use windmills to gather those gusts to create new goodies to sell at the bazaar.\n\n■Love is in the Air\nMeet the cherished community of Zephyr Town with a colorful cast of characters, from friendly townsfolk to magical nature sprites. Find friendship, fall in love, and maybe even start a family with one of twelve charming individuals ready to share this new chapter with you.\n\n",
+      "descriptionSource": "Nintendo eShop via Nlib",
+      "media": {
+        "cover": "/media/story-of-seasons-grand-bazaar-cover.webp",
+        "coverSmall": "/media/story-of-seasons-grand-bazaar-cover-small.webp",
+        "banner": "/media/story-of-seasons-grand-bazaar-banner.webp",
+        "icon": "/media/story-of-seasons-grand-bazaar-icon.webp",
+        "screenshots": [
+          "/media/story-of-seasons-grand-bazaar-screen-1.webp",
+          "/media/story-of-seasons-grand-bazaar-screen-2.webp"
+        ]
+      },
+      "officialUrl": "https://www.nintendo.com/us/store/products/story-of-seasons-grand-bazaar/",
+      "metacritic": {
+        "score": 81,
+        "url": "https://www.metacritic.com/game/story-of-seasons-grand-bazaar/",
+        "reviewCount": 14,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:50:20.147Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "0100DD901ED24000",
+      "nsuId": "70010000080180",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%89%A7%E5%9C%BA%E7%89%A9%E8%AF%AD%20%E9%A3%8E%E4%B9%8B%E7%B9%81%E5%8D%8E%E5%B8%82%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "牧场物语 风之繁华市集 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "010020D01AD24000",
+      "slug": "animal-well",
+      "titleZh": "动物井",
+      "titleOriginal": "ANIMAL WELL",
+      "aliases": [
+        "ANIMAL WELL"
+      ],
+      "platform": "switch",
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ],
+      "party": "third_party",
+      "popularity": "niche",
+      "releaseDate": "2024-05-09",
+      "publisher": "Bigmode",
+      "genres": [
+        "Platformer",
+        "Adventure",
+        "Puzzle"
+      ],
+      "descriptionOriginal": "Hatch from your flower and spelunk through the beautiful and sometimes haunting world of Animal Well, a pixelated wonder rendered in intricate audio and visual detail.\n\nUpdated with enhanced visual effects when played on Nintendo Switch™ 2.\n\nExplore - Illuminate the Dark\n• A world of puzzle boxes with a profound atmosphere\n• Light candles for safety and gradually fill out your map\n• Nonlinear -- explore and collect items in whatever order you choose\n\nSolve puzzles - Observation is rewarded\n• Enemies, environment, and items interact in surprising and systemic ways\n• All items have multiple uses\n• Learn how innocuous details can become meaningful\n\nSurvive - Tread Carefully\n• Assess for yourself what is safe and dangerous\n• Focus on tension and suspense rather than action\n• You are disempowered, but can make clever use of your environment and items",
+      "descriptionSource": "Nintendo eShop via Nlib",
+      "media": {
+        "cover": "/media/animal-well-cover.webp",
+        "coverSmall": "/media/animal-well-cover-small.webp",
+        "banner": "/media/animal-well-banner.webp",
+        "icon": "/media/animal-well-icon.webp",
+        "screenshots": [
+          "/media/animal-well-screen-1.webp",
+          "/media/animal-well-screen-2.webp"
+        ]
+      },
+      "officialUrl": "https://www.nintendo.com/us/store/products/animal-well/",
+      "metacritic": {
+        "score": 90,
+        "url": "https://www.metacritic.com/game/animal-well/",
+        "reviewCount": 12,
+        "sentiment": "Universal acclaim",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:50:19.297Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "010020D01AD24000",
+      "nsuId": "70010000065090",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%8A%A8%E7%89%A9%E4%BA%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "动物井 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "010020D01B890000",
+      "slug": "apollo-justice-ace-attorney-trilogy",
+      "titleZh": "逆转裁判456 王泥喜精选集",
+      "titleOriginal": "Apollo Justice: Ace Attorney Trilogy",
+      "aliases": [
+        "Apollo Justice: Ace Attorney Trilogy",
+        "Apollo Justice Ace Attorney Trilogy",
+        "Apollo Justice",
+        "逆转裁判456 王泥喜精选集"
+      ],
+      "platform": "switch",
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ],
+      "party": "third_party",
+      "popularity": "normal",
+      "releaseDate": "2024-01-25",
+      "publisher": "CAPCOM",
+      "genres": [
+        "Adventure"
+      ],
+      "descriptionOriginal": "Apollo Justice's Legal Journey Begins Anew!\n\nJoin rookie attorney Apollo Justice and his mentor, the legendary Phoenix Wright, in this collection of 3 games! This title features the 14 episodes of \"Apollo Justice: Ace Attorney\", \"Phoenix Wright: Ace Attorney - Dual Destinies\", and \"Phoenix Wright: Ace Attorney - Spirit of Justice\", and the 2 previously DLC-only Special Episodes for a total of 16 episodes!\n\nAlso included is a mountain of extra goodies that's sure to satisfy any Ace Attorney fan!\n\nOrchestra Hall - Listen to the in-game background music and select orchestral arrangements!\n\nArt Library - View illustrations, design specs, commissioned pieces, and even the special Spirit of Justice Prologue anime!\n\nAnimation Studio - Play around with character animations and recreate your favorite scenes!\n\nThis collection supports Japanese, English, French, German, Korean, and Traditional and Simplified Chinese. Mix and match to play in whichever languages you'd like!\n\nImmerse yourself in this beautiful collection as you shout \"Objection!\" in these newly renovated halls of justice!\n\nSome of the contents of the games in this collection are presented as initially released to preserve the games as originally created.",
+      "descriptionSource": "Nintendo eShop via Nlib",
+      "media": {
+        "cover": "/media/apollo-justice-ace-attorney-trilogy-cover.webp",
+        "coverSmall": "/media/apollo-justice-ace-attorney-trilogy-cover-small.webp",
+        "banner": "/media/apollo-justice-ace-attorney-trilogy-banner.webp",
+        "icon": "/media/apollo-justice-ace-attorney-trilogy-icon.webp",
+        "screenshots": [
+          "/media/apollo-justice-ace-attorney-trilogy-screen-1.webp",
+          "/media/apollo-justice-ace-attorney-trilogy-screen-2.webp"
+        ]
+      },
+      "officialUrl": "https://www.nintendo.com/us/store/products/apollo-justice-ace-attorney-trilogy/",
+      "metacritic": {
+        "score": 85,
+        "url": "https://www.metacritic.com/game/apollo-justice-ace-attorney-trilogy/",
+        "reviewCount": 32,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:50:12.410Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "010020D01B890000",
+      "nsuId": "70010000067777",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E9%80%86%E8%BD%AC%E8%A3%81%E5%88%A4456%20%E7%8E%8B%E6%B3%A5%E5%96%9C%E7%B2%BE%E9%80%89%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "逆转裁判456 王泥喜精选集 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "01002FF008C24000",
+      "slug": "ringfit-adventure",
+      "titleZh": "健身环大冒险",
+      "titleOriginal": "RingFit Adventure",
+      "aliases": [
+        "RingFit Adventure",
+        "健身环大冒险"
+      ],
+      "platform": "switch",
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ],
+      "party": "first_party",
+      "popularity": "hot",
+      "releaseDate": "2019-10-18",
+      "publisher": "Nintendo",
+      "genres": [
+        "Practical",
+        "Training",
+        "Sports"
+      ],
+      "descriptionOriginal": "RingFit Adventure",
+      "descriptionSource": "Nintendo eShop via Nlib",
+      "media": {
+        "cover": "/media/ringfit-adventure-cover.webp",
+        "coverSmall": "/media/ringfit-adventure-cover-small.webp",
+        "banner": "/media/ringfit-adventure-banner.webp",
+        "icon": "/media/ringfit-adventure-icon.webp",
+        "screenshots": []
+      },
+      "officialUrl": "https://www.nintendo.com/us/store/products/ringfit-adventure/",
+      "metacritic": {
+        "score": 83,
+        "url": "https://www.metacritic.com/game/ring-fit-adventure/",
+        "reviewCount": 58,
+        "sentiment": "Generally favorable",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:50:12.283Z",
+        "platformName": "Nintendo Switch"
+      },
+      "titleId": "01002FF008C24000",
+      "nsuId": "70010000004566",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%81%A5%E8%BA%AB%E7%8E%AF%E5%A4%A7%E5%86%92%E9%99%A9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "健身环大冒险 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "04003F40232DE000",
+      "slug": "hyrule-warriors-age-of-imprisonment",
+      "titleZh": "塞尔达无双 封印战纪",
+      "titleOriginal": "Hyrule Warriors: Age of Imprisonment",
+      "aliases": [
+        "Hyrule Warriors: Age of Imprisonment",
+        "塞尔达无双 封印战纪"
+      ],
+      "platform": "switch2",
+      "cardType": "ns2_full",
+      "cardTypes": [
+        "ns2_full"
+      ],
+      "party": "first_party",
+      "popularity": "hot",
+      "releaseDate": "2025-11-06",
+      "publisher": "Nintendo",
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "descriptionOriginal": "Experience the epic battles of the Imprisoning War first-hand in Hyrule Warriors: Age of Imprisonment, only for Nintendo Switch 2.",
+      "descriptionSource": "Nintendo eShop (Europe) + Metacritic",
+      "media": {
+        "cover": "/media/hyrule-warriors-age-of-imprisonment-cover.webp",
+        "coverSmall": "/media/hyrule-warriors-age-of-imprisonment-cover-small.webp",
+        "icon": "/media/hyrule-warriors-age-of-imprisonment-icon.webp",
+        "screenshots": [
+          "/media/hyrule-warriors-age-of-imprisonment-screen-1.webp"
+        ]
+      },
+      "officialUrl": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Hyrule-Warriors-Age-of-Imprisonment-2789659.html",
+      "metacritic": {
+        "score": 79,
+        "url": "https://www.metacritic.com/game/hyrule-warriors-age-of-imprisonment/",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:51:07.616Z",
+        "platformName": "Nintendo Switch 2"
+      },
+      "titleId": "04003F40232DE000",
+      "nsuId": "70010000103947",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E6%97%A0%E5%8F%8C%20%E5%B0%81%E5%8D%B0%E6%88%98%E7%BA%AA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "塞尔达无双 封印战纪 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "0400617024E42000",
+      "slug": "dynasty-warriors-origins",
+      "titleZh": "真三国无双 起源",
+      "titleOriginal": "DYNASTY WARRIORS: ORIGINS",
+      "aliases": [
+        "DYNASTY WARRIORS: ORIGINS",
+        "真三国无双 起源"
+      ],
+      "platform": "switch2",
+      "cardType": "key_card",
+      "cardTypes": [
+        "key_card"
+      ],
+      "party": "third_party",
+      "popularity": "normal",
+      "releaseDate": "2026-01-22",
+      "publisher": "KOEI TECMO EUROPE",
+      "genres": [
+        "Action",
+        "RPG"
+      ],
+      "descriptionOriginal": "Become immersed in exhilarating battles as a nameless hero in the Three Kingdoms",
+      "descriptionSource": "Nintendo eShop (Europe) + Metacritic",
+      "media": {
+        "cover": "/media/dynasty-warriors-origins-cover.webp",
+        "coverSmall": "/media/dynasty-warriors-origins-cover-small.webp",
+        "icon": "/media/dynasty-warriors-origins-icon.webp",
+        "screenshots": [
+          "/media/dynasty-warriors-origins-screen-1.webp"
+        ]
+      },
+      "officialUrl": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/DYNASTY-WARRIORS-ORIGINS-2987854.html",
+      "metacritic": {
+        "score": 80,
+        "url": "https://www.metacritic.com/game/dynasty-warriors-origins-visions-of-four-heroes/",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:51:10.616Z",
+        "platformName": "Nintendo Switch 2"
+      },
+      "titleId": "0400617024E42000",
+      "nsuId": "70070000032027",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C%20%E8%B5%B7%E6%BA%90%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "真三国无双 起源 官方宣传片",
+      "trailerSource": "哔哩哔哩"
+    },
+    {
+      "id": "0400D4201C6EA000",
+      "slug": "mario-tennis-fever",
+      "titleZh": "马力欧网球 狂热",
+      "titleOriginal": "Mario Tennis Fever",
+      "aliases": [
+        "Mario Tennis Fever",
+        "马力欧网球 狂热"
+      ],
+      "platform": "switch2",
+      "cardType": "ns2_full",
+      "cardTypes": [
+        "ns2_full"
+      ],
+      "party": "first_party",
+      "popularity": "hot",
+      "releaseDate": "2026-02-12",
+      "publisher": "Nintendo",
+      "genres": [
+        "Sports"
+      ],
+      "descriptionOriginal": "Serve up some chaos on the court! Wield powerful rackets and swing the match in your favour in Mario Tennis Fever, only on Nintendo Switch 2.",
+      "descriptionSource": "Nintendo eShop (Europe) + Metacritic",
+      "media": {
+        "cover": "/media/mario-tennis-fever-cover.webp",
+        "coverSmall": "/media/mario-tennis-fever-cover-small.webp",
+        "icon": "/media/mario-tennis-fever-icon.webp",
+        "screenshots": [
+          "/media/mario-tennis-fever-screen-1.webp"
+        ]
+      },
+      "officialUrl": "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Mario-Tennis-Fever-2915160.html",
+      "metacritic": {
+        "score": 77,
+        "url": "https://www.metacritic.com/game/mario-tennis-fever/",
+        "source": "metacritic",
+        "fetchedAt": "2026-12-24T13:51:16.919Z",
+        "platformName": "Nintendo Switch 2"
+      },
+      "titleId": "0400D4201C6EA000",
+      "nsuId": "70010000105870",
+      "featured": false,
+      "tracked": true,
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E7%BD%91%E7%90%83%20%E7%8B%82%E7%83%AD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "马力欧网球 狂热 官方宣传片",
       "trailerSource": "哔哩哔哩"
     }
   ]

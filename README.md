@@ -4,7 +4,7 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多�
 
 线上：<https://card.hebeijiantan.com>（阿里云 ECS；A 记录指向该主机后由 certbot 签发证书）
 
-当前是 M0/M1 的公开网页 MVP：253 款卡带（含 14 款 Switch 2 独占）、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
+当前是 M0/M1 的公开网页 MVP：262 款卡带（含 18 款 Switch 2 独占）、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
 
 ![首页](docs/screenshots/home.webp)
 ![卡带库](docs/screenshots/catalog.webp)
@@ -70,7 +70,7 @@ apps/web           React 19 + Vite + 纯 CSS 前端
 packages/shared    类型、价格计算与展示工具
 packages/catalog   Nlib / Metacritic 抓取、媒体转 WebP、生成 catalog.json
 tools/             真实价格采集、预告片查找、自定义封面等脚本
-data/catalog.json  253 款游戏的静态元数据
+data/catalog.json  262 款游戏的静态元数据
 data/media/        封面、横幅、图标、截图（WebP）
 data/cardradar.db  SQLite，记录报价与历史
 docs/              截图与说明
@@ -94,7 +94,7 @@ Dockerfile / docker-compose.yml / Caddyfile
 
 ## 社区历史好价（小黑盒）
 
-`data/community-price-history.json` 收了小黑盒用户 @笼中雀sama 的《Switch 好价卡带》日更帖里可对齐到目录的 1,788 条历史断点（2026-03-14 ~ 2026-12-24，27 款游戏）。数据经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 转录，与官方百亿补贴核实报价**分开存储**并在详情页单独画图；价格多为帖子标注的券后 / 福袋 / 积分价，不是成交价。
+`data/community-price-history.json` 收了小黑盒用户 @笼中雀sama 的《Switch 好价卡带》日更帖里可对齐到目录的 6,539 条历史断点（2026-03-14 ~ 2026-12-24，124 款游戏）。数据经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 转录，与官方百亿补贴核实报价**分开存储**并在详情页单独画图；价格多为帖子标注的券后 / 福袋 / 积分价，不是成交价。
 
 调研报告与来源校验见 [data/research/xiaoheihe-switch-deals.md](data/research/xiaoheihe-switch-deals.md)；详情页接口返回 `communityHistory`，页面展示「社区历史好价」散点图与最近记录。
 
@@ -200,7 +200,7 @@ nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 
 ## 已知限制与下一步
 
 - 目前只有少数游戏有官方核实报价；采集范围受官方活动页当前可见商品限制，后续需要扩大品类轮询和定时任务。
-- 目录已加入 14 款 Switch 2 独占及 19 款带「Switch 2 版」卡带形态的游戏；PDD 销量长尾仍在持续补录。
+- 目录已加入 18 款 Switch 2 独占及 21 款带「Switch 2 版」卡带形态的游戏；PDD 销量长尾仍在持续补录。
 - 搜索页需要人工通过官方安全验证；目前没有实现自动完成验证。
 - 搜索/详情页的券前/券后价格尚未在登录态下稳定取得；当前用活动页展示价并在页面明确说明。
 - 3D 舞台已支持拖拽、键盘、双击回正；移动端与 5Mbps 仍可继续优化。

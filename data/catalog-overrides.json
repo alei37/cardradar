@@ -238,5 +238,39 @@
   "0100D63015BA2000": {
     "titleZh": "共生丘比特",
     "titleOriginal": "Cupid Parasite"
+  },
+  "010097F018538000": {
+    "titleZh": "潜水员戴夫",
+    "titleOriginal": "DAVE THE DIVER",
+    "cardTypes": [
+      "ns1",
+      "ns2_full"
+    ]
+  },
+  "01002B00111A2000": {
+    "titleZh": "塞尔达无双 灾厄启示录"
+  },
+  "010092A0172E4000": {
+    "titleZh": "双人成行",
+    "titleOriginal": "It Takes Two"
+  },
+  "010020D01AD24000": {
+    "titleZh": "动物井"
+  },
+  "0100CD801CE5E000": {
+    "titleZh": "小丑牌"
+  },
+  "0100DD901ED24000": {
+    "titleZh": "牧场物语 风之繁华市集",
+    "cardTypes": [
+      "ns1",
+      "ns2_full"
+    ]
+  },
+  "0100E46006708000": {
+    "titleZh": "泰拉瑞亚"
+  },
+  "01005270232F2000": {
+    "titleZh": "歧路旅人0"
   }
 }

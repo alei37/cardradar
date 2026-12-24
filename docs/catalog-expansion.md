@@ -1,6 +1,6 @@
 # 目录扩容（catalog expansion）
 
-`data/catalog.json` 最初由 28 款手工游戏起步，现已扩到 253 款（含 14 款 Switch 2 独占）。`pnpm catalog:expand` 用公开数据源把目录
+`data/catalog.json` 最初由 28 款手工游戏起步，现已扩到 262 款（含 18 款 Switch 2 独占）。`pnpm catalog:expand` 用公开数据源把目录
 增量扩到几百款，同时**绝不覆盖任何人工修正过的字段**。
 
 ## 数据从哪来

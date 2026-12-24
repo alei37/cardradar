@@ -38,6 +38,9 @@ const TARGETS = [
   { id: '040078001CCF6000', query: 'Street Fighter 6', titleZh: '街头霸王6', aliases: [], cardType: 'ns2_full' },
   { id: '040091C0232EE000', query: 'Persona 3 Reload', titleZh: '女神异闻录3 Reload', aliases: [], cardType: 'ns2_full' },
   { id: '040032B023CA4000', query: 'ORBITALS', titleZh: '轨道双子星', aliases: ['ORBITALS'], cardType: 'ns2_full' },
+  { id: '04003F40232DE000', query: 'Hyrule Warriors Age of Imprisonment', titleZh: '塞尔达无双 封印战纪', aliases: [], cardType: 'ns2_full' },
+  { id: '0400617024E42000', query: 'DYNASTY WARRIORS ORIGINS', titleZh: '真三国无双 起源', aliases: [], cardType: 'key_card' },
+  { id: '0400D4201C6EA000', query: 'Mario Tennis Fever', titleZh: '马力欧网球 狂热', aliases: [], cardType: 'ns2_full' },
 ];
 
 function slugify(title) {

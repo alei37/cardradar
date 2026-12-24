@@ -373,8 +373,8 @@
   },
   "hyrule-warriors-age-of-calamity": {
     "provider": "bilibili",
-    "url": "https://search.bilibili.com/video?keyword=ZELDA%E6%97%A0%E5%8F%8C%20%E7%81%BE%E5%8E%84%E5%90%AF%E7%A4%BA%E5%BD%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-    "title": "ZELDA无双 灾厄启示录 官方宣传片",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E6%97%A0%E5%8F%8C%20%E7%81%BE%E5%8E%84%E5%90%AF%E7%A4%BA%E5%BD%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达无双 灾厄启示录 官方宣传片",
     "channel": "哔哩哔哩"
   },
   "pikmin-3-deluxe": {
@@ -601,8 +601,8 @@
   },
   "balatro": {
     "provider": "bilibili",
-    "url": "https://search.bilibili.com/video?keyword=Balatro%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-    "title": "Balatro 官方宣传片",
+    "url": "https://search.bilibili.com/video?keyword=%E5%B0%8F%E4%B8%91%E7%89%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "小丑牌 官方宣传片",
     "channel": "哔哩哔哩"
   },
   "sonic-superstars": {
@@ -649,8 +649,8 @@
   },
   "it-takes-two": {
     "provider": "bilibili",
-    "url": "https://search.bilibili.com/video?keyword=It%20Takes%20Two%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-    "title": "It Takes Two 官方宣传片",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8F%8C%E4%BA%BA%E6%88%90%E8%A1%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "双人成行 官方宣传片",
     "channel": "哔哩哔哩"
   },
   "nier-automata-the-end-of-yorha-edition": {
@@ -757,8 +757,8 @@
   },
   "terraria": {
     "provider": "bilibili",
-    "url": "https://search.bilibili.com/video?keyword=Terraria%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-    "title": "Terraria 官方宣传片",
+    "url": "https://search.bilibili.com/video?keyword=%E6%B3%B0%E6%8B%89%E7%91%9E%E4%BA%9A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "泰拉瑞亚 官方宣传片",
     "channel": "哔哩哔哩"
   },
   "crash-team-racing-nitro-fueled": {
@@ -901,8 +901,8 @@
   },
   "octopath-traveler-0": {
     "provider": "bilibili",
-    "url": "https://search.bilibili.com/video?keyword=OCTOPATH%20TRAVELER%200%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-    "title": "OCTOPATH TRAVELER 0 官方宣传片",
+    "url": "https://search.bilibili.com/video?keyword=%E6%AD%A7%E8%B7%AF%E6%97%85%E4%BA%BA0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "歧路旅人0 官方宣传片",
     "channel": "哔哩哔哩"
   },
   "the-hundred-line-last-defense-academy": {
@@ -955,8 +955,8 @@
   },
   "dave-the-diver": {
     "provider": "bilibili",
-    "url": "https://search.bilibili.com/video?keyword=DAVE%20THE%20DIVER%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
-    "title": "DAVE THE DIVER 官方宣传片",
+    "url": "https://search.bilibili.com/video?keyword=%E6%BD%9C%E6%B0%B4%E5%91%98%E6%88%B4%E5%A4%AB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "潜水员戴夫 官方宣传片",
     "channel": "哔哩哔哩"
   },
   "samba-de-amigo-party-central": {
@@ -1527,6 +1527,48 @@
     "provider": "bilibili",
     "url": "https://search.bilibili.com/video?keyword=%E5%85%B1%E7%94%9F%E4%B8%98%E6%AF%94%E7%89%B9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
     "title": "共生丘比特 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "story-of-seasons-grand-bazaar": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%89%A7%E5%9C%BA%E7%89%A9%E8%AF%AD%20%E9%A3%8E%E4%B9%8B%E7%B9%81%E5%8D%8E%E5%B8%82%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "牧场物语 风之繁华市集 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "animal-well": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8A%A8%E7%89%A9%E4%BA%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "动物井 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "apollo-justice-ace-attorney-trilogy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%80%86%E8%BD%AC%E8%A3%81%E5%88%A4456%20%E7%8E%8B%E6%B3%A5%E5%96%9C%E7%B2%BE%E9%80%89%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "逆转裁判456 王泥喜精选集 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ringfit-adventure": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%81%A5%E8%BA%AB%E7%8E%AF%E5%A4%A7%E5%86%92%E9%99%A9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "健身环大冒险 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hyrule-warriors-age-of-imprisonment": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E6%97%A0%E5%8F%8C%20%E5%B0%81%E5%8D%B0%E6%88%98%E7%BA%AA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达无双 封印战纪 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dynasty-warriors-origins": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%9C%9F%E4%B8%89%E5%9B%BD%E6%97%A0%E5%8F%8C%20%E8%B5%B7%E6%BA%90%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "真三国无双 起源 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-tennis-fever": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E7%BD%91%E7%90%83%20%E7%8B%82%E7%83%AD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧网球 狂热 官方宣传片",
     "channel": "哔哩哔哩"
   }
 }
