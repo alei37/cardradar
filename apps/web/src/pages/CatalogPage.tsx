@@ -23,7 +23,7 @@ const PAGE_SIZE = 20;
 const SORT_OPTIONS = [
   { value: 'featured', label: '推荐优先' },
   { value: 'score_desc', label: 'MC 评分从高到低' },
-  { value: 'price_asc', label: '券后价从低到高' },
+  { value: 'price_asc', label: '到手参考价从低到高' },
   { value: 'newest', label: '最新发售' },
   { value: 'name', label: '名称排序' },
 ];
@@ -45,10 +45,10 @@ const REGION_OPTIONS = [
 
 const CARD_TYPE_OPTIONS: { value: '' | CardType; label: string }[] = [
   { value: '', label: '全部形态' },
-  { value: 'ns1', label: 'Switch 1 实体卡' },
-  { value: 'ns2_full', label: 'Switch 2 完整卡' },
+  { value: 'ns1', label: 'Switch 1 实体卡带' },
+  { value: 'ns2_full', label: 'Switch 2 完整卡带' },
   { value: 'ns2_hybrid', label: 'Switch 2 双兼容' },
-  { value: 'key_card', label: '钥匙卡 (Key-Card)' },
+  { value: 'key_card', label: 'Switch 2 钥匙卡' },
 ];
 
 const PARTY_OPTIONS = [
@@ -262,7 +262,7 @@ export function CatalogPage() {
           </span>
           <h1>卡带库</h1>
           <p>
-            共收录 {games.length} 款卡带，其中 {pricedCount} 款有已核实报价。支持按平台、厂商（第一方/第三方）、热度（热门/普通/小众）、地区版本、卡带形态（含钥匙卡屏蔽）与评分筛选。
+            共收录 {games.length} 款卡带，其中 {pricedCount} 款已有参考报价。支持按平台、厂商（第一方/第三方）、热度（热门/普通/小众）、地区版本、卡带形态（含钥匙卡屏蔽）与评分筛选。
           </p>
         </div>
         <div className="catalog-count">

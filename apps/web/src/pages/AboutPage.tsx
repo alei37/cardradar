@@ -13,27 +13,27 @@ import { useDocumentTitle } from '../hooks';
 
 const PRICE_RULES = [
   {
-    title: '券前价',
-    text: '拼多多商品页展示的券前标价（或搜索页的原始价格）。它不代表最终到手价，只作为对比基准。',
+    title: '页面标价',
+    text: '拼多多商品页展示的页面标价（或搜索页的原始价格），只用于对比优惠力度，不代表最终到手价。',
     tag: '基准',
     Icon: PriceTrendIcon,
   },
   {
-    title: '券后参考价',
-    text: '商品页展示的“券后”价格，通常是叠加了页面可见优惠后的参考值。是否真正能拿到，取决于账号持有的券与结算页。',
+    title: '到手参考价',
+    text: '百亿补贴到手价通常是页面标价叠加页面可领取的最高优惠后的参考值（如平台券、品牌补贴、支付优惠等）。实际能否拿到取决于账号券包、地区和结算页，不保证人人可得；普通店铺价单独标注，同样以结算页为准。',
     tag: '到手参考',
     Icon: CouponTicketIcon,
   },
   {
     title: '收录以来最低',
-    text: '从本站上线当天开始、所有已核实报价里的最低价。它不是历史全网最低，页面会始终标出记录起点。',
+    text: '从本站收录当天开始、百亿补贴已核实报价里的最低到手参考价。它不是历史全网最低，页面会始终标出记录起点。',
     tag: '真实采样',
     Icon: LowestPriceCrownIcon,
   },
   {
-    title: '已核实',
-    text: '只有来自拼多多官方百亿补贴活动页或商品详情页、且明确标注“官方补贴 / 百亿补贴”的报价才展示；搜索页的“百亿补贴优先”只是候选。',
-    tag: '硬门槛',
+    title: '已核实（百亿补贴）',
+    text: '只有来自拼多多官方百亿补贴活动页或商品详情页、且明确标注“官方补贴 / 百亿补贴”的报价才进入“已核实”口径；搜索页的“百亿补贴优先”只是候选。普通店铺报价会收录并单独标注，但不冒充补贴价。',
+    tag: '口径分开',
     Icon: SubsidyShieldIcon,
   },
 ];
@@ -48,7 +48,7 @@ export function AboutPage() {
             <SubsidyShieldIcon size={14} /> METHODOLOGY
           </span>
           <h1>价格说明</h1>
-          <p>把“这个价格是怎么来的”说清楚，比多放几个数字更重要。</p>
+          <p>把“这个价格是怎么来的、能不能拿到”说清楚，比多放几个数字更重要。</p>
         </div>
       </div>
 
@@ -60,8 +60,7 @@ export function AboutPage() {
           <span className="section-kicker">THE SHORT VERSION</span>
           <h2>我们只做三件事：收录卡带、观察价格、如实标注。</h2>
           <p>
-            CardRadar 追踪拼多多百亿补贴的 Switch / Switch 2 实体卡带。价格来自官方百亿补贴活动页 / 商品页的公开信息，
-            由采集器核对标识后入库；本站不提供支付、下单、代购、优惠券兑换或账号服务。
+            CardRadar 追踪 Switch / Switch 2 实体卡带的拼多多参考价，并汇总 Nintendo eShop 数字版价格与社区历史记录。实体价格来自百亿补贴活动页、商品页或普通店铺的公开信息，由采集器核对标识后入库；本站不提供支付、下单、代购、优惠券兑换或账号服务。
           </p>
           <div className="about-hero-actions">
             <Link to="/catalog" className="button button-primary">
@@ -78,7 +77,7 @@ export function AboutPage() {
         <div className="section-heading">
           <div>
             <span className="section-kicker">PRICE TERMS</span>
-            <h2>四个价格词，别混着看</h2>
+            <h2>四个价格口径，分开看</h2>
           </div>
         </div>
         <div className="rules-grid">
@@ -106,21 +105,35 @@ export function AboutPage() {
               <SubsidyShieldIcon size={16} />
               <div>
                 <strong>价格</strong>
-                <span>拼多多官方百亿补贴活动页与商品搜索 / 详情页；采集器核对“官方补贴 / 百亿补贴”标识后入库，券前与券后分别记录。活动页价格与详情页结算价可能不同，以结算页为准；本站不保存拼多多账号 Cookie 到云端。</span>
+                <span>拼多多百亿补贴活动页与商品搜索 / 详情页；普通店铺报价也会收录并单独标注。页面标价与到手参考价分别记录，活动页价格与详情页结算价可能不同，以结算页为准；本站不保存拼多多账号 Cookie 到云端。</span>
+              </div>
+            </li>
+            <li>
+              <SubsidyShieldIcon size={16} />
+              <div>
+                <strong>数字版价格</strong>
+                <span>Nintendo eShop 官方价格接口（US / HK / JP / GB），按当地货币展示并附人民币估算；人民币金额按采集时汇率折算，仅用于跨区比较，最终以 eShop 结算页为准。</span>
               </div>
             </li>
             <li>
               <SubsidyShieldIcon size={16} />
               <div>
                 <strong>游戏资料</strong>
-                <span>任天堂 eShop 元数据（经 Nlib 公开接口）、Metacritic 平台评分；官方宣传片来自 Nintendo YouTube 频道。中文简介为人工摘要，原文简介标注来源。</span>
+                <span>任天堂 eShop 元数据（经 Nlib 公开接口）、Metacritic 平台评分；封面来自任天堂官方商店与 GameTDB；官方宣传片来自 Nintendo YouTube / Bilibili。中文简介为人工摘要，原文简介标注来源。</span>
               </div>
             </li>
             <li>
               <SubsidyShieldIcon size={16} />
               <div>
-                <strong>媒体</strong>
-                <span>游戏封面、Banner、图标与截图在抓取时转为 WebP 缩略图并缓存，来源为官方商店/媒体接口；如权利人要求下架请联系处理。</span>
+                <strong>社区历史价</strong>
+                <span>小黑盒用户 @笼中雀sama 的《Switch 好价卡带》公开帖子，经公开镜像整理；只作为历史参考，不覆盖每日核实报价。</span>
+              </div>
+            </li>
+            <li>
+              <SubsidyShieldIcon size={16} />
+              <div>
+                <strong>媒体与 3D 模型</strong>
+                <span>游戏封面、Banner、图标与截图在抓取时转为 WebP 缩略图并缓存，来源为官方商店/媒体接口；3D 卡带模型来自 <a href="https://github.com/GuLu-Mi/NSVault" target="_blank" rel="noreferrer noopener">NS Vault</a>（MIT）。如权利人要求下架请联系处理。</span>
               </div>
             </li>
           </ul>
@@ -135,14 +148,14 @@ export function AboutPage() {
               <History size={16} />
               <div>
                 <strong>价格有变化时</strong>
-                <span>每次采集发现新价格都会写入一笔 observation，并刷新当天的最低价。</span>
+                <span>每次采集发现新价格都会写入一笔记录，并刷新当天的最低价。</span>
               </div>
             </li>
             <li>
               <History size={16} />
               <div>
                 <strong>价格没变化时</strong>
-                <span>采集器每次运行都会留下采样；当前未内置定时器，部署侧可按约 6 小时调度。</span>
+                <span>采集器每次运行仍会留下采样；实体价按部署侧定时器分批补采，eShop 数字版价每日同步。</span>
               </div>
             </li>
             <li>
@@ -176,7 +189,7 @@ export function AboutPage() {
               <PriceTrendIcon size={20} />
               <strong>不伪造历史</strong>
             </div>
-            <p>不从别的平台搬价格，不用估算数字补空白；没有数据就显示“待采集”。</p>
+            <p>实体卡带价只记录采集到的真实报价，不用估算填空白；没有数据就显示“暂无报价”。数字版价来自 eShop 官方接口，社区历史价单独标注来源。</p>
           </div>
           <div className="boundary-card">
             <div className="boundary-card-head">

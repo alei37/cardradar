@@ -59,7 +59,10 @@ test('region helpers normalise and format labels', () => {
   assert.equal(regionToCode('日版'), 'JP');
   assert.equal(regionToCode(undefined), 'UNKNOWN');
   assert.equal(formatVariantLabel('港版', '标准版', 'ns1'), '港版');
-  assert.equal(formatVariantLabel('港版', '含DLC完整版', 'key_card'), '港版 · 含DLC完整版 · 钥匙卡');
+  assert.equal(
+    formatVariantLabel('港版', '含DLC完整版', 'key_card'),
+    '港版 · 含DLC完整版 · Switch 2 钥匙卡',
+  );
   assert.equal(defaultCardTypeForPlatform('switch2'), 'ns2_full');
   assert.equal(defaultCardTypeForPlatform('switch'), 'ns1');
 });

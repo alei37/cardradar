@@ -134,7 +134,7 @@ export function Layout() {
             <strong>数据说明</strong>
             <span>价格来自拼多多百亿补贴 / 普通店铺</span>
             <span>优先百亿补贴核实价，普通店铺价单独标注</span>
-            <span>历史最低 = 收录以来最低</span>
+            <span>历史最低 = 收录以来最低，非全网历史最低</span>
           </div>
           <div className="footer-col">
             <strong>声明</strong>

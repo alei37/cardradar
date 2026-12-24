@@ -31,10 +31,10 @@ interface CartridgeStageProps {
 }
 
 const PREVIEW_TYPES: { value: CardType; label: string }[] = [
-  { value: 'ns1', label: 'NS1 黑卡' },
-  { value: 'ns2_full', label: 'NS2 红卡' },
-  { value: 'ns2_hybrid', label: 'NS2 双兼容' },
-  { value: 'key_card', label: '钥匙卡' },
+  { value: 'ns1', label: 'Switch 1 实体卡带' },
+  { value: 'ns2_full', label: 'Switch 2 完整卡带' },
+  { value: 'ns2_hybrid', label: 'Switch 2 双兼容' },
+  { value: 'key_card', label: 'Switch 2 钥匙卡' },
 ];
 
 function CardTypeIcon({ cardType, size }: { cardType: CardType; size: number }) {
@@ -128,7 +128,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
   const activePrice = hasVariantPrices ? game.variantPrices?.[previewCardType] : game.price;
   const priceLabel =
     activePrice?.finalPrice != null
-      ? `${activePrice.subsidyVerified === false ? '普通店' : '百亿补贴'} · ${cardTypeShortLabel(previewCardType)}`
+      ? `${activePrice.subsidyVerified === false ? '普通店铺' : '百亿补贴'} · ${cardTypeShortLabel(previewCardType)}`
       : cardTypeShortLabel(previewCardType);
 
   const style = {
@@ -177,7 +177,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
             price={activePrice}
             size="lg"
             label={priceLabel}
-            emptyLabel="待采集"
+            emptyLabel="暂无报价"
           />
         </div>
       </div>

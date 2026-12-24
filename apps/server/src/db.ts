@@ -6,9 +6,13 @@ import {
   formatVariantLabel,
   normalizeRegion,
   parseListingVariant,
+  round2,
   type CardType,
   type CommunityPricePoint,
+  type EshopHistory,
+  type EshopHistoryPoint,
   type EshopPrice,
+  type EshopPriceSummary,
   type Game,
   type GamePriceSummary,
   type GameWithPrice,
@@ -154,8 +158,39 @@ CREATE TABLE IF NOT EXISTS eshop_prices (
   discount_start TEXT,
   discount_end TEXT,
   observed_at TEXT NOT NULL,
+  cny_price REAL,
+  fx_rate REAL,
   PRIMARY KEY (game_id, country)
 );
+
+CREATE TABLE IF NOT EXISTS fx_rates (
+  currency TEXT PRIMARY KEY,
+  cny_per_unit REAL NOT NULL,
+  source TEXT,
+  fetched_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS eshop_price_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  game_id TEXT NOT NULL,
+  country TEXT NOT NULL,
+  nsuid TEXT,
+  day TEXT NOT NULL,
+  sales_status TEXT NOT NULL,
+  regular_price REAL,
+  discount_price REAL,
+  currency TEXT,
+  cny_price REAL,
+  fx_rate REAL,
+  discount_start TEXT,
+  discount_end TEXT,
+  observed_at TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_eshop_hist_game_day
+  ON eshop_price_history (game_id, day);
+CREATE INDEX IF NOT EXISTS idx_eshop_hist_game_country_day
+  ON eshop_price_history (game_id, country, day);
 `;
 
 function tableColumns(db: DB, table: string): Set<string> {
@@ -182,6 +217,12 @@ function migrateSchema(db: DB): void {
   if (!tableColumns(db, 'price_observations').has('card_type')) {
     db.exec('ALTER TABLE price_observations ADD COLUMN card_type TEXT');
   }
+  if (!tableColumns(db, 'eshop_prices').has('cny_price')) {
+    db.exec('ALTER TABLE eshop_prices ADD COLUMN cny_price REAL');
+  }
+  if (!tableColumns(db, 'eshop_prices').has('fx_rate')) {
+    db.exec('ALTER TABLE eshop_prices ADD COLUMN fx_rate REAL');
+  }
   const dailyCols = tableColumns(db, 'daily_best');
   if (!dailyCols.has('card_type_key') || !dailyCols.has('region_key') || !dailyCols.has('edition_key')) {
     db.exec(`
@@ -203,6 +244,53 @@ function migrateSchema(db: DB): void {
       .all() as { game_id: string }[];
     for (const row of gameRows) {
       refreshDailyBest(db, row.game_id);
+    }
+  }
+  const eshopHistoryCount = (
+    db.prepare('SELECT COUNT(*) AS c FROM eshop_price_history').get() as { c: number }
+  ).c;
+  if (eshopHistoryCount === 0) {
+    const legacyEshop = db.prepare('SELECT * FROM eshop_prices').all() as Array<{
+      game_id: string;
+      country: string;
+      nsuid: string | null;
+      sales_status: string;
+      regular_price: number | null;
+      discount_price: number | null;
+      currency: string | null;
+      discount_start: string | null;
+      discount_end: string | null;
+      observed_at: string;
+      cny_price: number | null;
+      fx_rate: number | null;
+    }>;
+    if (legacyEshop.length > 0) {
+      const insert = db.prepare(`
+        INSERT INTO eshop_price_history (
+          game_id, country, nsuid, day, sales_status, regular_price, discount_price,
+          currency, cny_price, fx_rate, discount_start, discount_end, observed_at, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `);
+      const createdAt = new Date().toISOString();
+      for (const row of legacyEshop) {
+        const observed = toDate(row.observed_at);
+        insert.run(
+          row.game_id,
+          row.country,
+          row.nsuid,
+          dayKey(observed),
+          row.sales_status,
+          row.regular_price,
+          row.discount_price,
+          row.currency,
+          row.cny_price,
+          row.fx_rate,
+          row.discount_start,
+          row.discount_end,
+          row.observed_at,
+          createdAt,
+        );
+      }
     }
   }
 }
@@ -773,6 +861,7 @@ export function getGameWithPrice(
     price,
     variantPrices: getVariantPriceSummaries(db).get(game.id),
     eshopPrices: getEshopPrices(db, game.id),
+    eshopSummary: getEshopSummary(db, game.id),
   };
 }
 
@@ -789,64 +878,66 @@ export interface EshopPriceInput {
   observedAt?: string;
 }
 
-export function ingestEshopPrices(db: DB, inputs: EshopPriceInput[]): { upserted: number } {
-  const now = new Date().toISOString();
-  const statement = db.prepare(`
-    INSERT INTO eshop_prices (
-      game_id, country, nsuid, sales_status, regular_price, discount_price,
-      currency, discount_start, discount_end, observed_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(game_id, country) DO UPDATE SET
-      nsuid = excluded.nsuid,
-      sales_status = excluded.sales_status,
-      regular_price = excluded.regular_price,
-      discount_price = excluded.discount_price,
-      currency = excluded.currency,
-      discount_start = excluded.discount_start,
-      discount_end = excluded.discount_end,
-      observed_at = excluded.observed_at
-  `);
-  let upserted = 0;
-  db.exec('BEGIN');
-  try {
-    for (const input of inputs) {
-      statement.run(
-        input.gameId,
-        input.country.toUpperCase(),
-        input.nsuid ?? null,
-        input.salesStatus,
-        input.regularPrice ?? null,
-        input.discountPrice ?? null,
-        input.currency ?? null,
-        input.discountStart ?? null,
-        input.discountEnd ?? null,
-        input.observedAt ?? now,
-      );
-      upserted += 1;
-    }
-    db.exec('COMMIT');
-  } catch (error) {
-    db.exec('ROLLBACK');
-    throw error;
-  }
-  return { upserted };
+export interface EshopIngestResult {
+  upserted: number;
+  historyInserted: number;
+  fxUpdated: number;
+  invalid: number;
 }
 
-export function getEshopPrices(db: DB, gameId: string): EshopPrice[] {
-  const rows = db
-    .prepare('SELECT * FROM eshop_prices WHERE game_id = ? ORDER BY country')
-    .all(gameId) as Array<{
-    country: string;
-    nsuid: string | null;
-    sales_status: string;
-    regular_price: number | null;
-    discount_price: number | null;
-    currency: string | null;
-    discount_start: string | null;
-    discount_end: string | null;
-    observed_at: string;
-  }>;
-  return rows.map((row) => ({
+/** Upsert daily exchange rates. `cnyPerUnit` means CNY for one unit of `currency`. */
+export function upsertFxRates(
+  db: DB,
+  rates: Record<string, number>,
+  source = 'open.er-api.com',
+  fetchedAt = new Date().toISOString(),
+): number {
+  const statement = db.prepare(`
+    INSERT INTO fx_rates (currency, cny_per_unit, source, fetched_at)
+    VALUES (?, ?, ?, ?)
+    ON CONFLICT(currency) DO UPDATE SET
+      cny_per_unit = excluded.cny_per_unit,
+      source = excluded.source,
+      fetched_at = excluded.fetched_at
+  `);
+  let updated = 0;
+  for (const [currency, rate] of Object.entries(rates)) {
+    if (!/^[A-Z]{3}$/.test(currency) || !Number.isFinite(rate) || rate <= 0) continue;
+    statement.run(currency, rate, source, fetchedAt);
+    updated += 1;
+  }
+  return updated;
+}
+
+function getFxRateMap(db: DB): Map<string, number> {
+  const rows = db.prepare('SELECT currency, cny_per_unit FROM fx_rates').all() as {
+    currency: string;
+    cny_per_unit: number;
+  }[];
+  return new Map(rows.map((row) => [row.currency.toUpperCase(), row.cny_per_unit]));
+}
+
+type EshopRow = {
+  game_id: string;
+  country: string;
+  nsuid: string | null;
+  sales_status: string;
+  regular_price: number | null;
+  discount_price: number | null;
+  currency: string | null;
+  discount_start: string | null;
+  discount_end: string | null;
+  observed_at: string;
+  cny_price: number | null;
+  fx_rate: number | null;
+};
+
+function effectiveEshopPrice(regularPrice: number | null, discountPrice: number | null): number | null {
+  return discountPrice != null && discountPrice > 0 ? discountPrice : regularPrice;
+}
+
+function rowToEshopPrice(row: EshopRow): EshopPrice {
+  return {
     country: row.country,
     nsuid: row.nsuid,
     salesStatus: row.sales_status,
@@ -856,7 +947,238 @@ export function getEshopPrices(db: DB, gameId: string): EshopPrice[] {
     discountStart: row.discount_start,
     discountEnd: row.discount_end,
     observedAt: row.observed_at,
-  }));
+    cnyPrice: row.cny_price,
+    isHongKong: row.country.toUpperCase() === 'HK',
+  };
+}
+
+export function ingestEshopPrices(
+  db: DB,
+  inputs: EshopPriceInput[],
+  fxRates?: Record<string, number>,
+): EshopIngestResult {
+  const now = new Date().toISOString();
+  const result: EshopIngestResult = { upserted: 0, historyInserted: 0, fxUpdated: 0, invalid: 0 };
+  if (fxRates) result.fxUpdated = upsertFxRates(db, fxRates, 'open.er-api.com', now);
+  const rateMap = getFxRateMap(db);
+  const currentStmt = db.prepare(`
+    INSERT INTO eshop_prices (
+      game_id, country, nsuid, sales_status, regular_price, discount_price,
+      currency, discount_start, discount_end, observed_at, cny_price, fx_rate
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(game_id, country) DO UPDATE SET
+      nsuid = excluded.nsuid,
+      sales_status = excluded.sales_status,
+      regular_price = excluded.regular_price,
+      discount_price = excluded.discount_price,
+      currency = excluded.currency,
+      discount_start = excluded.discount_start,
+      discount_end = excluded.discount_end,
+      observed_at = excluded.observed_at,
+      cny_price = excluded.cny_price,
+      fx_rate = excluded.fx_rate
+  `);
+  const historyStmt = db.prepare(`
+    INSERT INTO eshop_price_history (
+      game_id, country, nsuid, day, sales_status, regular_price, discount_price,
+      currency, cny_price, fx_rate, discount_start, discount_end, observed_at, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const lastHistoryStmt = db.prepare(`
+    SELECT day, sales_status, regular_price, discount_price, currency
+    FROM eshop_price_history
+    WHERE game_id = ? AND country = ?
+    ORDER BY observed_at DESC, id DESC
+    LIMIT 1
+  `);
+  db.exec('BEGIN');
+  try {
+    for (const input of inputs) {
+      const observed = input.observedAt ? new Date(input.observedAt) : new Date(now);
+      if (Number.isNaN(observed.getTime())) {
+        result.invalid += 1;
+        continue;
+      }
+      const observedAt = observed.toISOString();
+      const country = input.country.toUpperCase();
+      const regularPrice = input.regularPrice ?? null;
+      const discountPrice = input.discountPrice ?? null;
+      const currency = input.currency?.toUpperCase() ?? null;
+      const fxRate = currency ? rateMap.get(currency) ?? null : null;
+      const effective = effectiveEshopPrice(regularPrice, discountPrice);
+      const cnyPrice = effective != null && fxRate != null ? round2(effective * fxRate) : null;
+      currentStmt.run(
+        input.gameId,
+        country,
+        input.nsuid ?? null,
+        input.salesStatus,
+        regularPrice,
+        discountPrice,
+        currency,
+        input.discountStart ?? null,
+        input.discountEnd ?? null,
+        observedAt,
+        cnyPrice,
+        fxRate,
+      );
+      result.upserted += 1;
+
+      const day = dayKey(observed);
+      const last = lastHistoryStmt.get(input.gameId, country) as
+        | {
+            day: string;
+            sales_status: string;
+            regular_price: number | null;
+            discount_price: number | null;
+            currency: string | null;
+          }
+        | undefined;
+      const changed =
+        !last ||
+        last.day !== day ||
+        last.sales_status !== input.salesStatus ||
+        last.regular_price !== regularPrice ||
+        last.discount_price !== discountPrice ||
+        last.currency !== currency;
+      if (changed) {
+        historyStmt.run(
+          input.gameId,
+          country,
+          input.nsuid ?? null,
+          day,
+          input.salesStatus,
+          regularPrice,
+          discountPrice,
+          currency,
+          cnyPrice,
+          fxRate,
+          input.discountStart ?? null,
+          input.discountEnd ?? null,
+          observedAt,
+          now,
+        );
+        result.historyInserted += 1;
+      }
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return result;
+}
+
+export function getEshopPrices(db: DB, gameId: string): EshopPrice[] {
+  const rows = db
+    .prepare('SELECT * FROM eshop_prices WHERE game_id = ? ORDER BY country')
+    .all(gameId) as unknown as EshopRow[];
+  const prices = rows.map(rowToEshopPrice);
+  const rateMap = getFxRateMap(db);
+  for (const price of prices) {
+    if (price.cnyPrice != null || !price.currency) continue;
+    const effective = effectiveEshopPrice(price.regularPrice, price.discountPrice);
+    const rate = rateMap.get(price.currency.toUpperCase());
+    if (effective != null && rate != null) price.cnyPrice = round2(effective * rate);
+  }
+  const comparable = prices
+    .map((price) => ({ price, cny: price.cnyPrice }))
+    .filter((entry) => entry.cny != null && entry.price.salesStatus !== 'not_found');
+  if (comparable.length > 0) {
+    const lowestCny = Math.min(...comparable.map((entry) => entry.cny as number));
+    for (const entry of comparable) {
+      entry.price.isLowest = entry.cny === lowestCny;
+    }
+  }
+  return prices;
+}
+
+export function getEshopSummary(db: DB, gameId: string): EshopPriceSummary {
+  const regions = getEshopPrices(db, gameId);
+  const sorted = [...regions].sort(
+    (a, b) => (a.cnyPrice ?? Infinity) - (b.cnyPrice ?? Infinity) || a.country.localeCompare(b.country),
+  );
+  const lowest = sorted.find((price) => price.isLowest) ?? null;
+  const hongKong = sorted.find((price) => price.country === 'HK') ?? null;
+  const updatedAt = sorted.reduce(
+    (latest, price) => (price.observedAt > latest ? price.observedAt : latest),
+    '',
+  );
+  return { lowest, hongKong, regions: sorted, updatedAt: updatedAt || null };
+}
+
+export function getEshopHistory(db: DB, gameId: string): EshopHistory {
+  const rows = db
+    .prepare(`
+      SELECT game_id, country, nsuid, day, sales_status, regular_price, discount_price,
+             currency, cny_price, fx_rate, discount_start, discount_end, observed_at
+      FROM eshop_price_history
+      WHERE game_id = ?
+      ORDER BY day ASC, observed_at ASC, id ASC
+    `)
+    .all(gameId) as Array<EshopRow & { day: string }>;
+  const rateMap = getFxRateMap(db);
+  const perDayCountry = new Map<string, EshopHistoryPoint>();
+  for (const row of rows) {
+    const effective = effectiveEshopPrice(row.regular_price, row.discount_price);
+    let cnyPrice = row.cny_price;
+    if (cnyPrice == null && effective != null && row.currency) {
+      const rate = rateMap.get(row.currency.toUpperCase());
+      if (rate != null) cnyPrice = round2(effective * rate);
+    }
+    const point: EshopHistoryPoint = {
+      t: row.day,
+      country: row.country,
+      regularPrice: row.regular_price,
+      discountPrice: row.discount_price,
+      effectivePrice: effective,
+      cnyPrice,
+      currency: row.currency,
+    };
+    const key = `${row.day}|${row.country}`;
+    const current = perDayCountry.get(key);
+    if (
+      !current ||
+      (point.effectivePrice ?? Infinity) < (current.effectivePrice ?? Infinity) ||
+      (point.effectivePrice === current.effectivePrice &&
+        (point.cnyPrice ?? Infinity) < (current.cnyPrice ?? Infinity))
+    ) {
+      perDayCountry.set(key, point);
+    }
+  }
+  const byDay = new Map<string, EshopHistoryPoint[]>();
+  for (const point of perDayCountry.values()) {
+    const list = byDay.get(point.t) ?? [];
+    list.push(point);
+    byDay.set(point.t, list);
+  }
+  const countries = new Map<string, Map<string, EshopHistoryPoint>>();
+  for (const point of perDayCountry.values()) {
+    const timeline = countries.get(point.country) ?? new Map<string, EshopHistoryPoint>();
+    timeline.set(point.t, point);
+    countries.set(point.country, timeline);
+  }
+  const lowest: EshopHistoryPoint[] = [];
+  const latestByCountry = new Map<string, EshopHistoryPoint>();
+  for (const day of [...byDay.keys()].sort()) {
+    for (const [country, timeline] of countries) {
+      const point = timeline.get(day);
+      if (point) latestByCountry.set(country, point);
+    }
+    const candidates = [...latestByCountry.values()].filter((point) => point.effectivePrice != null);
+    const withCny = candidates.filter((point) => point.cnyPrice != null);
+    const pool = withCny.length > 0 ? withCny : candidates;
+    if (pool.length === 0) continue;
+    const best = [...pool].sort(
+      (a, b) =>
+        (a.cnyPrice ?? Infinity) - (b.cnyPrice ?? Infinity) ||
+        (a.effectivePrice ?? Infinity) - (b.effectivePrice ?? Infinity),
+    )[0];
+    if (best) lowest.push({ ...best, t: day });
+  }
+  const hongKong = [...perDayCountry.values()]
+    .filter((point) => point.country === 'HK')
+    .sort((a, b) => a.t.localeCompare(b.t));
+  return { lowest, hongKong };
 }
 
 export function listGamesWithPrice(db: DB, filter?: VariantFilter): GameWithPrice[] {
@@ -989,6 +1311,55 @@ export function getHistory(db: DB, gameId: string, filter?: VariantFilter): Pric
     )
     .all(...params) as { day: string; list_price: number | null; final_price: number | null }[];
   return rows.map((row) => ({ t: row.day, listPrice: row.list_price, finalPrice: row.final_price }));
+}
+
+/** 每日最低实体报价（包含普通店铺）；默认不过滤百亿补贴标识，供历史接口按口径查询。 */
+export function getOfferHistory(
+  db: DB,
+  gameId: string,
+  filter?: VariantFilter,
+  options: { verifiedOnly?: boolean } = {},
+): PricePoint[] {
+  const clauses = ['game_id = ?', 'final_price IS NOT NULL'];
+  const params: (string | number)[] = [gameId];
+  if (options.verifiedOnly) clauses.push('verified_subsidy = 1');
+  if (filter?.region) {
+    clauses.push('region = ?');
+    params.push(normalizeRegion(filter.region) ?? filter.region);
+  }
+  if (filter?.edition) {
+    clauses.push('edition = ?');
+    params.push(filter.edition);
+  }
+  if (filter?.cardType) {
+    clauses.push('card_type = ?');
+    params.push(filter.cardType);
+  }
+  if (filter?.excludeKeyCard) clauses.push("card_type != 'key_card'");
+  const rows = db
+    .prepare(`
+      SELECT observed_at, list_price, final_price
+      FROM price_observations
+      WHERE ${clauses.join(' AND ')}
+      ORDER BY observed_at ASC
+    `)
+    .all(...params) as { observed_at: string; list_price: number | null; final_price: number | null }[];
+  const buckets = new Map<string, PricePoint>();
+  for (const row of rows) {
+    const day = dayKey(toDate(row.observed_at));
+    const current = buckets.get(day);
+    if (!current) {
+      buckets.set(day, { t: day, listPrice: row.list_price, finalPrice: row.final_price });
+      continue;
+    }
+    if (row.final_price != null && (current.finalPrice == null || row.final_price < current.finalPrice)) {
+      current.finalPrice = row.final_price;
+    }
+    if (row.list_price != null && (current.listPrice == null || row.list_price < current.listPrice)) {
+      current.listPrice = row.list_price;
+    }
+  }
+  return [...buckets.values()].sort((a, b) => a.t.localeCompare(b.t));
 }
 
 export function seedCommunityPrices(
@@ -1131,6 +1502,9 @@ export interface Stats {
   listings: number;
   observations: number;
   lastObservedAt: string | null;
+  eshopGames: number;
+  eshopQuotes: number;
+  eshopLastObservedAt: string | null;
 }
 
 export function getStats(db: DB): Stats {
@@ -1145,5 +1519,25 @@ export function getStats(db: DB): Stats {
   const last = db
     .prepare('SELECT MAX(observed_at) AS last FROM price_observations WHERE final_price IS NOT NULL')
     .get() as { last: string | null };
-  return { games, tracked, listings, observations, lastObservedAt: last.last ?? null };
+  const eshopGames = (
+    db.prepare('SELECT COUNT(DISTINCT game_id) AS c FROM eshop_prices WHERE regular_price IS NOT NULL').get() as {
+      c: number;
+    }
+  ).c;
+  const eshopQuotes = (
+    db.prepare('SELECT COUNT(*) AS c FROM eshop_prices WHERE regular_price IS NOT NULL').get() as { c: number }
+  ).c;
+  const eshopLast = db
+    .prepare('SELECT MAX(observed_at) AS last FROM eshop_prices WHERE regular_price IS NOT NULL')
+    .get() as { last: string | null };
+  return {
+    games,
+    tracked,
+    listings,
+    observations,
+    lastObservedAt: last.last ?? null,
+    eshopGames,
+    eshopQuotes,
+    eshopLastObservedAt: eshopLast.last ?? null,
+  };
 }

@@ -103,7 +103,7 @@ export function CommunityHistory({ points }: CommunityHistoryProps) {
           <h2>社区历史好价</h2>
           <p className="section-sub">
             整理自小黑盒用户 @笼中雀sama 的《Switch 好价卡带》系列帖（经公开镜像转录），
-            覆盖 {chart.firstDay} 至 {chart.lastDay} 的 {points.length} 条断点记录；这些是帖子标注的券后价 / 福袋价 / 积分价，并非成交价，仅作历史参考。
+            覆盖 {chart.firstDay} 至 {chart.lastDay} 的 {points.length} 条断点记录；这些是帖子标注的到手价 / 福袋价 / 积分价，并非成交价，仅作历史参考。
           </p>
         </div>
         <div className="history-quick-stats">

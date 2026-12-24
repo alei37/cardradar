@@ -53,7 +53,7 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
   const hasVariantBreakdown = variants.length > 1;
   const singleType = variants[0] ?? game.cardType ?? 'ns1';
   const singleSourceLabel = price?.finalPrice != null
-    ? `${price.subsidyVerified === false ? '普通店' : '百亿补贴'} · ${cardTypeShortLabel(singleType)}`
+    ? `${price.subsidyVerified === false ? '普通店铺' : '百亿补贴'} · ${cardTypeShortLabel(singleType)}`
     : cardTypeShortLabel(singleType);
 
   return (
@@ -116,9 +116,9 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
                   >
                     <span>{cardTypeShortLabel(type)}</span>
                     {value != null && variantPrice?.subsidyVerified === false && (
-                      <em className="variant-source">普通店</em>
+                      <em className="variant-source">普通店铺</em>
                     )}
-                    <strong>{value == null ? '待采集' : formatYuan(value)}</strong>
+                    <strong>{value == null ? '暂无报价' : formatYuan(value)}</strong>
                     {value != null && listValue != null && listValue > value && (
                       <s>{formatYuan(listValue)}</s>
                     )}
@@ -131,7 +131,7 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
               price={price}
               size="sm"
               label={singleSourceLabel}
-              emptyLabel="待采集"
+              emptyLabel="暂无报价"
             />
           )}
         </div>

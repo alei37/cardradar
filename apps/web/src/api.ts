@@ -2,6 +2,7 @@ import type {
   CardType,
   CatalogStats,
   CommunityPricePoint,
+  EshopHistory,
   GameWithPrice,
   ListingOffer,
   PriceObservation,
@@ -78,7 +79,9 @@ export interface GameDetailResponse {
   game: GameWithPrice;
   offers: ListingOffer[];
   history: PricePoint[];
+  historyAll: PricePoint[];
   communityHistory?: CommunityPricePoint[];
+  eshopHistory?: EshopHistory;
   variants: VariantOption[];
   observations: PriceObservation[];
   stats: CatalogStats;

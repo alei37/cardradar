@@ -107,7 +107,7 @@ export function HomePage() {
       <section className="hero-section">
         <div className="hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow">SWITCH 卡带价格雷达</div>
+            <div className="eyebrow">Switch 卡带价格雷达</div>
             <h1 className="hero-title">
               盯紧每一张
               <br />
@@ -132,11 +132,11 @@ export function HomePage() {
               </div>
               <div>
                 <strong>{hasPrices ? stats?.observations : '—'}</strong>
-                <span>价格快照</span>
+                <span>价格记录</span>
               </div>
               <div>
                 <strong className="hero-stats-date">
-                  {stats?.lastObservedAt ? relativeTime(stats.lastObservedAt) : '待启动'}
+                  {stats?.lastObservedAt ? relativeTime(stats.lastObservedAt) : '待更新'}
                 </strong>
                 <span>最近更新</span>
               </div>
@@ -174,7 +174,7 @@ export function HomePage() {
         <div className="section-heading">
           <h2>今日好价</h2>
           <Link to="/catalog?sort=price_asc" className="text-link">
-            全部卡带 <ArrowRight size={14} />
+            按价格看全部 <ArrowRight size={14} />
           </Link>
         </div>
         {dealPicks.length > 0 ? (
@@ -194,7 +194,7 @@ export function HomePage() {
         <div className="section-heading">
           <h2>新出卡带推荐</h2>
           <Link to="/catalog?sort=newest" className="text-link">
-            按发售日 <ArrowRight size={14} />
+            按发售日期 <ArrowRight size={14} />
           </Link>
         </div>
         <div className="shelf-row">
@@ -224,7 +224,7 @@ export function HomePage() {
 
       <section className="section-block genre-section">
         <div className="section-heading">
-          <h2>按口味找卡带</h2>
+          <h2>按类型找卡带</h2>
         </div>
         <div className="genre-cloud">
           {Array.from(new Set(games.flatMap((game) => game.genres))).slice(0, 12).map((genre) => (

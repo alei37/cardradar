@@ -6,10 +6,15 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import {
   getCommunityHistory,
+  getEshopHistory,
+  getEshopPrices,
+  getEshopSummary,
   getHistory,
+  getOfferHistory,
   getOffers,
   getPriceSummaries,
   getVariants,
+  ingestEshopPrices,
   ingestObservations,
   listGames,
   openDb,
@@ -443,5 +448,139 @@ test('community community history imports, maps slug and stays idempotent', () =
   } finally {
     db.close();
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('eShop prices store multi-region history and expose lowest region plus Hong Kong', () => {
+  const db = makeDb();
+  try {
+    const fx = { USD: 7, HKD: 0.9, JPY: 0.05 };
+    const day1 = '2026-12-01T00:00:00.000Z';
+    const first = ingestEshopPrices(
+      db,
+      [
+        {
+          gameId: 'g1',
+          country: 'US',
+          salesStatus: 'onsale',
+          regularPrice: 60,
+          currency: 'USD',
+          observedAt: day1,
+        },
+        {
+          gameId: 'g1',
+          country: 'HK',
+          salesStatus: 'onsale',
+          regularPrice: 400,
+          currency: 'HKD',
+          observedAt: day1,
+        },
+        {
+          gameId: 'g1',
+          country: 'JP',
+          salesStatus: 'onsale',
+          regularPrice: 6000,
+          discountPrice: 5000,
+          currency: 'JPY',
+          observedAt: day1,
+        },
+      ],
+      fx,
+    );
+    assert.equal(first.upserted, 3);
+    assert.equal(first.historyInserted, 3);
+    assert.equal(first.fxUpdated, 3);
+
+    const prices = getEshopPrices(db, 'g1');
+    assert.equal(prices.length, 3);
+    assert.equal(prices.find((price) => price.country === 'JP')?.cnyPrice, 250);
+    assert.equal(prices.find((price) => price.country === 'JP')?.isLowest, true);
+    assert.equal(prices.find((price) => price.country === 'HK')?.isHongKong, true);
+
+    const summary = getEshopSummary(db, 'g1');
+    assert.equal(summary.lowest?.country, 'JP');
+    assert.equal(summary.lowest?.discountPrice, 5000);
+    assert.equal(summary.hongKong?.country, 'HK');
+    assert.equal(summary.hongKong?.cnyPrice, 360);
+
+    // 同一天同价格不产生新历史点，即使汇率刷新。
+    const repeated = ingestEshopPrices(
+      db,
+      [
+        {
+          gameId: 'g1',
+          country: 'HK',
+          salesStatus: 'onsale',
+          regularPrice: 400,
+          currency: 'HKD',
+          observedAt: '2026-12-01T06:00:00.000Z',
+        },
+      ],
+      { HKD: 0.91 },
+    );
+    assert.equal(repeated.historyInserted, 0);
+    assert.equal(getEshopSummary(db, 'g1').hongKong?.cnyPrice, 364);
+
+    const day2 = '2026-12-02T00:00:00.000Z';
+    ingestEshopPrices(
+      db,
+      [
+        {
+          gameId: 'g1',
+          country: 'HK',
+          salesStatus: 'onsale',
+          regularPrice: 450,
+          currency: 'HKD',
+          observedAt: day2,
+        },
+      ],
+      { HKD: 0.9 },
+    );
+    const history = getEshopHistory(db, 'g1');
+    assert.equal(history.hongKong.length, 2);
+    assert.equal(history.hongKong[0]?.t, '2026-12-01');
+    assert.equal(history.hongKong[1]?.t, '2026-12-02');
+    assert.equal(history.hongKong[1]?.effectivePrice, 450);
+    // 12-02 只有港服出现新快照，但日服 12-01 的价格继续沿用，仍是最低价区。
+    assert.equal(history.lowest.length, 2);
+    assert.equal(history.lowest[1]?.country, 'JP');
+    assert.equal(history.lowest[1]?.cnyPrice, 250);
+    assert.equal(history.lowest[1]?.t, '2026-12-02');
+  } finally {
+    db.close();
+  }
+});
+
+test('offer history keeps ordinary-shop observations and supports verified-only filtering', () => {
+  const db = makeDb();
+  try {
+    const day1 = '2026-12-01T10:00:00.000Z';
+    const day2 = '2026-12-02T10:00:00.000Z';
+    ingestObservations(db, [
+      observation({ goodsId: 'v1', finalPrice: 210, verifiedSubsidy: true, observedAt: day1 }),
+      observation({
+        goodsId: 'o1',
+        finalPrice: 180,
+        verifiedSubsidy: false,
+        source: 'search',
+        observedAt: day1,
+      }),
+      observation({
+        goodsId: 'o2',
+        finalPrice: 160,
+        verifiedSubsidy: false,
+        source: 'search',
+        observedAt: day2,
+      }),
+    ]);
+    const all = getOfferHistory(db, 'g1');
+    assert.equal(all.length, 2);
+    assert.equal(all[0]?.finalPrice, 180);
+    assert.equal(all[1]?.finalPrice, 160);
+    const verified = getOfferHistory(db, 'g1', undefined, { verifiedOnly: true });
+    assert.equal(verified.length, 1);
+    assert.equal(verified[0]?.finalPrice, 210);
+  } finally {
+    db.close();
   }
 });

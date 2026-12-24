@@ -4,7 +4,7 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格来自拼多多官�
 
 线上：<https://card.hebeijiantan.com>（阿里云 ECS；A 记录指向该主机后由 certbot 签发证书）
 
-当前是 M0/M1 的公开网页 MVP：262 款卡带（含 18 款 Switch 2 独占）、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。物理卡带价格由每日 4 次定时采集与普通店铺补采持续补充；电子版已接入美服与港服 eShop 官方价格。
+当前是 M0/M1 的公开网页 MVP：262 款卡带（含 18 款 Switch 2 独占）、3D 卡带盒与 NS Vault 卡带模型、评分/简介/截图/官方宣传片、历史价格、在售报价和电子版价格。物理卡带价格由每日 4 次定时采集与普通店铺补采持续补充；电子版接入了美服、港服、日服、英服 eShop 官方价格，并保留每日历史与汇率估算。
 
 ![首页](docs/screenshots/home.webp)
 ![卡带库](docs/screenshots/catalog.webp)
@@ -14,8 +14,8 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格来自拼多多官�
 
 - **首页**：3D 卡带盒舞台（点击打开卡带盒、再点卡带查看）、拖拽旋转/双击回正、今日好价、新出卡带推荐、高分卡带与卡带库预览。
 - **卡带库**：搜索、平台/厂商（任天堂第一方 / 第三方）/热度（热门 / 普通 / 小众）/评分/价格/类型筛选、排序，筛选条件同步到 URL。
-- **游戏详情**：动态主色、3D 舞台、百亿补贴/普通店铺在售报价、NS1 与 NS2 变体价格、美服/港服电子版官方价格、价格走势图、社区历史好价（小黑盒）、游戏档案、截图灯箱、官方宣传片直链、相关推荐。
-- **价格说明**：券前/券后口径、数据来源、更新节奏与不做什么，全部写清楚。
+- **游戏详情**：动态主色、3D 舞台、百亿补贴/普通店铺在售报价、Switch 1 / Switch 2 变体价格、四区电子版价格（最低价区与港服首页摘要 + 历史曲线）、实体价格走势（百亿补贴/全部报价切换）、社区历史好价（小黑盒）、游戏档案、截图灯箱、官方宣传片直链、相关推荐。
+- **价格说明**：页面标价 / 到手参考价口径、数据来源、更新节奏与不做什么，全部写清楚。
 - **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，three / 路由分包，列表接口 gzip + ETag + compact 瘦身。
 - **移动端**：已有体检和优化计划，见 [docs/mobile-plan.md](docs/mobile-plan.md)。
 
@@ -80,21 +80,21 @@ Dockerfile / docker-compose.yml / Caddyfile
 ## 数据与 API
 
 - `GET /api/games`：支持 `q / sort / platform / genre`、`party`（`first_party`/`third_party`）、`popularity`（`hot`/`normal`/`niche`）以及 `region`、`cardType`、`excludeKeyCard=1`、`minScore / maxScore`、`minPrice / maxPrice` 查询；`compact=1` 时去除长描述/截图/宣传片字段，响应 `filters` 里会返回可用的 `regions`、`cardTypes`、`parties` 与 `popularities`。
-- `GET /api/games/:slug`：支持 `region / edition / cardType / excludeKeyCard=1`，返回游戏、价格摘要、历史、**社区历史好价（`communityHistory`）**、**变体列表（`variants`）**、在售报价、统计。变体之间价格完全隔离：低价钥匙卡或日版不会污染港版完整实体卡的走势。
-- `GET /api/stats`：收录数、已有报价数、快照数、最近更新时间。
+- `GET /api/games/:slug`：支持 `region / edition / cardType / excludeKeyCard=1`，返回游戏、价格摘要、百亿补贴历史（`history`）、全部实体报价历史（`historyAll`）、**社区历史好价（`communityHistory`）**、电子版摘要（`eshopSummary`，含最低价区与港服）与历史（`eshopHistory`）、**变体列表（`variants`）**、在售报价、统计。变体之间价格完全隔离：低价钥匙卡或日版不会污染港版完整实体卡的走势。
+- `GET /api/stats`：收录数、已有报价数、快照数、最近更新时间，以及电子版覆盖游戏数/报价数与最近同步时间。
 - `POST /api/ingest/observations`：采集器推送报价，可带 `region / edition / cardType`（缺省时按标题自动解析）。存在 `INGEST_TOKEN` 时要求 `Authorization: Bearer <token>`；`NODE_ENV=production` 且未配置 token 时直接关闭写入。
 - `/media/*`：WebP 媒体；带 30 天 `immutable` 缓存。
 - `/assets/*`：Vite 哈希资源；带一年 immutable 缓存。
 
 价格口径：
 
-- `listPrice` 是百亿补贴活动页/商品页展示的券前参考价。
-- `finalPrice` 是活动页/商品页展示的券后或补贴参考价；实际下单金额以下单结算页为准。
-- 只有 `verifiedSubsidy=true` 的报价才展示；`lowestFinal` 只从收录当天起算，不宣称“全网最低”。
+- `listPrice` 是页面展示的页面标价（优惠前）。
+- `finalPrice` 是到手参考价：百亿补贴价通常为页面标价叠加页面可领取的最高优惠后的参考值，不保证人人可得；普通店铺价单独标为 `subsidyVerified=false`；实际下单金额以下单结算页为准。
+- 优先展示 `verifiedSubsidy=true` 的百亿补贴核实价，没有时展示并标注普通店铺价；`lowestFinal` 只统计百亿补贴已核实历史，从收录当天起算，不宣称“全网最低”。
 
 ## 社区历史好价（小黑盒）
 
-`data/community-price-history.json` 收了小黑盒用户 @笼中雀sama 的《Switch 好价卡带》日更帖里可对齐到目录的 6,539 条历史断点（2026-03-14 ~ 2026-12-24，124 款游戏）。数据经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 转录，与官方百亿补贴核实报价**分开存储**并在详情页单独画图；价格多为帖子标注的券后 / 福袋 / 积分价，不是成交价。
+`data/community-price-history.json` 收了小黑盒用户 @笼中雀sama 的《Switch 好价卡带》日更帖里可对齐到目录的 6,539 条历史断点（2026-03-14 ~ 2026-12-24，124 款游戏）。数据经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 转录，与官方百亿补贴核实报价**分开存储**并在详情页单独画图；价格多为帖子标注的到手价 / 福袋价 / 积分价，不是成交价。
 
 调研报告与来源校验见 [data/research/xiaoheihe-switch-deals.md](data/research/xiaoheihe-switch-deals.md)；详情页接口返回 `communityHistory`，页面展示「社区历史好价」散点图与最近记录。
 
@@ -124,8 +124,8 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 
 补充采集：
 
-- `tools/collect-pdd-search.mjs` 通过普通店铺搜索结果补缺，过滤数字版、铁盒/空壳、周边、双版本错配等；按状态文件轮换，每天 09:10 / 12:10 / 15:10 / 18:10 由 `cardradar-pdd-price.timer` 自动执行（每次最多 40 款）。
-- 同一个定时服务在采集后会运行 `tools/sync-eshop-prices.mjs`，同步任天堂官方 eShop 美服与港服价格；港服 nsuid 来自 TitleDB `HK.zh` 缓存映射。
+- `tools/collect-pdd-search.mjs` 通过普通店铺搜索结果补缺，过滤数字版、铁盒/空壳、周边、双版本错配等；按状态文件轮换，每天 09:10 / 12:10 / 15:10 / 18:10 由 `cardradar-pdd-price.timer` 自动执行（每次最多 20 款）。
+- 同一个定时服务在采集后会运行 `tools/sync-eshop-prices.mjs`，同步任天堂官方 eShop 美服、港服、日服与英服价格：`data/eshop-nsuids.json` 由 `tools/build-eshop-nsuids.mjs` 从缓存 TitleDB 生成；汇率来自 `open.er-api.com` 的 CNY 表，按采集时汇率换算人民币仅用于跨区比较。服务端写入 `eshop_prices` 最新价与 `eshop_price_history` 按天历史。
 - `tools/monitor-new-games.mjs` 每日 07:40 检查拼多多百亿补贴新上架商品与 TitleDB 近期/预售条目，写入 `data/new-game-candidates.json`；人工确认后用 `tools/add-new-games.mjs` 加入目录。新游戏不会在未经审核时自动上线。
 
 ### 预览 / 其他脚本
@@ -206,14 +206,16 @@ nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 
 ## 已知限制与下一步
 
 - 物理报价仍在持续补录：活动页可见商品会变化，普通店铺搜索也受拼多多限流影响；短时间连续失败时请等冷却后再采集，不要反复打开登录页。
+- 实体历史按版本/卡带形态分别统计；普通店铺与百亿补贴在 `historyAll` 中合并取每日最低，页面默认仍以百亿补贴核实口径展示。
 - 目录已加入 18 款 Switch 2 独占及 21 款带「Switch 2 版」卡带形态的游戏；PDD 销量长尾仍在持续补录。
 - 搜索页需要人工通过官方安全验证；目前没有实现自动完成验证。
-- 3D 舞台已支持拖拽、键盘、双击回正；移动端与 5Mbps 仍可继续优化。
+- 3D 舞台已支持拖拽、键盘、双击回正，并使用 NS Vault（MIT）的 glTF 卡带模型；移动端与 5Mbps 仍可继续优化。
 - 下一步：扩大普通店铺与电子版区服覆盖、处理 code review 的高优先级问题，并继续审核新游戏候选。
 
 ## 数据来源与声明
 
-- 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)（Switch 1）、Nintendo eShop Europe（Switch 2）；电子版价格：Nintendo eShop 官方价格接口（US / HK）；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
+- 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)（Switch 1）、Nintendo eShop Europe（Switch 2）；数字版价格：Nintendo eShop 官方价格接口（US / HK / JP / GB）；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
+- 3D 卡带模型：[GuLu-Mi/NSVault](https://github.com/GuLu-Mi/NSVault)（MIT），模型位于 `apps/web/public/models/`，许可证与改动说明同目录保存；感谢 NS Vault 的建模与查看器工作。
 - 卡带封面：GameTDB 主封面；少量 Switch 2 封面来自公开扫描，缺失时用官方 eShop 图标生成带 CARD RADAR 标记的备用封面。
 - 社区历史好价：小黑盒用户 @笼中雀sama 的《Switch 好价卡带》系列帖，经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 整理；与官方核实报价分开存储与展示。
 - 官方宣传片：哔哩哔哩视频直链（无法确认时降级为搜索页）；站内仅外链，不搬运视频。

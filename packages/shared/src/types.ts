@@ -148,6 +148,38 @@ export interface EshopPrice {
   discountStart?: string | null;
   discountEnd?: string | null;
   observedAt: string;
+  /** 按采集时汇率折算的人民币估算价（仅用于跨区比较，不代表实际结算价）。 */
+  cnyPrice?: number | null;
+  /** 当前已采集区服里最低的数字版价格（按 cnyPrice 比较；汇率为空时无法比较）。 */
+  isLowest?: boolean;
+  /** 是否为港服报价。 */
+  isHongKong?: boolean;
+}
+
+/** 数字版当前最低价区与港服的摘要。 */
+export interface EshopPriceSummary {
+  lowest: EshopPrice | null;
+  hongKong: EshopPrice | null;
+  regions: EshopPrice[];
+  updatedAt: string | null;
+}
+
+export interface EshopHistoryPoint {
+  /** 上海时区日期（YYYY-MM-DD）。 */
+  t: string;
+  country: string;
+  regularPrice: number | null;
+  discountPrice: number | null;
+  /** 当日实际展示价：有折扣用折扣价，否则用原价。 */
+  effectivePrice: number | null;
+  /** 按当日采集汇率折算的人民币估算价。 */
+  cnyPrice: number | null;
+  currency: string | null;
+}
+
+export interface EshopHistory {
+  lowest: EshopHistoryPoint[];
+  hongKong: EshopHistoryPoint[];
 }
 
 /** 同一游戏按 NS1 / NS2 / 钥匙卡形态拆开的价格摘要。 */
@@ -167,6 +199,8 @@ export interface GameWithPrice extends Game {
   variantPrices?: Partial<Record<CardType, VariantPriceSummary>>;
   /** 官方 Nintendo eShop 电子版价格（按区服）。 */
   eshopPrices?: EshopPrice[];
+  /** 最低价区与港服摘要。 */
+  eshopSummary?: EshopPriceSummary;
 }
 
 export interface CatalogStats {
@@ -175,6 +209,9 @@ export interface CatalogStats {
   listings: number;
   observations: number;
   lastObservedAt: string | null;
+  eshopGames: number;
+  eshopQuotes: number;
+  eshopLastObservedAt: string | null;
 }
 
 

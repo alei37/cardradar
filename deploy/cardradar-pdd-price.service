@@ -10,7 +10,7 @@ Environment=DISPLAY=:0
 Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
 Environment=XDG_RUNTIME_DIR=/run/user/1000
 WorkingDirectory=/home/ljl/dsh/forfun/cardradar
-ExecStart=-/usr/bin/flock -w 600 /home/ljl/dsh/forfun/dsh-pdd-web-assistant/logs/pdd-browser.lock /home/ljl/.nvm/versions/node/v26.15.0/bin/node /home/ljl/dsh/forfun/cardradar/tools/collect-pdd-search.mjs --limit=40
+ExecStart=-/usr/bin/flock -w 600 /home/ljl/dsh/forfun/dsh-pdd-web-assistant/logs/pdd-browser.lock /home/ljl/.nvm/versions/node/v26.15.0/bin/node /home/ljl/dsh/forfun/cardradar/tools/collect-pdd-search.mjs --limit=20
 ExecStart=-/home/ljl/.nvm/versions/node/v26.15.0/bin/node /home/ljl/dsh/forfun/cardradar/tools/sync-eshop-prices.mjs
 StandardOutput=append:/home/ljl/dsh/forfun/cardradar/logs/pdd-price-collect.log
 StandardError=append:/home/ljl/dsh/forfun/cardradar/logs/pdd-price-collect.err.log

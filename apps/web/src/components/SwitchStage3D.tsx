@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import type { CardType } from '@cardradar/shared';
 import { cardTypePrefix } from '@cardradar/shared';
 
@@ -527,6 +529,189 @@ function createBackCoverTexture(
   return tex;
 }
 
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  maxLines: number,
+): string[] {
+  if (!text) return [];
+  const lines: string[] = [];
+  const cjk = /[\u3400-\u9fff]/.test(text);
+  const tokens = cjk ? Array.from(text) : text.split(/\s+/);
+  let line = '';
+  const pushLine = () => {
+    if (line) lines.push(line);
+    line = '';
+  };
+  for (const token of tokens) {
+    const separator = !cjk && line ? ' ' : '';
+    const candidate = `${line}${separator}${token}`;
+    if (ctx.measureText(candidate).width <= maxWidth || !line) {
+      line = candidate;
+    } else {
+      pushLine();
+      line = token;
+    }
+    if (lines.length >= maxLines) break;
+  }
+  pushLine();
+  if (lines.length > maxLines) lines.length = maxLines;
+  if (lines.length === maxLines && ctx.measureText(lines[maxLines - 1] ?? '').width > maxWidth) {
+    let last = lines[maxLines - 1] ?? '';
+    while (last.length > 1 && ctx.measureText(`${last}…`).width > maxWidth) last = last.slice(0, -1);
+    lines[maxLines - 1] = `${last}…`;
+  }
+  return lines;
+}
+
+function createInnerSleeveTexture(
+  titleZh: string,
+  titleOriginal: string,
+  cardType: CardType,
+  maxAnisotropy: number,
+): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = 1244;
+  const ctx = canvas.getContext('2d')!;
+  const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  bg.addColorStop(0, '#f2eee6');
+  bg.addColorStop(1, '#ded7c9');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Paper grain: deterministic fine lines; keeps the inner sleeve from looking
+  // like a blank white panel when the case is open.
+  ctx.globalAlpha = 0.08;
+  ctx.strokeStyle = '#6b6255';
+  ctx.lineWidth = 1;
+  for (let index = 0; index < 140; index += 1) {
+    const y = (index * 97) % canvas.height;
+    ctx.beginPath();
+    ctx.moveTo(30 + ((index * 53) % 240), y);
+    ctx.lineTo(720 - ((index * 31) % 260), y + 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Faint oversized Joy-Con watermark.
+  ctx.globalAlpha = 0.12;
+  drawSwitchJoyConLogo(ctx, canvas.width / 2, 850, 360, '#e60012');
+  ctx.globalAlpha = 1;
+
+  // Brand header
+  drawSwitchJoyConLogo(ctx, 72, 88, 56, '#e60012');
+  ctx.fillStyle = '#e60012';
+  ctx.font = '900 34px Inter, "PingFang SC", sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('NINTENDO SWITCH', 114, 88);
+  ctx.fillStyle = '#8b8172';
+  ctx.font = '700 18px Inter, sans-serif';
+  ctx.textAlign = 'right';
+  ctx.fillText('GAME CARD CASE', canvas.width - 44, 88);
+  ctx.strokeStyle = '#cdc4b5';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(44, 142);
+  ctx.lineTo(canvas.width - 44, 142);
+  ctx.stroke();
+
+  // Console badge
+  const badge = cardType === 'ns1' ? 'NINTENDO SWITCH' : 'NINTENDO SWITCH 2';
+  ctx.fillStyle = '#e60012';
+  ctx.beginPath();
+  ctx.roundRect(48, 188, 260, 46, 23);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 19px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(badge, 178, 212);
+
+  // Localized title, wrapped to at most two lines.
+  ctx.fillStyle = '#1b1916';
+  ctx.textAlign = 'left';
+  ctx.font = '900 58px "PingFang SC", "Microsoft YaHei", sans-serif';
+  const titleLines = wrapText(ctx, titleZh, canvas.width - 96, 2);
+  titleLines.forEach((line, index) => {
+    ctx.fillText(line, 48, 348 + index * 72);
+  });
+
+  // Original title
+  ctx.fillStyle = '#6f665a';
+  ctx.font = '600 25px Inter, sans-serif';
+  const originalLines = wrapText(ctx, titleOriginal, canvas.width - 96, 2);
+  originalLines.forEach((line, index) => {
+    ctx.fillText(line, 48, 520 + index * 36);
+  });
+
+  // A clean divider and miniature feature list: a real case insert has small
+  // print, not another blank plane.
+  ctx.strokeStyle = '#cdc4b5';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(48, 632);
+  ctx.lineTo(canvas.width - 48, 632);
+  ctx.stroke();
+  ctx.fillStyle = '#8b8172';
+  ctx.font = '700 20px Inter, sans-serif';
+  ctx.fillText(cardType === 'ns1' ? 'SWITCH · 掌上游戏卡带' : 'SWITCH 2 · 新一代游戏卡带', 48, 682);
+  ctx.font = '600 18px "PingFang SC", sans-serif';
+  ctx.fillText('游戏卡带收纳盒 · 请勿弯折', 48, 722);
+
+  // Bottom legal-style microtype
+  ctx.strokeStyle = '#d8cfc0';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(48, 1100);
+  ctx.lineTo(canvas.width - 48, 1100);
+  ctx.stroke();
+  ctx.fillStyle = '#9a9081';
+  ctx.font = '500 16px Inter, monospace';
+  ctx.fillText('KEEP PLAYING · CARD RADAR ARCHIVE', 48, 1140);
+  ctx.textAlign = 'right';
+  ctx.fillText('© CardRadar', canvas.width - 48, 1140);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(16, maxAnisotropy);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createInnerTrayTexture(cardType: CardType, maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 768;
+  canvas.height = 1244;
+  const ctx = canvas.getContext('2d')!;
+  const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  bg.addColorStop(0, '#ede9e1');
+  bg.addColorStop(0.55, '#e4dfd5');
+  bg.addColorStop(1, '#d6d0c4');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.globalAlpha = 0.16;
+  drawSwitchJoyConLogo(ctx, canvas.width / 2, 540, 260, '#ffffff');
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = '#c9c2b6';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(64, 64, canvas.width - 128, canvas.height - 128, 36);
+  ctx.stroke();
+  ctx.fillStyle = '#9d9588';
+  ctx.font = '800 22px Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(cardType === 'ns1' ? 'NINTENDO SWITCH' : 'NINTENDO SWITCH 2', canvas.width / 2, 112);
+  ctx.font = '600 18px Inter, sans-serif';
+  ctx.fillText('GAME CARD TRAY', canvas.width / 2, 1140);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(16, maxAnisotropy);
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /** Razor-sharp 768x1024 Switch cartridge sticker texture (prefers square icon art to avoid cropping) */
 function createCartridgeLabelTexture(
   img: HTMLImageElement | null,
@@ -823,6 +1008,98 @@ function buildCartridgeMesh(
 }
 
 /* ============================================================================
+ * 4b. NS Vault Cartridge Models (MIT, https://github.com/GuLu-Mi/NSVault)
+ * ============================================================================ */
+
+const CARTRIDGE_HERO_WIDTH = 1.12;
+const CARTRIDGE_NATIVE_WIDTH = 2.14;
+const CARTRIDGE_NATIVE_HEIGHT = 3.12;
+const CARTRIDGE_NATIVE_DEPTH = 0.36;
+const cartridgeLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const cartridgeModelCache = new Map<string, Promise<THREE.Group>>();
+
+function loadNsVaultCartridge(kind: 'ns1' | 'ns2'): Promise<THREE.Group> {
+  const cached = cartridgeModelCache.get(kind);
+  if (cached) return cached;
+  const promise = cartridgeLoader
+    .loadAsync(`${import.meta.env.BASE_URL}models/${kind}.glb`)
+    .then(({ scene }) => {
+      const seen = new Set<THREE.Material>();
+      scene.traverse((node) => {
+        if (!(node instanceof THREE.Mesh)) return;
+        const geometry = node.geometry as THREE.BufferGeometry;
+        geometry.computeBoundingBox();
+        const box = geometry.boundingBox;
+        // The source scene contains far-away construction helpers; they are
+        // outside the viewer frustum and would only enlarge the scene bounds.
+        if (box && (Math.abs(box.min.x) > 3 || Math.abs(box.max.x) > 3 || Math.abs(box.min.y) > 3 || Math.abs(box.max.y) > 3)) {
+          node.visible = false;
+          return;
+        }
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        for (const material of materials) {
+          if (!material || seen.has(material)) continue;
+          seen.add(material);
+          const standard = material as THREE.MeshStandardMaterial;
+          if (standard.map) {
+            standard.roughness = 0.42;
+            standard.metalness = 0.18;
+          } else if (standard.color) {
+            // SceneKit exports its resin swatches in sRGB; glTF expects linear.
+            standard.color.convertSRGBToLinear();
+          }
+        }
+      });
+      const sticker = scene.getObjectByName('Sticker');
+      if (sticker instanceof THREE.Mesh) {
+        const position = sticker.geometry.getAttribute('position');
+        const uv = new Float32Array(position.count * 2);
+        for (let index = 0; index < position.count; index += 1) {
+          uv[index * 2] = position.getX(index) / 1.8 + 0.5;
+          uv[index * 2 + 1] = position.getY(index) / 2.5125 + 0.5;
+        }
+        sticker.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+        sticker.material = new THREE.MeshBasicMaterial({ toneMapped: false });
+      }
+      return scene;
+    })
+    .catch((error) => {
+      cartridgeModelCache.delete(kind);
+      throw error;
+    });
+  cartridgeModelCache.set(kind, promise);
+  return promise;
+}
+
+function buildNsVaultCartridge(source: THREE.Group, labelTexture: THREE.Texture, width: number): THREE.Group {
+  const wrapper = new THREE.Group();
+  const model = source.clone(true);
+  model.traverse((node) => {
+    if (node instanceof THREE.Mesh && node.name === 'Sticker') {
+      node.material = new THREE.MeshBasicMaterial({ map: labelTexture, toneMapped: false });
+    }
+  });
+  model.scale.setScalar(width / CARTRIDGE_NATIVE_WIDTH);
+  wrapper.add(model);
+  return wrapper;
+}
+
+function clearCartridgeGroup(group: THREE.Group): void {
+  for (const child of [...group.children]) {
+    child.traverse((node) => {
+      if (node instanceof THREE.Mesh) {
+        node.geometry?.dispose();
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        for (const material of materials) {
+          if (material && 'name' in material && node.name !== 'Sticker') material.dispose();
+        }
+      }
+    });
+    group.remove(child);
+  }
+}
+
+/* ============================================================================
  * 5. Main Interactive 3D Stage Component
  * ============================================================================ */
 
@@ -850,6 +1127,7 @@ export function SwitchStage3D({
     velX: 0,
     velY: 0,
     openProgress: 0,
+    cartProgress: 0,
     dragging: false,
     lastX: 0,
     lastY: 0,
@@ -859,7 +1137,7 @@ export function SwitchStage3D({
     stateRef.current.mode = mode;
     if (mode === 'open') {
       stateRef.current.targetRotX = 0.09;
-      stateRef.current.targetRotY = -0.26;
+      stateRef.current.targetRotY = -0.5;
     } else if (mode === 'cart') {
       stateRef.current.targetRotX = 0.06;
       stateRef.current.targetRotY = -0.34;
@@ -933,7 +1211,7 @@ export function SwitchStage3D({
     const clearCaseRimMat = new THREE.MeshPhysicalMaterial({
       color: 0xf4f7fb,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.14,
       roughness: 0.16,
       metalness: 0.0,
       clearcoat: 0.85,
@@ -1014,8 +1292,8 @@ export function SwitchStage3D({
 
     // EXACT 1:1 REAL-WORLD CARTRIDGE INSIDE CASE (21 × 31 × 3.3 mm at S = 1.42!)
     const realCartW = 0.21 * S; // 0.298 (20% of case width — true to real Switch!)
-    const realCartH = 0.31 * S; // 0.440 (18.2% of case height!)
-    const realCartD = 0.033 * S; // 0.047
+    const realCartH = (realCartW * CARTRIDGE_NATIVE_HEIGHT) / CARTRIDGE_NATIVE_WIDTH;
+    const realCartD = (realCartW * CARTRIDGE_NATIVE_DEPTH) / CARTRIDGE_NATIVE_WIDTH;
 
     // Molded interior cartridge holder cradle (sits in lower-center of right tray, just like real Switch case)
     const cradleY = -H * 0.14;
@@ -1045,11 +1323,14 @@ export function SwitchStage3D({
 
     caseGroup.add(cradleGroup);
 
-    const innerCart = buildCartridgeMesh(cartLabelTex, cartBackTex, grainTex, cardType, {
-      width: realCartW,
-      height: realCartH,
-      depth: realCartD,
-    });
+    const innerCart = new THREE.Group();
+    innerCart.add(
+      buildCartridgeMesh(cartLabelTex, cartBackTex, grainTex, cardType, {
+        width: realCartW,
+        height: realCartH,
+        depth: realCartD,
+      }),
+    );
     innerCart.position.set(0.02, cradleY, 0.026);
     caseGroup.add(innerCart);
 
@@ -1083,15 +1364,29 @@ export function SwitchStage3D({
     frontHinge.add(frontArt);
 
     // Clean inner front liner + 2 authentic booklet clips on the left inside door
-    const innerFrontMat = new THREE.MeshStandardMaterial({
-      color: cardType === 'ns1' ? 0xf2f4f8 : 0xfdf2f2,
-      roughness: 0.62,
-      envMapIntensity: 0.35,
+    const innerSleeveTex = createInnerSleeveTexture(titleZh, titleOriginal, cardType, maxAnisotropy);
+    const innerTrayTex = createInnerTrayTexture(cardType, maxAnisotropy);
+    const innerFrontMat = new THREE.MeshBasicMaterial({
+      map: innerSleeveTex,
+      side: THREE.DoubleSide,
+      toneMapped: false,
     });
     const innerFront = new THREE.Mesh(new THREE.PlaneGeometry(sleeveW, sleeveH), innerFrontMat);
     innerFront.rotation.y = Math.PI;
     innerFront.position.set(W / 2, 0, 0.003);
     frontHinge.add(innerFront);
+
+    // Printed inner tray behind the cartridge cradle. This keeps the open case
+    // from reading as a pair of blank white panels.
+    const innerTray = new THREE.Mesh(
+      new THREE.PlaneGeometry(sleeveW * 0.94, sleeveH * 0.94),
+      new THREE.MeshBasicMaterial({
+        map: innerTrayTex,
+        toneMapped: false,
+      }),
+    );
+    innerTray.position.set(0, 0, 0.004);
+    caseGroup.add(innerTray);
 
     // Two molded transparent booklet clips on inside-left cover
     [-0.58, 0.58].forEach((cy) => {
@@ -1102,12 +1397,15 @@ export function SwitchStage3D({
 
     rootGroup.add(caseGroup);
 
-    // --- 2. STANDALONE PHYSICAL CARTRIDGE (Exact 21 : 31 : 3.3 Ratio, Hero Showcase Scale) ---
-    const cartGroup = buildCartridgeMesh(cartLabelTex, cartBackTex, grainTex, cardType, {
-      width: 1.12,
-      height: 1.653,
-      depth: 0.176,
-    });
+    // --- 2. STANDALONE PHYSICAL CARTRIDGE (NS Vault glTF, Hero Showcase Scale) ---
+    const cartGroup = new THREE.Group();
+    cartGroup.add(
+      buildCartridgeMesh(cartLabelTex, cartBackTex, grainTex, cardType, {
+        width: CARTRIDGE_HERO_WIDTH,
+        height: (CARTRIDGE_HERO_WIDTH * CARTRIDGE_NATIVE_HEIGHT) / CARTRIDGE_NATIVE_WIDTH,
+        depth: (CARTRIDGE_HERO_WIDTH * CARTRIDGE_NATIVE_DEPTH) / CARTRIDGE_NATIVE_WIDTH,
+      }),
+    );
     cartGroup.visible = mode === 'cart';
     rootGroup.add(cartGroup);
 
@@ -1116,7 +1414,7 @@ export function SwitchStage3D({
       cartLabelTex = nextTex;
       [cartGroup, innerCart].forEach((grp) => {
         grp.traverse((obj) => {
-          if (obj instanceof THREE.Mesh && obj.name === 'cartridge-label') {
+          if (obj instanceof THREE.Mesh && (obj.name === 'cartridge-label' || obj.name === 'Sticker')) {
             const mat = obj.material as THREE.MeshPhysicalMaterial;
             mat.map = cartLabelTex;
             mat.needsUpdate = true;
@@ -1128,6 +1426,18 @@ export function SwitchStage3D({
     // Async image loading: coverUrl for front box; prefer iconUrl (square art) for cartridge sticker & back icon
     let disposed = false;
     let hasDedicatedIcon = false;
+    const cartridgeKind: 'ns1' | 'ns2' = cardType === 'ns1' ? 'ns1' : 'ns2';
+    void loadNsVaultCartridge(cartridgeKind)
+      .then((source) => {
+        if (disposed) return;
+        clearCartridgeGroup(innerCart);
+        clearCartridgeGroup(cartGroup);
+        innerCart.add(buildNsVaultCartridge(source, cartLabelTex, realCartW));
+        cartGroup.add(buildNsVaultCartridge(source, cartLabelTex, CARTRIDGE_HERO_WIDTH));
+      })
+      .catch((error) => {
+        console.warn('[stage] NS Vault cartridge model unavailable, using procedural fallback', error);
+      });
 
     if (coverUrl) {
       const img = new Image();
@@ -1204,7 +1514,7 @@ export function SwitchStage3D({
     };
     const onDoubleClick = () => {
       stateRef.current.targetRotX = 0.08;
-      stateRef.current.targetRotY = stateRef.current.mode === 'open' ? -0.26 : -0.42;
+      stateRef.current.targetRotY = stateRef.current.mode === 'open' ? -0.5 : -0.42;
       stateRef.current.velX = 0;
       stateRef.current.velY = 0;
     };
@@ -1242,18 +1552,40 @@ export function SwitchStage3D({
       s.rotY += (s.targetRotY - s.rotY) * 0.11;
 
       const isCart = s.mode === 'cart';
-      caseGroup.visible = !isCart;
-      cartGroup.visible = isCart;
-
-      // Smooth open-case hinge animation (0 -> -112 deg)
-      const targetOpen = s.mode === 'open' ? 1 : 0;
+      // Smooth open-case hinge animation (0 -> -112 deg) and a real eject
+      // transition from the cradle to the centered cartridge showcase.
+      const targetOpen = s.mode === 'box' ? 0 : 1;
+      const targetCart = isCart ? 1 : 0;
       s.openProgress += (targetOpen - s.openProgress) * 0.09;
-      frontHinge.rotation.y = -s.openProgress * (Math.PI * 0.62);
-      innerCart.visible = s.openProgress > 0.05;
-      cradleGroup.visible = s.openProgress > 0.05;
+      s.cartProgress += (targetCart - s.cartProgress) * 0.085;
+      const open = s.openProgress;
+      const eject = s.cartProgress;
+      frontHinge.rotation.y = -open * (Math.PI * 0.62);
+      cradleGroup.visible = open > 0.05;
+      innerCart.visible = open > 0.05 && eject < 0.06;
+      cartGroup.visible = isCart || eject > 0.001;
+      caseGroup.visible = !isCart || eject < 0.985;
 
-      caseGroup.position.x = s.openProgress * 0.34;
-      caseGroup.scale.setScalar(1 - 0.32 * s.openProgress);
+      const openCaseScale = 1 - 0.32 * open;
+      const openCaseX = open * 0.34;
+      caseGroup.position.x = openCaseX + eject * 0.26;
+      caseGroup.position.z = -0.18 * eject;
+      caseGroup.scale.setScalar(openCaseScale * (1 - 0.16 * eject));
+
+      // At eject=0 the showcase cartridge occupies exactly the cradle slot, so
+      // the handoff from the inner cartridge is visually continuous.
+      const startX = openCaseX + openCaseScale * 0.02;
+      const startY = openCaseScale * cradleY;
+      const startZ = openCaseScale * 0.026;
+      const startScale = openCaseScale * (realCartW / CARTRIDGE_HERO_WIDTH);
+      cartGroup.position.set(
+        startX + (0 - startX) * eject,
+        startY + (0 - startY) * eject,
+        startZ + (0.12 - startZ) * eject,
+      );
+      cartGroup.scale.setScalar(startScale + (1 - startScale) * eject);
+      cartGroup.rotation.x = -Math.sin(eject * Math.PI) * 0.06;
+      cartGroup.rotation.z = Math.sin(eject * Math.PI) * 0.04;
 
       const floatY = Math.sin(t * 1.4) * 0.028;
       rootGroup.position.y = floatY;
@@ -1279,6 +1611,8 @@ export function SwitchStage3D({
       backTex.dispose();
       cartLabelTex.dispose();
       cartBackTex.dispose();
+      innerSleeveTex.dispose();
+      innerTrayTex.dispose();
       envTex.dispose();
       renderer.dispose();
     };

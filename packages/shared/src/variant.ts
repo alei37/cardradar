@@ -74,28 +74,28 @@ export function parseListingVariant(title: string, fallbackPlatform: Platform = 
 export function cardTypeLabel(cardType?: CardType | null): string {
   switch (cardType) {
     case 'key_card':
-      return '钥匙卡';
+      return 'Switch 2 钥匙卡';
     case 'ns2_full':
-      return 'Switch 2 完整卡';
+      return 'Switch 2 完整卡带';
     case 'ns2_hybrid':
-      return 'Switch 2 双兼容卡';
+      return 'Switch 2 双兼容卡带';
     case 'ns1':
     default:
-      return 'Switch 1 实体卡';
+      return 'Switch 1 实体卡带';
   }
 }
 
 export function cardTypeShortLabel(cardType?: CardType | null): string {
   switch (cardType) {
     case 'key_card':
-      return '钥匙卡';
+      return 'Switch 2 钥匙卡';
     case 'ns2_full':
-      return 'NS2 完整卡';
+      return 'Switch 2 完整卡带';
     case 'ns2_hybrid':
-      return 'NS2 双兼容';
+      return 'Switch 2 双兼容';
     case 'ns1':
     default:
-      return 'NS1 卡带';
+      return 'Switch 1 实体卡带';
   }
 }
 
@@ -121,9 +121,9 @@ export function formatVariantLabel(region?: string | null, edition?: string | nu
   const parts: string[] = [];
   if (region && region !== '未标注') parts.push(region);
   if (edition && edition !== '标准版') parts.push(edition);
-  if (cardType === 'key_card') parts.push('钥匙卡');
-  else if (cardType === 'ns2_hybrid') parts.push('双兼容卡');
-  else if (cardType === 'ns2_full') parts.push('NS2 完整卡');
+  if (cardType === 'key_card') parts.push('Switch 2 钥匙卡');
+  else if (cardType === 'ns2_hybrid') parts.push('Switch 2 双兼容卡带');
+  else if (cardType === 'ns2_full') parts.push('Switch 2 完整卡带');
   if (parts.length === 0) return region || '标准版';
   return parts.join(' · ');
 }

@@ -140,7 +140,7 @@ export function PriceChart({ history, accent = '#e60012' }: PriceChartProps) {
         </span>
         <div>
           <strong>价格曲线正在积累</strong>
-          <p>数据从上线当天开始记录，采集器每次运行都会留下采样；有了历史点后会自动画出券前 / 券后走势。</p>
+          <p>数据从收录当天开始记录，采集器每次运行都会留下采样；有了历史点后会自动画页面标价与到手参考价走势。</p>
         </div>
       </div>
     );
@@ -175,11 +175,11 @@ export function PriceChart({ history, accent = '#e60012' }: PriceChartProps) {
     >
       <div className="chart-legend">
         <span>
-          <i className="legend-dot final" /> 券后参考价
+          <i className="legend-dot final" /> 到手参考价
         </span>
         {chart.hasList && (
           <span>
-            <i className="legend-dash" /> 券前价
+            <i className="legend-dash" /> 页面标价
           </span>
         )}
         <span className="chart-range">
@@ -247,19 +247,19 @@ export function PriceChart({ history, accent = '#e60012' }: PriceChartProps) {
             <strong>{active.t}</strong>
             {active.finalPrice != null && (
               <span>
-                券后 <b>{formatYuan(active.finalPrice)}</b>
+                到手参考价 <b>{formatYuan(active.finalPrice)}</b>
               </span>
             )}
             {active.listPrice != null && (
               <span>
-                券前 <b>{formatYuan(active.listPrice)}</b>
+                页面标价 <b>{formatYuan(active.listPrice)}</b>
               </span>
             )}
           </div>
         )}
       </div>
       <div className="chart-footer">
-        共 {chart.points.length} 天记录 · 记录起点 {chart.points[0]?.t} · 历史最低口径为“收录以来”
+        共 {chart.points.length} 天记录 · 记录起点 {chart.points[0]?.t} · 历史最低口径为“收录以来最低”
       </div>
     </div>
   );

@@ -16,7 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import type { CardType, ListingOffer, VariantOption } from '@cardradar/shared';
+import type { CardType, EshopPrice, ListingOffer, VariantOption } from '@cardradar/shared';
 import {
   bestOffer as pickBestOffer,
   cardTypeLabel,
@@ -46,6 +46,7 @@ import {
 } from '../components/CardIcons';
 import { CartridgeStage } from '../components/CartridgeStage';
 import { CommunityHistory } from '../components/CommunityHistory';
+import { EshopHistoryChart } from '../components/EshopHistoryChart';
 import { GameCard } from '../components/GameCard';
 import { McScore } from '../components/McScore';
 import { PriceChart } from '../components/PriceChart';
@@ -79,7 +80,14 @@ const ESHOP_COUNTRY_LABELS: Record<string, string> = {
   TW: '台服',
   DE: '德服',
   FR: '法服',
+  AU: '澳服',
+  CA: '加服',
+  KR: '韩服',
 };
+
+function eshopEffective(item: EshopPrice): number | null {
+  return item.discountPrice != null && item.discountPrice > 0 ? item.discountPrice : item.regularPrice;
+}
 
 function formatEshopPrice(value: number | null, currency: string | null): string {
   if (value == null) return '—';
@@ -124,7 +132,7 @@ function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
       <div className="offer-shop">{offer.shopName ?? '拼多多店铺'}</div>
       <div className="offer-price-row">
         <div>
-          <span className="offer-price-label">{offer.verifiedSubsidy ? '券后参考价' : '店铺展示价'}</span>
+          <span className="offer-price-label">{offer.verifiedSubsidy ? '到手参考价' : '店铺展示价'}</span>
           <strong className="offer-price">{formatYuan(offer.finalPrice)}</strong>
         </div>
         {offer.listPrice != null && offer.listPrice > (offer.finalPrice ?? 0) && (
@@ -155,6 +163,7 @@ export function GamePage() {
   const [activeShot, setActiveShot] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [descOpen, setDescOpen] = useState(false);
+  const [historyScope, setHistoryScope] = useState<'verified' | 'all'>('verified');
 
   const coverSmall = data?.game.media.coverSmall ?? data?.game.media.cover;
   const accent = useDominantColor(mediaUrl(coverSmall), accentForSlug(slug ?? 'game'));
@@ -165,6 +174,7 @@ export function GamePage() {
     setSelectedVariant(null);
     setData(null);
     setError('');
+    setHistoryScope('verified');
   }, [slug]);
 
   useEffect(() => {
@@ -180,11 +190,14 @@ export function GamePage() {
         }
       : undefined;
 
-    Promise.all([fetchGame(slug, variantQuery), allGames ? Promise.resolve(allGames) : fetchGames()])
+    Promise.all([
+      fetchGame(slug, variantQuery),
+      allGames ? Promise.resolve(allGames) : fetchGames().catch(() => null),
+    ])
       .then(([detail, games]) => {
         if (cancelled) return;
         setData(detail);
-        setAllGames(games);
+        if (games) setAllGames(games);
         setLoading(false);
       })
       .catch((reason: unknown) => {
@@ -253,11 +266,16 @@ export function GamePage() {
   const bestHref = isHttpUrl(bestOffer?.url) ? bestOffer.url : pddSearchUrl(`${game.titleZh} switch 卡带`);
   const discount = discountPercent(price?.listPrice ?? null, price?.finalPrice ?? null);
   const screenshots = (game.media.screenshots ?? []).map(mediaUrl).filter(Boolean);
-  const historyStart = data.history[0]?.t ?? null;
+  const historyPoints = historyScope === 'all' ? data.historyAll ?? [] : data.history;
+  const historyStart = historyPoints[0]?.t ?? null;
   const priceUpdated = price?.observedAt ?? null;
   const priceStale = Boolean(price?.stale);
   const variants = data.variants ?? [];
   const eshopPrices = data.game.eshopPrices ?? [];
+  const eshopSummary = game.eshopSummary;
+  const eshopRegions = eshopSummary?.regions ?? eshopPrices;
+  const lowestEshop = eshopSummary?.lowest ?? eshopRegions.find((item) => item.isLowest) ?? null;
+  const hongKongEshop = eshopSummary?.hongKong ?? eshopRegions.find((item) => item.country === 'HK') ?? null;
 
   const activeCardType: CardType =
     selectedVariant?.cardType ??
@@ -399,13 +417,13 @@ export function GamePage() {
                   <div>
                     <span className="price-panel-kicker">
                       {price?.subsidyVerified === false ? '普通店铺' : '百亿补贴'} ·{' '}
-                      {selectedVariant ? selectedVariant.label : '全部版本最低价'} · 券后参考价
+                      {selectedVariant ? selectedVariant.label : '全部版本最低价'} · 到手参考价
                     </span>
                     <div className="price-panel-main">
                       <strong>{formatYuan(price?.finalPrice)}</strong>
                       {price?.listPrice != null && price.listPrice > (price.finalPrice ?? 0) && (
                         <span className="price-panel-list">
-                          <s>券前 {formatYuan(price.listPrice)}</s>
+                          <s>页面标价 {formatYuan(price.listPrice)}</s>
                           {discount != null && <b>-{discount}%</b>}
                         </span>
                       )}
@@ -434,7 +452,7 @@ export function GamePage() {
                 <div>
                   <span className="price-panel-kicker">价格采集</span>
                   <strong>暂无报价</strong>
-                  <p>优先展示百亿补贴核实价；没有补贴时展示普通店铺价并标注。</p>
+                  <p>有百亿补贴核实价时优先展示；没有百亿补贴报价时，展示普通店铺价并标明来源。</p>
                 </div>
                 <a className="button button-secondary" href={pddSearchUrl(`${game.titleZh} switch 卡带`)} target="_blank" rel="noreferrer noopener">
                   去拼多多搜索 <ExternalLink size={15} />
@@ -442,17 +460,44 @@ export function GamePage() {
               </div>
             )}
             <p className="price-disclaimer">
-              <Info size={13} /> 到手参考价来自百亿补贴或普通店铺页面展示价，实际以下单结算页为准；本站不提供支付、下单或代购。{priceStale ? ' 最近核实已超过 7 天，当前报价可能已失效。' : ''}
+              <Info size={13} /> 到手参考价：百亿补贴价为页面标价叠加页面可领取的最高优惠后的参考值，普通店铺为页面展示价；两者均不保证人人可得，最终以拼多多结算页为准。本站不提供支付、下单或代购。{priceStale ? ' 最近核实已超过 7 天，当前报价可能已失效。' : ''}
             </p>
           </div>
 
-          {eshopPrices.length > 0 && (
+          {eshopRegions.length > 0 && (
             <div className="eshop-panel">
               <div className="eshop-panel-head">
-                <span className="price-panel-kicker">电子版 · Nintendo eShop</span>
-                <span className="eshop-panel-note">官方数字版标价</span>
+                <span className="price-panel-kicker">数字版 · Nintendo eShop</span>
+                <span className="eshop-panel-note">官方标价，人民币为估算</span>
               </div>
-              {eshopPrices.map((item) => {
+              <div className="eshop-highlights">
+                <div className="eshop-highlight is-lowest">
+                  <span className="eshop-highlight-label">最低价区</span>
+                  {lowestEshop ? (
+                    <>
+                      <strong>
+                        {ESHOP_COUNTRY_LABELS[lowestEshop.country] ?? lowestEshop.country} ·{' '}
+                        {formatEshopPrice(eshopEffective(lowestEshop), lowestEshop.currency)}
+                      </strong>
+                      {lowestEshop.cnyPrice != null && <small>约 {formatYuan(lowestEshop.cnyPrice)}</small>}
+                    </>
+                  ) : (
+                    <strong>暂无数据</strong>
+                  )}
+                </div>
+                <div className="eshop-highlight">
+                  <span className="eshop-highlight-label">港服</span>
+                  {hongKongEshop ? (
+                    <>
+                      <strong>{formatEshopPrice(eshopEffective(hongKongEshop), hongKongEshop.currency)}</strong>
+                      {hongKongEshop.cnyPrice != null && <small>约 {formatYuan(hongKongEshop.cnyPrice)}</small>}
+                    </>
+                  ) : (
+                    <strong>暂无港服价格</strong>
+                  )}
+                </div>
+              </div>
+              {eshopRegions.map((item) => {
                 const hasDiscount =
                   item.discountPrice != null &&
                   item.regularPrice != null &&
@@ -462,7 +507,11 @@ export function GamePage() {
                   : null;
                 return (
                   <div className="eshop-row" key={item.country}>
-                    <span className="eshop-country">{ESHOP_COUNTRY_LABELS[item.country] ?? item.country}</span>
+                    <span className="eshop-country">
+                      {ESHOP_COUNTRY_LABELS[item.country] ?? item.country}
+                      {(item.isLowest || item.country === lowestEshop?.country) && <em>最低</em>}
+                      {item.country === 'HK' && <em>港服</em>}
+                    </span>
                     <div className="eshop-price-block">
                       <strong>
                         {formatEshopPrice(hasDiscount ? item.discountPrice : item.regularPrice, item.currency)}
@@ -473,18 +522,33 @@ export function GamePage() {
                           {off != null && <b>-{off}%</b>}
                         </span>
                       )}
+                      {item.cnyPrice != null && (
+                        <span className="eshop-cny">约 {formatYuan(item.cnyPrice)}</span>
+                      )}
                     </div>
                     <span className="eshop-meta">
                       {item.discountEnd
                         ? `优惠至 ${formatDate(item.discountEnd)}`
                         : item.salesStatus === 'onsale'
-                          ? '数字版在售'
+                          ? '在售'
                           : item.salesStatus}
                     </span>
                   </div>
                 );
               })}
-              <span className="eshop-footnote">不含汇率换算，实际以 eShop 结算页为准。</span>
+              <span className="eshop-footnote">
+                价格按当地币种展示；人民币金额按采集时汇率估算，仅用于跨区比较，实际以 eShop 结算页为准。
+                {eshopSummary?.updatedAt ? ` 更新于 ${relativeTime(eshopSummary.updatedAt)}。` : ''}
+              </span>
+            </div>
+          )}
+          {eshopRegions.length > 0 && data.eshopHistory && (
+            <div className="eshop-history">
+              <div className="eshop-history-head">
+                <span className="price-panel-kicker">数字版历史价格</span>
+                <span>最低价区与港服，人民币估算</span>
+              </div>
+              <EshopHistoryChart history={data.eshopHistory} />
             </div>
           )}
 
@@ -514,9 +578,29 @@ export function GamePage() {
             </span>
             <h2>价格走势{selectedVariant ? ` · ${selectedVariant.label}` : ''}</h2>
             <p className="section-sub">
-              {historyStart ? `记录起点 ${historyStart}，` : '数据从上线当天开始记录，'}
-              按版本与卡带形态独立统计每日最低已核实价；不补零，不混算。
+              {historyStart ? `记录起点 ${historyStart}，` : '数据从收录当天开始记录，'}
+              {historyScope === 'all'
+                ? '按版本与卡带形态独立统计每日最低到手参考价（含百亿补贴与普通店铺）；不补零，不混算。'
+                : '按版本与卡带形态独立统计每日最低百亿补贴已核实到手参考价；不补零，不混算。'}
             </p>
+            <div className="history-scope-toggle" role="group" aria-label="历史价格口径">
+              <button
+                type="button"
+                className={cx(historyScope === 'verified' && 'is-active')}
+                aria-pressed={historyScope === 'verified'}
+                onClick={() => setHistoryScope('verified')}
+              >
+                百亿补贴
+              </button>
+              <button
+                type="button"
+                className={cx(historyScope === 'all' && 'is-active')}
+                aria-pressed={historyScope === 'all'}
+                onClick={() => setHistoryScope('all')}
+              >
+                全部报价
+              </button>
+            </div>
           </div>
           {hasPrice && (
             <div className="history-quick-stats">
@@ -529,16 +613,19 @@ export function GamePage() {
                 <strong>{formatYuan(price?.lowestFinal)}</strong>
               </div>
               <div>
-                <span>券前价</span>
+                <span>页面标价</span>
                 <strong>{formatYuan(price?.listPrice)}</strong>
               </div>
             </div>
           )}
         </div>
-        <PriceChart history={data.history} accent={accent} />
+        <PriceChart history={historyPoints} accent={accent} />
         <div className="price-history-note">
           <span>
-            <SubsidyShieldIcon size={14} /> 走势只统计官方百亿补贴核实报价
+            <SubsidyShieldIcon size={14} />{' '}
+            {historyScope === 'all'
+              ? '走势包含百亿补贴核实价与普通店铺价，取每日最低'
+              : '走势只统计百亿补贴核实报价，未包含普通店铺'}
           </span>
           <span>
             <Info size={14} /> “收录以来最低”不是历史全网最低
@@ -554,10 +641,10 @@ export function GamePage() {
         <div className="section-heading">
           <div>
             <span className="section-kicker">
-              <CouponTicketIcon size={14} /> VERIFIED OFFERS
+              <CouponTicketIcon size={14} /> PRICE OFFERS
             </span>
             <h2>在售报价</h2>
-            <p className="section-sub">优先百亿补贴核实价，没有补贴时展示并标注普通店铺价。</p>
+            <p className="section-sub">百亿补贴核实价优先；普通店铺报价单独标注，不与补贴价混在一起。</p>
           </div>
         </div>
         {data.offers.length > 0 ? (
@@ -574,7 +661,7 @@ export function GamePage() {
             <div>
               <strong>还没有采集到报价</strong>
               <p>
-                采集器会优先核实百亿补贴商品；普通店铺报价也会保留并标注来源推送到站内。
+                采集器会优先核实百亿补贴商品；普通店铺报价也会保留并标注，具体是否可领券/可下单以页面为准。
               </p>
             </div>
           </div>

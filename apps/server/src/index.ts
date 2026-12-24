@@ -10,8 +10,10 @@ import { z } from 'zod';
 import { normalizeRegion, type CardType } from '@cardradar/shared';
 import {
   getCommunityHistory,
+  getEshopHistory,
   getGameWithPrice,
   getHistory,
+  getOfferHistory,
   getObservations,
   getOffers,
   getPriceSummaries,
@@ -201,7 +203,9 @@ app.get('/api/games/:slug', (c) => {
     game: getGameWithPrice(db, game, summary),
     offers: getOffers(db, game.id, 30, filter),
     history: getHistory(db, game.id, filter),
+    historyAll: getOfferHistory(db, game.id, filter),
     communityHistory: getCommunityHistory(db, game.id),
+    eshopHistory: getEshopHistory(db, game.id),
     variants: getVariants(db, game.id),
     observations: getObservations(db, game.id, 40),
     stats: getStats(db),
@@ -263,6 +267,12 @@ app.post('/api/ingest/observations', async (c) => {
 });
 
 const eshopIngestSchema = z.object({
+  fxRates: z
+    .record(
+      z.string().regex(/^[A-Z]{3}$/),
+      z.number().finite().positive().max(100_000),
+    )
+    .optional(),
   prices: z
     .array(
       z.object({
@@ -300,7 +310,7 @@ app.post('/api/ingest/eshop-prices', async (c) => {
       400,
     );
   }
-  return c.json(ingestEshopPrices(db, parsed.data.prices));
+  return c.json(ingestEshopPrices(db, parsed.data.prices, parsed.data.fxRates));
 });
 
 app.use('/media/*', async (c, next) => {
@@ -316,6 +326,13 @@ app.use('/assets/*', async (c, next) => {
   }
 });
 app.use('/media/*', serveStatic({ root: DATA_DIR }));
+app.use('*', async (c, next) => {
+  await next();
+  const pathname = c.req.path;
+  if ((pathname === '/' || pathname === '/index.html') && c.res.status === 200) {
+    c.header('Cache-Control', 'no-cache');
+  }
+});
 app.use('/*', serveStatic({ root: WEB_DIST }));
 
 app.notFound((c) => {
