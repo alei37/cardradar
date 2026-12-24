@@ -1,10 +1,10 @@
 # 卡带雷达 · CardRadar
 
-Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多官方「百亿补贴」活动页或商品详情页的明确标注，**不估算、不补零、不伪造报价**；不提供支付、下单、代购或自动兑换积分。
+Nintendo Switch / Switch 2 实体卡带价格雷达。价格来自拼多多官方「百亿补贴」活动页、商品页与普通店铺商品页，以及任天堂 eShop 官方价格；优先展示标注并核实的百亿补贴价，普通店铺价与电子版价格单独标注。**不估算、不补零、不伪造报价**；不提供支付、下单、代购或自动兑换积分。
 
 线上：<https://card.hebeijiantan.com>（阿里云 ECS；A 记录指向该主机后由 certbot 签发证书）
 
-当前是 M0/M1 的公开网页 MVP：262 款卡带（含 18 款 Switch 2 独占）、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
+当前是 M0/M1 的公开网页 MVP：262 款卡带（含 18 款 Switch 2 独占）、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。物理卡带价格由每日 4 次定时采集与普通店铺补采持续补充；电子版已接入美服与港服 eShop 官方价格。
 
 ![首页](docs/screenshots/home.webp)
 ![卡带库](docs/screenshots/catalog.webp)
@@ -12,9 +12,9 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多�
 
 ## 现在能做什么
 
-- **首页**：3D 卡带盒舞台、拖拽旋转/双击回正/卡带盒↔卡带切换、精选 shelf、价格雷达面板、卡带库预览。
+- **首页**：3D 卡带盒舞台（点击打开卡带盒、再点卡带查看）、拖拽旋转/双击回正、今日好价、新出卡带推荐、高分卡带与卡带库预览。
 - **卡带库**：搜索、平台/厂商（任天堂第一方 / 第三方）/热度（热门 / 普通 / 小众）/评分/价格/类型筛选、排序，筛选条件同步到 URL。
-- **游戏详情**：动态主色、3D 舞台、百亿补贴价格面板、价格走势图、社区历史好价（小黑盒）、在售报价、游戏档案、截图灯箱、官方宣传片外链、相关推荐。
+- **游戏详情**：动态主色、3D 舞台、百亿补贴/普通店铺在售报价、NS1 与 NS2 变体价格、美服/港服电子版官方价格、价格走势图、社区历史好价（小黑盒）、游戏档案、截图灯箱、官方宣传片直链、相关推荐。
 - **价格说明**：券前/券后口径、数据来源、更新节奏与不做什么，全部写清楚。
 - **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，three / 路由分包，列表接口 gzip + ETag + compact 瘦身。
 - **移动端**：已有体检和优化计划，见 [docs/mobile-plan.md](docs/mobile-plan.md)。
@@ -100,7 +100,7 @@ Dockerfile / docker-compose.yml / Caddyfile
 
 ## 价格采集
 
-### 当前可用的采集方式：官方百亿补贴活动页
+### 物理卡带：百亿补贴活动页、普通店铺搜索与补采
 
 拼多多搜索页在当前登录态下会跳转到官方「安全验证」页，需要人工完成滑块；本项目**不绕过验证**。因此 `tools/collect-brand-feed.mjs` 改为读取公开的百亿补贴活动页 `brand_activity_subsidy.html`，滚动加载商品卡片，按目录匹配合格的 Switch 卡带，读取页面展示价，用真实鼠标点击卡片取得 `goods_id`，再入库。
 
@@ -122,9 +122,15 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 - 采集器只把报价 JSON 推到云端，不保存或上传拼多多账号 Cookie。
 - 当前登录 profile 与用户已有的拼多多助手定时任务共享；避免并发打开同一个 profile。
 
+补充采集：
+
+- `tools/collect-pdd-search.mjs` 通过普通店铺搜索结果补缺，过滤数字版、铁盒/空壳、周边、双版本错配等；按状态文件轮换，每天 09:10 / 12:10 / 15:10 / 18:10 由 `cardradar-pdd-price.timer` 自动执行（每次最多 40 款）。
+- 同一个定时服务在采集后会运行 `tools/sync-eshop-prices.mjs`，同步任天堂官方 eShop 美服与港服价格；港服 nsuid 来自 TitleDB `HK.zh` 缓存映射。
+- `tools/monitor-new-games.mjs` 每日 07:40 检查拼多多百亿补贴新上架商品与 TitleDB 近期/预售条目，写入 `data/new-game-candidates.json`；人工确认后用 `tools/add-new-games.mjs` 加入目录。新游戏不会在未经审核时自动上线。
+
 ### 预览 / 其他脚本
 
-- `packages/catalog/src/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图。官方宣传片默认指向哔哩哔哩，由 `tools/apply-bilibili-trailers.mjs` 统一写入 `data/trailers.json` 与 `trailerUrl`（也可在 `trailers.json` 里给某款游戏填 `bvid` 直链）。
+- `packages/catalog/src/fetch-catalog.ts`（通过 `pnpm catalog:fetch`）：Nlib 元数据 + Metacritic 评分、简介、截图。官方宣传片由 `tools/resolve-bilibili-trailers.mjs` 解析为 B 站视频直链并写入 `data/trailers.json` 与 `trailerUrl`；未匹配的条目保留 B 站搜索链接，可手工补 `bvid`。
 - `tools/make-custom-covers.mjs`：针对 Metacritic 封面来自 PS4/PC 的条目（女神异闻录5 皇家版、哈迪斯、星露谷物语），用官方 eShop 图标生成统一的 Switch 风格封面。
 - 已知限制：Metacritic 只在部分条目上给出 Switch 专属封面；自定义封面会保留 `CARD RADAR` 标记，避免误认作官方盒绘。
 
@@ -199,17 +205,16 @@ nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 
 
 ## 已知限制与下一步
 
-- 目前只有少数游戏有官方核实报价；采集范围受官方活动页当前可见商品限制，后续需要扩大品类轮询和定时任务。
+- 物理报价仍在持续补录：活动页可见商品会变化，普通店铺搜索也受拼多多限流影响；短时间连续失败时请等冷却后再采集，不要反复打开登录页。
 - 目录已加入 18 款 Switch 2 独占及 21 款带「Switch 2 版」卡带形态的游戏；PDD 销量长尾仍在持续补录。
 - 搜索页需要人工通过官方安全验证；目前没有实现自动完成验证。
-- 搜索/详情页的券前/券后价格尚未在登录态下稳定取得；当前用活动页展示价并在页面明确说明。
 - 3D 舞台已支持拖拽、键盘、双击回正；移动端与 5Mbps 仍可继续优化。
-- 下一步 M2：把采集器迁移到独立 `packages/core`，并使用 DSH 插件 API 封装「看板 + 热销/百亿补贴卡片」；当前 DSH 插件还未实现。
+- 下一步：扩大普通店铺与电子版区服覆盖、处理 code review 的高优先级问题，并继续审核新游戏候选。
 
 ## 数据来源与声明
 
-- 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)（Switch 1）、Nintendo eShop Europe（Switch 2）；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
+- 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)（Switch 1）、Nintendo eShop Europe（Switch 2）；电子版价格：Nintendo eShop 官方价格接口（US / HK）；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
 - 社区历史好价：小黑盒用户 @笼中雀sama 的《Switch 好价卡带》系列帖，经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 整理；与官方核实报价分开存储与展示。
-- 官方宣传片：默认哔哩哔哩来源（搜索页或人工确认的 BV 直链）；站内仅外链，不搬运视频。
-- 拼多多价格来自公开的百亿补贴活动页/商品页，仅作信息展示；不提供购买或支付能力，不保证价格持续有效。
+- 官方宣传片：哔哩哔哩视频直链（无法确认时降级为搜索页）；站内仅外链，不搬运视频。
+- 拼多多价格来自公开的百亿补贴活动页/商品页与普通店铺商品页，仅作信息展示；不提供购买或支付能力，不保证价格持续有效。
 - 本项目与任天堂、Metacritic、拼多多无关联。代码以 MIT 许可证开源；游戏名、商标与图片归各自权利人所有。

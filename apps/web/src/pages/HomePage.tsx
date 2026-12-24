@@ -113,7 +113,6 @@ export function HomePage() {
               <br />
               <span className="hero-highlight">卡带</span>的价格。
             </h1>
-            <p className="hero-lede">Switch 卡带价格、评分与 3D 收藏柜，一页看全。</p>
             <div className="hero-actions">
               <Link to="/catalog" className="button button-primary button-large">
                 逛卡带库 <ArrowRight size={18} />

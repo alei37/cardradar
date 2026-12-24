@@ -1,0 +1,11 @@
+[Unit]
+Description=CardRadar 新游戏与预售监控（每天 07:40）
+
+[Timer]
+OnCalendar=*-*-* 07:40:00
+Persistent=false
+RandomizedDelaySec=120
+Unit=cardradar-new-games.service
+
+[Install]
+WantedBy=timers.target

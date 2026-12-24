@@ -1,0 +1,15 @@
+[Unit]
+Description=CardRadar 拼多多百亿补贴新游戏与预售监控
+After=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PDD_WEB_DATA_DIR=/home/ljl/.dsh/pdd-web
+Environment=DISPLAY=:0
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+WorkingDirectory=/home/ljl/dsh/forfun/cardradar
+ExecStart=/usr/bin/flock -w 600 /home/ljl/dsh/forfun/dsh-pdd-web-assistant/logs/pdd-browser.lock /home/ljl/.nvm/versions/node/v26.15.0/bin/node /home/ljl/dsh/forfun/cardradar/tools/monitor-new-games.mjs
+StandardOutput=append:/home/ljl/dsh/forfun/cardradar/logs/new-games-monitor.log
+StandardError=append:/home/ljl/dsh/forfun/cardradar/logs/new-games-monitor.err.log
+TimeoutStartSec=600

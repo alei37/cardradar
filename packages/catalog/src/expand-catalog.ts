@@ -104,6 +104,10 @@ function parseArgs(argv: string[]): CliOptions {
   };
 }
 
+function isSwitch2TitleId(titleId: string): boolean {
+  return /^0400[0-9A-F]{12}$/i.test(titleId);
+}
+
 function slugify(title: string): string {
   return title
     .toLowerCase()
@@ -289,7 +293,8 @@ async function buildGame(
 ): Promise<BuildResult> {
   const nlib = metadata.nlib;
   const slug = uniqueSlug(metadata.slug, candidate.titleId, takenSlugs);
-  const platform: Platform = options.platform === 'switch2' ? 'switch2' : 'switch';
+  const platform: Platform =
+    options.platform === 'switch2' || isSwitch2TitleId(candidate.titleId) ? 'switch2' : 'switch';
   // `outputBase` is a bare file prefix: downloadImage joins it onto mediaDir.
   const base = slug;
 
@@ -454,8 +459,10 @@ async function main(): Promise<void> {
     if (existingIds.has(candidate.titleId)) return false;
     if (SKIP_PATTERNS.test(candidate.name)) return false;
     if (LANGUAGE_PREFIX.test(candidate.name)) return false;
-    if (options.platform === 'switch2') return /switch\s*2/i.test(candidate.name);
-    if (options.platform === 'switch' && /switch\s*2/i.test(candidate.name)) return false;
+    if (options.titleIds.length === 0) {
+      if (options.platform === 'switch2') return isSwitch2TitleId(candidate.titleId);
+      if (options.platform === 'switch' && isSwitch2TitleId(candidate.titleId)) return false;
+    }
     return true;
   });
   const ordered = sortCandidates(filtered, options.sort);

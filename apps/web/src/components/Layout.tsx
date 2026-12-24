@@ -122,7 +122,7 @@ export function Layout() {
         <div className="footer-inner">
           <div className="footer-brand">
             <Logo />
-            <p>盯紧每一张 Switch 卡带的价格。收录拼多多百亿补贴的券前 / 券后参考价，记录从上线当天开始的真实走势。</p>
+            <p>盯紧每一张 Switch 卡带的价格。</p>
           </div>
           <div className="footer-col">
             <strong>浏览</strong>
@@ -132,8 +132,8 @@ export function Layout() {
           </div>
           <div className="footer-col">
             <strong>数据说明</strong>
-            <span>价格来自拼多多百亿补贴活动页 / 商品页</span>
-            <span>仅展示标注百亿补贴的报价</span>
+            <span>价格来自拼多多百亿补贴 / 普通店铺</span>
+            <span>优先百亿补贴核实价，普通店铺价单独标注</span>
             <span>历史最低 = 收录以来最低</span>
           </div>
           <div className="footer-col">

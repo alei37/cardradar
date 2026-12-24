@@ -39,7 +39,7 @@ const minPrice = Math.max(0, Number(args['min-price']) || 40);
 
 const CARD_TYPES = ['ns1', 'ns2_full', 'ns2_hybrid', 'key_card'];
 const ACCESSORY_WORDS =
-  /二手|2手|裸卡|无盒|散卡|租赁|租号|账号|数字版|数字下载|下载版|下载码|电子版|激活码|兑换码|模拟器|pc版|steam|xbox|ps4|ps5|手柄|joy-?con|收纳|保护|保护套|卡盒|卡套|配件|amiibo|摆件|毛绒|手办|玩偶|挂件|贴膜|充电|底座|支架|读卡器|转接头|摇杆|周边|背包|衣服|t恤|贴纸|海报|画集|攻略|扩容|存储卡|sd卡|内存卡|游戏机|主机|oled|lite/i;
+  /二手|2手|裸卡|无盒|散卡|租赁|租号|账号|数字版|数字下载|下载版|下载码|电子版|激活码|兑换码|模拟器|pc版|steam|xbox|ps4|ps5|手柄|joy-?con|收纳|保护|保护套|卡盒|卡套|配件|amiibo|摆件|毛绒|手办|玩偶|挂件|贴膜|充电|底座|支架|读卡器|转接头|摇杆|周边|背包|衣服|t恤|贴纸|海报|画集|攻略|扩容|存储卡|sd卡|内存卡|游戏机|主机|oled|lite|无游戏卡|铁盒|铁壳|空盒|仅盒|空盒装|盒中无卡|盒内无卡|fantasybox/i;
 const PAIR_GAME_PATTERNS = [
   /朱紫|朱[/／、和与]紫|紫[/／、和与]朱/,
   /晶灿钻石.*明亮珍珠|明亮珍珠.*晶灿钻石|珍珠钻石复刻|钻石珍珠复刻/,
@@ -54,7 +54,15 @@ function canonicalText(value) {
     .normalize('NFKC')
     .toLowerCase()
     .replace(/瑪利歐|瑪利奧|馬里奧|馬力歐|马里奥|玛利欧|玛利奥|马力奥/g, '马力欧')
+    .replace(/马力欧赛车|马力欧卡丁车|馬力歐賽車/g, '马力欧卡丁车')
     .replace(/薩爾達|萨尔达/g, '塞尔达')
+    .replace(/塞尔达传说/g, '塞尔达')
+    .replace(/荒野之息/g, '旷野之息')
+    .replace(/异度之刃/g, '异度神剑')
+    .replace(/喷射战士/g, '斯普拉遁')
+    .replace(/银河战士/g, '密特罗德')
+    .replace(/火焰之纹章/g, '火焰纹章')
+    .replace(/deluxe/g, '豪华版')
     .replace(/寶可夢|寵物小精靈/g, '宝可梦')
     .replace(/動物森友會/g, '动物森友会')
     .replace(/遊戲/g, '游戏')
