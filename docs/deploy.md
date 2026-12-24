@@ -1,5 +1,25 @@
 # 部署笔记（阿里云 ECS）
 
+## 生产现状（2026-12-24 上线）
+
+| 项 | 值 |
+| --- | --- |
+| 主机 | 阿里云 ECS，2C2G，40G 系统盘（已用 4.1G） |
+| 入口 | nginx 1.18 → `127.0.0.1:8790` |
+| 进程 | systemd `cardradar.service`，用户 `cardradar`，工作目录 `/srv/cardradar` |
+| Node | `/opt/node/bin/node`（v26.15.0，`node:sqlite` 无需实验开关） |
+| 数据 | `/srv/cardradar/data`（SQLite + WebP 媒体） |
+| 域名 | `card.hebeijiantan.com`（A 记录待添加；添加后 `certbot --nginx -d card.hebeijiantan.com --redirect`） |
+| 采集写入 | `POST /api/ingest/observations`，需 `Authorization: Bearer <INGEST_TOKEN>` |
+
+坑位记录：
+
+1. 服务器在国内，**未备案的域名走 80 端口会被阿里云拦截**（返回 `403 Non-compliance ICP Filing`），所以 `nip.io` 之类的临时域名无法做 HTTP-01 证书验证；子域名必须挂在自己已备案的主域下。
+2. 打包时**不要直接拷运行中的 `cardradar.db`**：WAL 未 checkpoint 会丢掉最近写入的报价，需要在本地 `PRAGMA wal_checkpoint(TRUNCATE)`，或者到服务器上重新 ingest。
+3. 不要把 `HOST` 当环境变量名：conda 环境自带 `HOST`，会覆盖绑定地址；本项目用 `CARD_RADAR_HOST`。
+
+---
+
 ## 准备
 
 - 域名已备案，解析 A 记录到 ECS 公网 IP。
