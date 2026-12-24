@@ -671,7 +671,8 @@ html[data-theme="light"] .hero-highlight::after {
   border-top: 3px solid var(--ink);
   border-bottom: 3px solid var(--ink);
   background: var(--red);
-  color: var(--cream);
+  /* Always cream: the band is red in both themes. */
+  color: #fff7e8;
   transform: rotate(-0.6deg) scale(1.02);
 }
 
@@ -4611,6 +4612,34 @@ html[data-theme="light"] .stage-shadow {
 .cardtype-pill-large {
   padding: 4px 10px;
   font-size: 12px;
+}
+
+html[data-theme="dark"] .stage-bg-blob {
+  /* The pastel blob turns muddy against a near-black page; keep a faint wash. */
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--outline) 80%, transparent);
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+html[data-theme="dark"] .segmented {
+  background: #1c2028;
+  border-color: var(--outline);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .segmented button {
+  color: var(--text);
+}
+
+html[data-theme="dark"] .segmented button.is-active {
+  background: var(--red);
+  color: #fff7e8;
+}
+
+html[data-theme="dark"] .segmented-subtle button.is-keycard-btn.is-active {
+  background: #ea580c;
+  color: #ffffff;
 }
 
 html[data-theme="dark"] .region-pill {
