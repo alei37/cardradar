@@ -1,10 +1,19 @@
 import type { CSSProperties } from 'react';
-import { ArrowUpRight, KeyRound, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { GameWithPrice } from '@cardradar/shared';
 import { cardTypeShortLabel } from '@cardradar/shared';
 import { mediaUrl } from '../api';
 import { accentForSlug, cx, genreLabel, partyShortLabel, popularityLabel, yearOf } from '../utils';
+import {
+  GameTagIcon,
+  KeyCardBadgeIcon,
+  LowestPriceCrownIcon,
+  Ns2CartridgeIcon,
+  Ns2HybridIcon,
+  Switch2ConsoleIcon,
+  SwitchConsoleIcon,
+} from './CardIcons';
 import { McScore } from './McScore';
 import { PriceSticker } from './PriceSticker';
 
@@ -53,12 +62,12 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
           <div className="game-card-top-flags">
             {isKeyCard && (
               <span className="keycard-flag" title="钥匙卡：不含游戏本体，首次需联网下载">
-                <KeyRound size={11} /> 钥匙卡
+                <KeyCardBadgeIcon size={12} /> 钥匙卡
               </span>
             )}
             {game.featured && (
               <span className="mini-flag">
-                <Sparkles size={11} /> 精选
+                <GameTagIcon size={11} /> 精选
               </span>
             )}
           </div>
@@ -68,7 +77,9 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
             <span className="stale-flag">可能失效</span>
           ) : (
             isLowest && showLowest && price?.lowestFinal != null && (
-              <span className="lowest-flag">收录以来最低</span>
+              <span className="lowest-flag">
+                <LowestPriceCrownIcon size={11} /> 收录以来最低
+              </span>
             )
           )}
           <PriceSticker price={price} size="sm" emptyLabel="待采集" />
@@ -77,11 +88,19 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
       <div className="game-card-body">
         <div className="game-card-meta">
           <span className={cx('platform-pill', game.platform === 'switch2' && 'is-switch2')}>
+            {game.platform === 'switch2' ? <Switch2ConsoleIcon size={11} /> : <SwitchConsoleIcon size={11} />}
             {game.platform === 'switch2' ? 'Switch 2' : 'Switch'}
           </span>
           {primaryRegion && <span className="region-pill">{primaryRegion}</span>}
           {game.cardType && game.cardType !== 'ns1' && (
             <span className={cx('cardtype-pill', game.cardType === 'key_card' && 'is-keycard')}>
+              {game.cardType === 'key_card' ? (
+                <KeyCardBadgeIcon size={11} />
+              ) : game.cardType === 'ns2_hybrid' ? (
+                <Ns2HybridIcon size={11} />
+              ) : (
+                <Ns2CartridgeIcon size={11} />
+              )}
               {cardTypeShortLabel(game.cardType)}
             </span>
           )}

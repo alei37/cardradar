@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
-import { TrendingUp } from 'lucide-react';
 import type { PricePoint } from '@cardradar/shared';
 import { formatYuan } from '@cardradar/shared';
+import { PriceTrendIcon } from './CardIcons';
 
 interface PriceChartProps {
   history: PricePoint[];
@@ -136,7 +136,7 @@ export function PriceChart({ history, accent = '#e60012' }: PriceChartProps) {
     return (
       <div className="chart-empty">
         <span className="chart-empty-icon">
-          <TrendingUp size={22} />
+          <PriceTrendIcon size={26} />
         </span>
         <div>
           <strong>价格曲线正在积累</strong>

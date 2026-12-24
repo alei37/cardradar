@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#e60012"/>
-  <rect x="14" y="10" width="36" height="44" rx="7" fill="#fff7e8" stroke="#161412" stroke-width="4"/>
-  <rect x="14" y="10" width="36" height="12" rx="6" fill="#ffd43b" stroke="#161412" stroke-width="4"/>
-  <circle cx="32" cy="37" r="8" fill="none" stroke="#161412" stroke-width="4"/>
-  <circle cx="32" cy="37" r="2.5" fill="#e60012"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cr-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff2436"/>
+      <stop offset="100%" stop-color="#d40011"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cr-bg)"/>
+  <!-- Radar rings radiating from top-right -->
+  <circle cx="44" cy="20" r="14" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="44" cy="20" r="9" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="44" cy="20" r="3" fill="#ffffff"/>
+  <!-- Authentic Nintendo Switch cartridge silhouette (21:31 ratio with top-right notch) -->
+  <path d="M18 14.5C18 12.567 19.567 11 21.5 11H38.5C39.6 11 40.6 11.55 41.2 12.45L45.3 18.2C45.75 18.85 46 19.6 46 20.4V22.5H44.4V25.5H46V49.5C46 51.433 44.433 53 42.5 53H21.5C19.567 53 18 51.433 18 49.5V14.5Z" fill="#ffffff"/>
+  <!-- Inner label recess -->
+  <rect x="22" y="16" width="20" height="27" rx="3" fill="#f3f4f6" stroke="#e60012" stroke-opacity="0.16" stroke-width="1.5"/>
+  <!-- Bottom signature triangle -->
+  <path d="M29.2 46.5H34.8L32 49.8L29.2 46.5Z" fill="#e60012"/>
 </svg>

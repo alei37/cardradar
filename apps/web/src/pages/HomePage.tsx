@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowRight,
-  BadgeCheck,
-  ChevronRight,
-  History,
-  Radar,
-  ShieldCheck,
-  Sparkles,
-  TrendingDown,
-} from 'lucide-react';
+import { ArrowRight, ChevronRight, History, TrendingDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import type { GameWithPrice } from '@cardradar/shared';
 import { fetchGames, mediaUrl } from '../api';
 import type { GamesResponse } from '../api';
+import {
+  ArchiveShelfIcon,
+  CouponTicketIcon,
+  GameTagIcon,
+  LowestPriceCrownIcon,
+  MetacriticMedalIcon,
+  PriceRadarIcon,
+  RadarCartridgeEmblem,
+  SubsidyShieldIcon,
+} from '../components/CardIcons';
 import { CartridgeStage } from '../components/CartridgeStage';
 import { GameCard } from '../components/GameCard';
 import { useDocumentTitle } from '../hooks';
@@ -58,7 +58,7 @@ export function HomePage() {
   if (error) {
     return (
       <div className="page-state page-state-error">
-        <Radar size={42} />
+        <RadarCartridgeEmblem size={68} />
         <h1>雷达暂时没有回波</h1>
         <p>{error}</p>
         <button type="button" className="button button-primary" onClick={() => window.location.reload()}>
@@ -171,7 +171,7 @@ export function HomePage() {
       {!hasPrices && (
         <div className="data-banner">
           <div className="data-banner-icon">
-            <ShieldCheck size={20} />
+            <SubsidyShieldIcon size={22} />
           </div>
           <div>
             <strong>首批百亿补贴报价正在核实</strong>
@@ -190,7 +190,7 @@ export function HomePage() {
         <div className="section-heading">
           <div>
             <span className="section-kicker">
-              <Sparkles size={13} /> EDITOR'S SHELF
+              <MetacriticMedalIcon size={14} /> EDITOR'S SHELF
             </span>
             <h2>高分卡带，先挑这几张</h2>
           </div>
@@ -211,7 +211,7 @@ export function HomePage() {
         <div className="radar-panel">
           <div className="radar-left">
             <span className="section-kicker">
-              <Radar size={13} /> LIVE RADAR
+              <PriceRadarIcon size={14} /> LIVE RADAR
             </span>
             <h2>价格雷达，<br />只追踪真实发生的变化。</h2>
             <p>
@@ -220,7 +220,7 @@ export function HomePage() {
             </p>
             <div className="radar-meta">
               <span>
-                <BadgeCheck size={15} /> 活动页 / 详情页核实百亿补贴
+                <SubsidyShieldIcon size={15} /> 活动页 / 详情页核实百亿补贴
               </span>
               <span>
                 <History size={15} /> 历史从上线日开始
@@ -261,7 +261,9 @@ export function HomePage() {
       <section className="section-block">
         <div className="section-heading">
           <div>
-            <span className="section-kicker">ALL CARTRIDGES</span>
+            <span className="section-kicker">
+              <ArchiveShelfIcon size={14} /> ALL CARTRIDGES
+            </span>
             <h2>卡带库，慢慢逛</h2>
           </div>
           <Link to="/catalog" className="text-link">
@@ -278,34 +280,45 @@ export function HomePage() {
       <section className="section-block" id="how-it-works">
         <div className="section-heading">
           <div>
-            <span className="section-kicker">HOW TO READ</span>
+            <span className="section-kicker">
+              <GameTagIcon size={14} /> HOW TO READ
+            </span>
             <h2>把价格看明白</h2>
           </div>
         </div>
         <div className="method-grid">
           <article className="method-card">
-            <span className="method-number">01</span>
+            <div className="method-card-top">
+              <span className="method-number">01</span>
+              <CouponTicketIcon size={22} className="method-card-icon" />
+            </div>
             <h3>券前价 ≠ 券后价</h3>
             <p>
               券前是商品页标价，券后是叠加页面展示优惠后的参考价。两个数字分开展示；缺一个就留空，不拿别的券硬算。
             </p>
           </article>
           <article className="method-card method-card-red">
-            <span className="method-number">02</span>
+            <div className="method-card-top">
+              <span className="method-number">02</span>
+              <SubsidyShieldIcon size={22} className="method-card-icon" />
+            </div>
             <h3>只认核实过的百亿补贴</h3>
             <p>
               搜索页只会产生候选商品；只有官方百亿补贴活动页 / 详情页明确标注“官方补贴 / 百亿补贴”后，才会进入公开报价。
             </p>
           </article>
           <article className="method-card method-card-yellow">
-            <span className="method-number">03</span>
+            <div className="method-card-top">
+              <span className="method-number">03</span>
+              <LowestPriceCrownIcon size={22} className="method-card-icon" />
+            </div>
             <h3>历史最低 = 收录以来最低</h3>
             <p>不伪造过去的价格，不把别的平台价格混进来。页面会标出记录起点，走势图只画真实采样。</p>
           </article>
         </div>
         <div className="how-foot">
           <Link to="/about" className="text-link">
-            <ShieldCheck size={15} /> 阅读完整价格与数据说明
+            <SubsidyShieldIcon size={15} /> 阅读完整价格与数据说明
           </Link>
           <span>本站不提供支付、下单、代购或优惠券兑换服务</span>
         </div>

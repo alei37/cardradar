@@ -1,11 +1,19 @@
 import type { CSSProperties } from 'react';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { Box, BookOpen, CreditCard, KeyRound, Move3d, RotateCcw } from 'lucide-react';
+import { Move3d, RotateCcw } from 'lucide-react';
 import type { CardType, GameWithPrice } from '@cardradar/shared';
 import { defaultCardTypeForPlatform } from '@cardradar/shared';
 import { mediaUrl } from '../api';
 import { useDominantColor } from '../hooks';
 import { accentForSlug, cx } from '../utils';
+import {
+  CartridgeCaseIcon,
+  KeyCardBadgeIcon,
+  Ns2CartridgeIcon,
+  Ns2HybridIcon,
+  NsCartridgeIcon,
+  OpenCaseIcon,
+} from './CardIcons';
 import { McScore } from './McScore';
 import { PriceSticker } from './PriceSticker';
 import type { StageViewMode } from './SwitchStage3D';
@@ -28,6 +36,13 @@ const PREVIEW_TYPES: { value: CardType; label: string }[] = [
   { value: 'ns2_hybrid', label: 'NS2 双兼容' },
   { value: 'key_card', label: '钥匙卡' },
 ];
+
+function CardTypeIcon({ cardType, size }: { cardType: CardType; size: number }) {
+  if (cardType === 'key_card') return <KeyCardBadgeIcon size={size} />;
+  if (cardType === 'ns2_full') return <Ns2CartridgeIcon size={size} />;
+  if (cardType === 'ns2_hybrid') return <Ns2HybridIcon size={size} />;
+  return <NsCartridgeIcon size={size} />;
+}
 
 export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCardTypes }: CartridgeStageProps) {
   const cover = mediaUrl(game.media.cover ?? game.media.coverSmall);
@@ -116,7 +131,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
             onClick={() => setMode('box')}
             aria-pressed={mode === 'box'}
           >
-            <Box size={15} /> 卡带盒
+            <CartridgeCaseIcon size={15} /> 卡带盒
           </button>
           <button
             type="button"
@@ -124,7 +139,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
             onClick={() => setMode('open')}
             aria-pressed={mode === 'open'}
           >
-            <BookOpen size={15} /> 开盒
+            <OpenCaseIcon size={15} /> 开盒
           </button>
           <button
             type="button"
@@ -132,7 +147,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
             onClick={() => setMode('cart')}
             aria-pressed={mode === 'cart'}
           >
-            <CreditCard size={15} /> 卡带
+            <CardTypeIcon cardType={previewCardType} size={15} /> 卡带
           </button>
         </div>
 
@@ -149,7 +164,7 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCa
                 onClick={() => setPreviewCardType(item.value)}
                 aria-pressed={previewCardType === item.value}
               >
-                {item.value === 'key_card' && <KeyRound size={12} />}
+                <CardTypeIcon cardType={item.value} size={13} />
                 {item.label}
               </button>
             ))}

@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
   CalendarDays,
   ChevronRight,
   Clock3,
@@ -13,13 +12,7 @@ import {
   Gamepad2,
   Image as ImageIcon,
   Info,
-  KeyRound,
   Play,
-  Radar,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Tag,
   X,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -27,6 +20,23 @@ import type { CardType, ListingOffer, VariantOption } from '@cardradar/shared';
 import { cardTypeLabel, cardTypeShortLabel, defaultCardTypeForPlatform, discountPercent, formatYuan } from '@cardradar/shared';
 import { fetchGame, fetchGames, mediaUrl } from '../api';
 import type { GameDetailResponse, GamesResponse } from '../api';
+import {
+  ArchiveShelfIcon,
+  CouponTicketIcon,
+  GameTagIcon,
+  KeyCardBadgeIcon,
+  LowestPriceCrownIcon,
+  MetacriticMedalIcon,
+  Ns2CartridgeIcon,
+  Ns2HybridIcon,
+  NsCartridgeIcon,
+  PriceRadarIcon,
+  RadarCartridgeEmblem,
+  SubsidyShieldIcon,
+  Switch2ConsoleIcon,
+  SwitchConsoleIcon,
+  TrailerDirectIcon,
+} from '../components/CardIcons';
 import { CartridgeStage } from '../components/CartridgeStage';
 import { CommunityHistory } from '../components/CommunityHistory';
 import { GameCard } from '../components/GameCard';
@@ -46,6 +56,13 @@ import {
   sentimentLabel,
 } from '../utils';
 
+function renderCardTypeIcon(cardType?: CardType, size = 13) {
+  if (cardType === 'key_card') return <KeyCardBadgeIcon size={size} />;
+  if (cardType === 'ns2_full') return <Ns2CartridgeIcon size={size} />;
+  if (cardType === 'ns2_hybrid') return <Ns2HybridIcon size={size} />;
+  return <NsCartridgeIcon size={size} />;
+}
+
 function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
   const percent = discountPercent(offer.listPrice, offer.finalPrice);
   const href = isHttpUrl(offer.url) ? offer.url : pddSearchUrl(offer.title);
@@ -54,7 +71,7 @@ function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
     <article className={cx('offer-card', isKeyCard && 'is-keycard')} style={{ '--offer-accent': accent } as CSSProperties}>
       <div className="offer-head">
         <span className="offer-verified">
-          <BadgeCheck size={14} /> 百亿补贴已核实
+          <SubsidyShieldIcon size={14} /> 百亿补贴已核实
         </span>
         <span className="offer-time">
           <Clock3 size={13} /> {relativeTime(offer.observedAt)}
@@ -64,7 +81,7 @@ function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
         {offer.region && <span className="region-pill">{offer.region}</span>}
         {offer.edition && offer.edition !== '标准版' && <span className="edition-pill">{offer.edition}</span>}
         <span className={cx('cardtype-pill', isKeyCard && 'is-keycard')}>
-          {isKeyCard && <KeyRound size={11} />}
+          {renderCardTypeIcon(offer.cardType, 12)}
           {cardTypeShortLabel(offer.cardType)}
         </span>
       </div>
@@ -84,7 +101,7 @@ function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
       </div>
       {offer.couponText && (
         <div className="offer-coupon">
-          <Tag size={13} /> {offer.couponText}
+          <CouponTicketIcon size={14} /> {offer.couponText}
         </div>
       )}
       <a className="offer-link" href={href} target="_blank" rel="noreferrer noopener">
@@ -182,7 +199,7 @@ export function GamePage() {
   if (error || !data) {
     return (
       <div className="page-state page-state-error">
-        <Radar size={42} />
+        <RadarCartridgeEmblem size={68} />
         <h1>没有找到这张卡带</h1>
         <p>{error || '它可能还没被收录，或者链接已经失效。'}</p>
         <Link to="/catalog" className="button button-primary">
@@ -239,10 +256,11 @@ export function GamePage() {
         <div className="detail-copy">
           <div className="detail-badges">
             <span className={cx('platform-pill platform-pill-large', game.platform === 'switch2' && 'is-switch2')}>
+              {game.platform === 'switch2' ? <Switch2ConsoleIcon size={13} /> : <SwitchConsoleIcon size={13} />}
               {game.platform === 'switch2' ? 'Nintendo Switch 2' : 'Nintendo Switch'}
             </span>
             <span className={cx('cardtype-pill cardtype-pill-large', activeCardType === 'key_card' && 'is-keycard')}>
-              {activeCardType === 'key_card' && <KeyRound size={13} />}
+              {renderCardTypeIcon(activeCardType, 13)}
               {cardTypeLabel(activeCardType)}
             </span>
             {game.party && (
@@ -257,7 +275,7 @@ export function GamePage() {
             )}
             {hasPrice && (
               <span className="verified-pill">
-                <ShieldCheck size={14} /> 百亿补贴已核实
+                <SubsidyShieldIcon size={14} /> 百亿补贴已核实
               </span>
             )}
             {hasPrice && <span className="data-pill">数据更新 {relativeTime(priceUpdated)}</span>}
@@ -278,7 +296,7 @@ export function GamePage() {
             )}
             {game.genres?.[0] && (
               <span>
-                <Sparkles size={14} /> {game.genres.map(genreLabel).join(' / ')}
+                <GameTagIcon size={14} /> {game.genres.map(genreLabel).join(' / ')}
               </span>
             )}
           </div>
@@ -318,7 +336,7 @@ export function GamePage() {
                     className={cx('variant-tab', active && 'is-active', variant.cardType === 'key_card' && 'is-keycard')}
                     onClick={() => setSelectedVariant(variant)}
                   >
-                    {variant.cardType === 'key_card' && <KeyRound size={12} />}
+                    {renderCardTypeIcon(variant.cardType, 12)}
                     <span>{variant.label}</span>
                     {variant.finalPrice != null && <em>{formatYuan(variant.finalPrice)}</em>}
                   </button>
@@ -353,13 +371,13 @@ export function GamePage() {
                 </div>
                 <div className="price-panel-stats">
                   <span>
-                    <Star size={14} /> 收录以来最低 <b>{formatYuan(price?.lowestFinal)}</b>
+                    <LowestPriceCrownIcon size={14} /> 收录以来最低 <b>{formatYuan(price?.lowestFinal)}</b>
                   </span>
                   <span>
                     <Clock3 size={14} /> 最近核实 {relativeTime(priceUpdated)}
                   </span>
                   <span>
-                    <BadgeCheck size={14} /> {price?.listingCount ?? 0} 个有效报价
+                    <SubsidyShieldIcon size={14} /> {price?.listingCount ?? 0} 个有效报价
                   </span>
                 </div>
               </>
@@ -386,12 +404,12 @@ export function GamePage() {
             </a>
             {game.trailerUrl && (
               <a className="button button-ghost" href={game.trailerUrl} target="_blank" rel="noreferrer noopener">
-                <Play size={15} /> 官方宣传片
+                <TrailerDirectIcon size={15} /> 官方宣传片
               </a>
             )}
             {game.metacritic?.url && (
               <a className="button button-ghost" href={game.metacritic.url} target="_blank" rel="noreferrer noopener">
-                <Star size={15} /> Metacritic
+                <MetacriticMedalIcon size={15} /> Metacritic
               </a>
             )}
           </div>
@@ -402,7 +420,7 @@ export function GamePage() {
         <div className="section-heading">
           <div>
             <span className="section-kicker">
-              <Radar size={13} /> PRICE HISTORY
+              <PriceRadarIcon size={14} /> PRICE HISTORY
             </span>
             <h2>价格走势{selectedVariant ? ` · ${selectedVariant.label}` : ''}</h2>
             <p className="section-sub">
@@ -430,7 +448,7 @@ export function GamePage() {
         <PriceChart history={data.history} accent={accent} />
         <div className="price-history-note">
           <span>
-            <ShieldCheck size={14} /> 只统计官方百亿补贴活动页 / 详情页核实的报价
+            <SubsidyShieldIcon size={14} /> 只统计官方百亿补贴活动页 / 详情页核实的报价
           </span>
           <span>
             <Info size={14} /> “收录以来最低”不是历史全网最低
@@ -446,7 +464,7 @@ export function GamePage() {
         <div className="section-heading">
           <div>
             <span className="section-kicker">
-              <Tag size={13} /> VERIFIED OFFERS
+              <CouponTicketIcon size={14} /> VERIFIED OFFERS
             </span>
             <h2>在售报价</h2>
             <p className="section-sub">同一商品只保留最新一笔；标注地区版本与卡带形态，按券后价从低到高排。</p>
@@ -461,7 +479,7 @@ export function GamePage() {
         ) : (
           <div className="empty-offers">
             <div className="empty-icon">
-              <ShieldCheck size={24} />
+              <SubsidyShieldIcon size={28} />
             </div>
             <div>
               <strong>还没有核实到的报价</strong>
@@ -476,7 +494,9 @@ export function GamePage() {
 
       <section className="detail-section detail-content-grid">
         <div className="detail-prose">
-          <span className="section-kicker">ABOUT THIS GAME</span>
+          <span className="section-kicker">
+            <ArchiveShelfIcon size={14} /> ABOUT THIS GAME
+          </span>
           <h2>关于这张卡带</h2>
           {game.descriptionZh && <p className="prose-lead">{game.descriptionZh}</p>}
           {game.descriptionOriginal && (
@@ -581,7 +601,7 @@ export function GamePage() {
           <div className="section-heading">
             <div>
               <span className="section-kicker">
-                <Play size={13} /> OFFICIAL VIDEO
+                <TrailerDirectIcon size={14} /> OFFICIAL VIDEO
               </span>
               <h2>官方宣传片</h2>
             </div>

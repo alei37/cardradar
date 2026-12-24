@@ -4,12 +4,13 @@ import { Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme, useScrollTopOnRoute } from '../hooks';
 import { cx } from '../utils';
+import { ArchiveShelfIcon, PriceRadarIcon, SubsidyShieldIcon } from './CardIcons';
 import { Logo } from './Logo';
 
 const NAV_ITEMS = [
-  { to: '/', label: '首页', end: true },
-  { to: '/catalog', label: '卡带库', end: false },
-  { to: '/about', label: '价格说明', end: false },
+  { to: '/', label: '首页', end: true, Icon: PriceRadarIcon },
+  { to: '/catalog', label: '卡带库', end: false, Icon: ArchiveShelfIcon },
+  { to: '/about', label: '价格说明', end: false, Icon: SubsidyShieldIcon },
 ];
 
 export function Layout() {
@@ -41,14 +42,15 @@ export function Layout() {
         <div className="site-header-inner">
           <Logo />
           <nav className="desktop-nav" aria-label="主导航">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map(({ to, label, end, Icon }) => (
               <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
+                key={to}
+                to={to}
+                end={end}
                 className={({ isActive }) => cx('nav-link', isActive && 'is-active')}
               >
-                {item.label}
+                <Icon size={15} />
+                <span>{label}</span>
               </NavLink>
             ))}
           </nav>
@@ -86,14 +88,15 @@ export function Layout() {
         {menuOpen && (
           <div className="mobile-menu">
             <nav aria-label="移动端导航">
-              {NAV_ITEMS.map((item) => (
+              {NAV_ITEMS.map(({ to, label, end, Icon }) => (
                 <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
+                  key={to}
+                  to={to}
+                  end={end}
                   className={({ isActive }) => cx('mobile-nav-link', isActive && 'is-active')}
                 >
-                  {item.label}
+                  <Icon size={16} />
+                  <span>{label}</span>
                 </NavLink>
               ))}
             </nav>

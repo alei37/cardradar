@@ -4899,3 +4899,50 @@ html[data-theme="dark"] .keycard-callout {
     box-shadow: 4px 4px 0 var(--shadow);
   }
 }
+
+/* Custom Nintendo icon alignment */
+.nav-link,
+.mobile-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.platform-pill {
+  gap: 4px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rule-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.method-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.method-card-icon {
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.boundary-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.boundary-card-head svg {
+  flex-shrink: 0;
+  color: var(--red);
+}

@@ -1,9 +1,19 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpDown, Filter, KeyRound, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpDown, Filter, RotateCcw, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import type { CardType, GameWithPrice } from '@cardradar/shared';
 import { fetchGames } from '../api';
 import type { GamesResponse } from '../api';
+import {
+  ArchiveShelfIcon,
+  EmptyShelfIllustration,
+  KeyCardBadgeIcon,
+  Ns2CartridgeIcon,
+  Ns2HybridIcon,
+  NsCartridgeIcon,
+  Switch2ConsoleIcon,
+  SwitchConsoleIcon,
+} from '../components/CardIcons';
 import { GameCard } from '../components/GameCard';
 import { useDocumentTitle } from '../hooks';
 import { cx, genreLabel } from '../utils';
@@ -103,6 +113,14 @@ function sortGames(games: GameWithPrice[], sort: string): GameWithPrice[] {
         return Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || score(b) - score(a);
     }
   });
+}
+
+function renderCardTypeOptionIcon(value: '' | CardType) {
+  if (value === 'ns1') return <NsCartridgeIcon size={13} />;
+  if (value === 'ns2_full') return <Ns2CartridgeIcon size={13} />;
+  if (value === 'ns2_hybrid') return <Ns2HybridIcon size={13} />;
+  if (value === 'key_card') return <KeyCardBadgeIcon size={13} />;
+  return null;
 }
 
 export function CatalogPage() {
@@ -213,7 +231,7 @@ export function CatalogPage() {
       <div className="page-heading">
         <div>
           <span className="section-kicker">
-            <SlidersHorizontal size={13} /> CARTRIDGE LIBRARY
+            <ArchiveShelfIcon size={14} /> CARTRIDGE LIBRARY
           </span>
           <h1>卡带库</h1>
           <p>
@@ -268,6 +286,8 @@ export function CatalogPage() {
                 className={cx('filter-pill', platform === option.value && 'is-active')}
                 onClick={() => updateParam('platform', option.value)}
               >
+                {option.value === 'switch' && <SwitchConsoleIcon size={13} />}
+                {option.value === 'switch2' && <Switch2ConsoleIcon size={13} />}
                 {option.label}
               </button>
             ))}
@@ -277,7 +297,7 @@ export function CatalogPage() {
               onClick={() => updateParam('excludeKeyCard', excludeKeyCard ? '' : '1')}
               aria-pressed={excludeKeyCard}
             >
-              <KeyRound size={12} /> {excludeKeyCard ? '已隐藏钥匙卡' : '隐藏钥匙卡'}
+              <KeyCardBadgeIcon size={13} /> {excludeKeyCard ? '已隐藏钥匙卡' : '隐藏钥匙卡'}
             </button>
           </div>
         </div>
@@ -306,6 +326,7 @@ export function CatalogPage() {
                 className={cx('filter-pill', cardType === option.value && 'is-active')}
                 onClick={() => updateParam('cardType', option.value)}
               >
+                {renderCardTypeOptionIcon(option.value)}
                 {option.label}
               </button>
             ))}
@@ -424,7 +445,7 @@ export function CatalogPage() {
       ) : filtered.length === 0 ? (
         <div className="empty-state">
           <div className="empty-icon">
-            <Search size={28} />
+            <EmptyShelfIllustration size={42} />
           </div>
           <h2>这盒卡带还没上架</h2>
           <p>换一个关键词，或者把筛选条件放松一点。</p>
