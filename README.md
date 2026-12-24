@@ -214,6 +214,7 @@ nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 
 ## 数据来源与声明
 
 - 游戏元数据：Nintendo eShop via [Nlib](https://api.nlib.cc/)（Switch 1）、Nintendo eShop Europe（Switch 2）；电子版价格：Nintendo eShop 官方价格接口（US / HK）；评分与英文简介：[Metacritic](https://www.metacritic.com/)；中文简介为人工摘要。
+- 卡带封面：GameTDB 主封面；少量 Switch 2 封面来自公开扫描，缺失时用官方 eShop 图标生成带 CARD RADAR 标记的备用封面。
 - 社区历史好价：小黑盒用户 @笼中雀sama 的《Switch 好价卡带》系列帖，经公开镜像 [pnshap/haojia](https://github.com/pnshap/haojia) 整理；与官方核实报价分开存储与展示。
 - 官方宣传片：哔哩哔哩视频直链（无法确认时降级为搜索页）；站内仅外链，不搬运视频。
 - 拼多多价格来自公开的百亿补贴活动页/商品页与普通店铺商品页，仅作信息展示；不提供购买或支付能力，不保证价格持续有效。
