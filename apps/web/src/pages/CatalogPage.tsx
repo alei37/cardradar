@@ -39,6 +39,19 @@ const CARD_TYPE_OPTIONS: { value: '' | CardType; label: string }[] = [
   { value: 'key_card', label: '钥匙卡 (Key-Card)' },
 ];
 
+const PARTY_OPTIONS = [
+  { value: '', label: '全部厂商' },
+  { value: 'first_party', label: '任天堂第一方' },
+  { value: 'third_party', label: '第三方' },
+];
+
+const POPULARITY_OPTIONS = [
+  { value: '', label: '全部热度' },
+  { value: 'hot', label: '热门' },
+  { value: 'normal', label: '普通' },
+  { value: 'niche', label: '小众' },
+];
+
 const SCORE_OPTIONS = [
   { value: '', label: '全部分数' },
   { value: '85', label: '85 分以上' },
@@ -105,6 +118,8 @@ export function CatalogPage() {
   const region = searchParams.get('region') ?? '';
   const cardType = (searchParams.get('cardType') ?? '') as '' | CardType;
   const excludeKeyCard = searchParams.get('excludeKeyCard') === '1';
+  const party = searchParams.get('party') ?? '';
+  const popularity = searchParams.get('popularity') ?? '';
   const genre = searchParams.get('genre') ?? '';
   const score = searchParams.get('score') ?? '';
   const priceRange = searchParams.get('price') ?? '';
@@ -166,8 +181,10 @@ export function CatalogPage() {
     const minScore = Number(score);
     if (score && Number.isFinite(minScore)) list = list.filter((game) => (game.metacritic?.score ?? -1) >= minScore);
     list = list.filter((game) => matchesPrice(game, priceRange));
+    if (party) list = list.filter((game) => game.party === party);
+    if (popularity) list = list.filter((game) => game.popularity === popularity);
     return sortGames(list, sort);
-  }, [games, qParam, platform, genre, score, priceRange, sort]);
+  }, [games, qParam, platform, genre, score, priceRange, sort, party, popularity]);
 
   const genres = useMemo(() => {
     const counts = new Map<string, number>();
@@ -186,7 +203,8 @@ export function CatalogPage() {
   }, [games, genre]);
 
   const hasFilters = Boolean(
-    qParam || sort !== 'featured' || platform || region || cardType || excludeKeyCard || genre || score || priceRange,
+    qParam || sort !== 'featured' || platform || region || cardType || excludeKeyCard || genre || score || priceRange ||
+    party || popularity,
   );
   const pricedCount = games.filter((game) => game.price?.finalPrice != null).length;
 
@@ -199,7 +217,7 @@ export function CatalogPage() {
           </span>
           <h1>卡带库</h1>
           <p>
-            共收录 {games.length} 款卡带，其中 {pricedCount} 款有已核实报价。支持按地区版本、卡带形态（含钥匙卡屏蔽）与评分筛选。
+            共收录 {games.length} 款卡带，其中 {pricedCount} 款有已核实报价。支持按平台、厂商（第一方/第三方）、热度（热门/普通/小众）、地区版本、卡带形态（含钥匙卡屏蔽）与评分筛选。
           </p>
         </div>
         <div className="catalog-count">
@@ -287,6 +305,36 @@ export function CatalogPage() {
                 type="button"
                 className={cx('filter-pill', cardType === option.value && 'is-active')}
                 onClick={() => updateParam('cardType', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">厂商</span>
+          <div className="filter-pills">
+            {PARTY_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', party === option.value && 'is-active')}
+                onClick={() => updateParam('party', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">热度</span>
+          <div className="filter-pills">
+            {POPULARITY_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', popularity === option.value && 'is-active')}
+                onClick={() => updateParam('popularity', option.value)}
               >
                 {option.label}
               </button>

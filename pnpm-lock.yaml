@@ -243,6 +243,9 @@ importers:
       '@cardradar/shared':
         specifier: workspace:*
         version: link:../shared
+      opencc-js:
+        specifier: ^1.4.2
+        version: 1.4.2
       sharp:
         specifier: ^0.34.5
         version: 0.34.5
@@ -1207,6 +1210,9 @@ packages:
     resolution: {integrity: sha512-y/7KPRPlbPTIQqq+nXYiP3FPcnKP/9jGrMDENgjy72T2S6XhtnSjry0wbQhi7h/CR5BuR5Q4gN7zURnq9BEWIA==}
     engines: {node: '>=18'}
 
+  opencc-js@1.4.2:
+    resolution: {integrity: sha512-EdcspgdROiCCZDM+jZR6Pa670xW+EW2QhctPBQ8gRjg6lrx4IHEl+2s+kt5izk/TkxVRgdWuFgaGkaEdIUfdaw==}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -2101,6 +2107,8 @@ snapshots:
   nanoid@3.3.20: {}
 
   node-releases@2.0.70: {}
+
+  opencc-js@1.4.2: {}
 
   picocolors@1.1.1: {}
 

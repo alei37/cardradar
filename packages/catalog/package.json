@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@cardradar/shared": "workspace:*",
+    "opencc-js": "^1.4.2",
     "sharp": "^0.34.5"
   },
   "devDependencies": {

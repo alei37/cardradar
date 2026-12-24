@@ -7,6 +7,7 @@ import {
   normalizeRegion,
   parseListingVariant,
   type CardType,
+  type CommunityPricePoint,
   type Game,
   type GamePriceSummary,
   type GameWithPrice,
@@ -43,6 +44,8 @@ CREATE TABLE IF NOT EXISTS games (
   platform TEXT NOT NULL DEFAULT 'switch',
   card_type TEXT,
   card_types TEXT,
+  party TEXT,
+  popularity TEXT,
   release_date TEXT,
   developer TEXT,
   publisher TEXT,
@@ -104,6 +107,28 @@ CREATE TABLE IF NOT EXISTS price_observations (
 CREATE INDEX IF NOT EXISTS idx_obs_goods_time ON price_observations (goods_id, observed_at);
 CREATE INDEX IF NOT EXISTS idx_obs_game_time ON price_observations (game_id, observed_at);
 
+CREATE TABLE IF NOT EXISTS community_prices (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  game_id TEXT NOT NULL,
+  day TEXT NOT NULL,
+  title TEXT,
+  region TEXT,
+  edition TEXT,
+  card_type TEXT,
+  price REAL NOT NULL,
+  price_condition TEXT,
+  source_name TEXT,
+  source_url TEXT,
+  post_url TEXT,
+  mirror_url TEXT,
+  post_title TEXT,
+  raw_line TEXT,
+  note TEXT,
+  retrieved_at TEXT,
+  UNIQUE (game_id, day, region, edition, card_type, price, raw_line)
+);
+CREATE INDEX IF NOT EXISTS idx_community_game_day ON community_prices (game_id, day);
+
 CREATE TABLE IF NOT EXISTS daily_best (
   game_id TEXT NOT NULL,
   region_key TEXT NOT NULL DEFAULT '',
@@ -128,6 +153,12 @@ function migrateSchema(db: DB): void {
   }
   if (!tableColumns(db, 'games').has('card_types')) {
     db.exec('ALTER TABLE games ADD COLUMN card_types TEXT');
+  }
+  if (!tableColumns(db, 'games').has('party')) {
+    db.exec('ALTER TABLE games ADD COLUMN party TEXT');
+  }
+  if (!tableColumns(db, 'games').has('popularity')) {
+    db.exec('ALTER TABLE games ADD COLUMN popularity TEXT');
   }
   if (!tableColumns(db, 'listings').has('card_type')) {
     db.exec('ALTER TABLE listings ADD COLUMN card_type TEXT');
@@ -206,6 +237,8 @@ function gameFromRow(row: Record<string, unknown>): Game {
     platform,
     cardType,
     cardTypes: cardTypes.length > 0 ? cardTypes : [cardType],
+    party: row.party === 'first_party' || row.party === 'third_party' ? row.party : undefined,
+    popularity: row.popularity === 'hot' || row.popularity === 'normal' || row.popularity === 'niche' ? row.popularity : undefined,
     releaseDate: row.release_date ? String(row.release_date) : undefined,
     developer: row.developer ? String(row.developer) : undefined,
     publisher: row.publisher ? String(row.publisher) : undefined,
@@ -233,11 +266,12 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
   const now = new Date().toISOString();
   const statement = db.prepare(`
     INSERT INTO games (
-      id, slug, title_zh, title_original, aliases, platform, card_type, card_types, release_date, developer, publisher,
+      id, slug, title_zh, title_original, aliases, platform, card_type, card_types, party, popularity,
+      release_date, developer, publisher,
       genres, description_zh, description_original, description_source, media, trailer_url,
       trailer_title, trailer_source, official_url, metacritic, title_id, nsu_id, featured,
       tracked, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       slug = excluded.slug,
       title_zh = excluded.title_zh,
@@ -246,6 +280,8 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
       platform = excluded.platform,
       card_type = excluded.card_type,
       card_types = excluded.card_types,
+      party = excluded.party,
+      popularity = excluded.popularity,
       release_date = excluded.release_date,
       developer = excluded.developer,
       publisher = excluded.publisher,
@@ -285,6 +321,8 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
         game.platform,
         cardType,
         JSON.stringify(cardTypes),
+        game.party ?? null,
+        game.popularity ?? null,
         game.releaseDate ?? null,
         game.developer ?? null,
         game.publisher ?? null,
@@ -779,6 +817,104 @@ export function getHistory(db: DB, gameId: string, filter?: VariantFilter): Pric
     )
     .all(...params) as { day: string; list_price: number | null; final_price: number | null }[];
   return rows.map((row) => ({ t: row.day, listPrice: row.list_price, finalPrice: row.final_price }));
+}
+
+export function seedCommunityPrices(
+  db: DB,
+  filePath = path.join(DATA_DIR, 'community-price-history.json'),
+): number {
+  if (!fs.existsSync(filePath)) return 0;
+  let rows: Array<Record<string, unknown>>;
+  try {
+    rows = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Array<Record<string, unknown>>;
+  } catch (error) {
+    console.warn(`[community] failed to read ${filePath}: ${(error as Error).message}`);
+    return 0;
+  }
+  if (!Array.isArray(rows) || rows.length === 0) return 0;
+  const gameRows = db.prepare('SELECT id, slug, title_zh FROM games').all() as Array<{
+    id: string;
+    slug: string;
+    title_zh: string;
+  }>;
+  const bySlug = new Map(gameRows.map((row) => [row.slug, row.id]));
+  const byTitle = new Map(gameRows.map((row) => [row.title_zh, row.id]));
+  const insert = db.prepare(`
+    INSERT OR IGNORE INTO community_prices (
+      game_id, day, title, region, edition, card_type, price, price_condition,
+      source_name, source_url, post_url, mirror_url, post_title, raw_line, note, retrieved_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const exists = db.prepare(`
+    SELECT 1 FROM community_prices
+    WHERE game_id = ? AND day = ? AND region IS ? AND edition IS ? AND card_type IS ?
+      AND price = ? AND raw_line IS ?
+    LIMIT 1
+  `);
+  let inserted = 0;
+  db.exec('BEGIN');
+  try {
+    for (const row of rows) {
+      const slug = typeof row.catalogSlug === 'string' ? row.catalogSlug : '';
+      const gameId = bySlug.get(slug) ?? byTitle.get(String(row.title ?? '')) ?? null;
+      if (!gameId) continue;
+      const price = Number(row.price);
+      if (!Number.isFinite(price) || price <= 0) continue;
+      const cardType = normalizeCardType(row.cardType, 'ns1');
+      const day = String(row.date ?? '');
+      const region = row.region != null ? String(row.region) : null;
+      const edition = row.edition != null ? String(row.edition) : null;
+      const rawLine = row.rawLine != null ? String(row.rawLine) : null;
+      if (exists.get(gameId, day, region, edition, cardType, price, rawLine)) continue;
+      const result = insert.run(
+        gameId,
+        day,
+        row.title != null ? String(row.title) : null,
+        region,
+        edition,
+        cardType,
+        price,
+        row.priceCondition != null ? String(row.priceCondition) : null,
+        row.sourceName != null ? String(row.sourceName) : null,
+        row.sourceUrl != null ? String(row.sourceUrl) : null,
+        row.postUrl != null ? String(row.postUrl) : null,
+        row.mirrorUrl != null ? String(row.mirrorUrl) : null,
+        row.postTitle != null ? String(row.postTitle) : null,
+        rawLine,
+        row.note != null ? String(row.note) : null,
+        row.retrievedAt != null ? String(row.retrievedAt) : null,
+      );
+      inserted += Number(result.changes ?? 0);
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return inserted;
+}
+
+export function getCommunityHistory(db: DB, gameId: string, limit = 1200): CommunityPricePoint[] {
+  const rows = db
+    .prepare('SELECT * FROM community_prices WHERE game_id = ? ORDER BY day ASC LIMIT ?')
+    .all(gameId, limit) as Array<Record<string, unknown>>;
+  return rows.map((row) => ({
+    date: String(row.day),
+    title: String(row.title ?? ''),
+    region: row.region ? String(row.region) : undefined,
+    edition: row.edition ? String(row.edition) : undefined,
+    cardType: row.card_type ? normalizeCardType(row.card_type, 'ns1') : undefined,
+    price: Number(row.price),
+    priceCondition: row.price_condition ? String(row.price_condition) : undefined,
+    sourceName: row.source_name ? String(row.source_name) : undefined,
+    sourceUrl: row.source_url ? String(row.source_url) : undefined,
+    postUrl: row.post_url ? String(row.post_url) : undefined,
+    mirrorUrl: row.mirror_url ? String(row.mirror_url) : undefined,
+    postTitle: row.post_title ? String(row.post_title) : undefined,
+    rawLine: row.raw_line ? String(row.raw_line) : undefined,
+    note: row.note ? String(row.note) : undefined,
+    retrievedAt: row.retrieved_at ? String(row.retrieved_at) : undefined,
+  }));
 }
 
 export function getObservations(db: DB, gameId: string, limit = 200): PriceObservation[] {

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import type { GameWithPrice } from '@cardradar/shared';
 import { cardTypeShortLabel } from '@cardradar/shared';
 import { mediaUrl } from '../api';
-import { accentForSlug, cx, genreLabel, yearOf } from '../utils';
+import { accentForSlug, cx, genreLabel, partyShortLabel, popularityLabel, yearOf } from '../utils';
 import { McScore } from './McScore';
 import { PriceSticker } from './PriceSticker';
 
@@ -85,6 +85,8 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
               {cardTypeShortLabel(game.cardType)}
             </span>
           )}
+          {game.party && <span className={cx('party-pill', game.party === 'first_party' && 'is-first')}>{partyShortLabel(game.party)}</span>}
+          {game.popularity && <span className={cx('tier-pill', `is-${game.popularity}`)}>{popularityLabel(game.popularity)}</span>}
           {game.releaseDate && <span>{yearOf(game.releaseDate)}</span>}
           {game.genres?.[0] && <span>{genreLabel(game.genres[0])}</span>}
         </div>

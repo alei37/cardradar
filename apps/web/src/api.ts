@@ -1,6 +1,7 @@
 import type {
   CardType,
   CatalogStats,
+  CommunityPricePoint,
   GameWithPrice,
   ListingOffer,
   PriceObservation,
@@ -40,6 +41,8 @@ export interface GamesResponse {
     genres: string[];
     regions?: string[];
     cardTypes?: CardType[];
+    parties?: string[];
+    popularities?: string[];
   };
 }
 
@@ -47,6 +50,7 @@ export interface GameDetailResponse {
   game: GameWithPrice;
   offers: ListingOffer[];
   history: PricePoint[];
+  communityHistory?: CommunityPricePoint[];
   variants: VariantOption[];
   observations: PriceObservation[];
   stats: CatalogStats;

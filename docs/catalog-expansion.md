@@ -1,6 +1,6 @@
 # 目录扩容（catalog expansion）
 
-`data/catalog.json` 里的 28 款游戏是手工维护的起点。`pnpm catalog:expand` 用公开数据源把目录
+`data/catalog.json` 最初由 28 款手工游戏起步，现已扩到 253 款（含 14 款 Switch 2 独占）。`pnpm catalog:expand` 用公开数据源把目录
 增量扩到几百款，同时**绝不覆盖任何人工修正过的字段**。
 
 ## 数据从哪来
@@ -12,6 +12,7 @@
 | 盒绘 / 评分 | Metacritic finder + detail API | 先用标题搜到 slug，再取 2:3 盒绘与媒体评分 |
 | 中文名 | TitleDB `HK.zh.json` → Nlib `?lang=zh` → `data/catalog-zh.json` | 港服索引优先（官方繁体中文），Nlib 中文接口兜底；人工映射优先级最高，可把繁体改成简体 |
 
+Switch 2 独占条目由 `tools/add-switch2-catalog.mjs` 写入：元数据取自 Nintendo of Europe eShop 搜索接口，盒绘/评分取自 Metacritic。
 TitleDB 本身不提供盒绘（`frontBoxArt` 全为空），所以盒绘以 Metacritic 为主；拿不到盒绘的条目会被跳过并记进
 `data/catalog-expand-failures.json`，而不是塞一个方形图标当封面。
 
@@ -24,8 +25,7 @@ TitleDB 本身不提供盒绘（`frontBoxArt` 全为空），所以盒绘以 Met
 3. Nlib `GET /nx/{titleId}?lang=zh` 返回的中文名；
 4. 都拿不到时回退英文原名。
 
-**注意**：港服索引给的是官方繁体（`超級瑪利歐RPG`）。如果想要简体，改 `data/catalog-zh.json`
-即可，脚本下次合并只补空缺字段，不会覆盖人工标题。英文原名始终保留在 `aliases` 里，站内搜索中英文都能命中。
+**注意**：港服索引给的是官方繁体（`超級瑪利歐RPG`），脚本会用 `opencc-js` 自动转成简体并把「玛利欧」「赛车」等常见差异统一为「马力欧」「卡丁车」；人工修正仍写 `data/catalog-zh.json`。英文原名始终保留在 `aliases` 里，站内搜索中英文都能命中。
 
 ## 运行方式
 
@@ -108,6 +108,15 @@ pnpm catalog:expand -- --limit=20 --refresh
    - 手工往 `data/catalog.json` 追加条目（适合有特殊简介 / 宣传片的重点作品）。
 4. 处理完可以把对应项从 `unmatched-candidates.json` 删掉，或整份重建。
 
+## 人工修正与分级字段
+
+- `data/catalog-overrides.json`：按 title id 写 `titleZh` / `titleOriginal` / `slug` / `cardTypes` / `aliases` 等人工修正，运行
+  `node tools/apply-catalog-overrides.mjs` 可重复应用，不会覆盖其他字段。
+- `party`（`first_party` / `third_party`）按发行商/开发商自动标注（含 Nintendo 即第一方）；
+  `popularity`（`hot` / `normal` / `niche`）按 `packages/catalog/src/popular.ts` 的人工热度榜前 55 / 150 名分段，
+  未上榜的任天堂游戏按热门、其他厂商按普通/小众兜底。卡带库和 API 都支持按这两项筛选。
+- 目录条目默认只写平台对应的单一 `cardTypes`；已确认存在 Switch 2 Edition 的游戏由 overrides 追加 `ns2_full`，钥匙卡追加 `key_card`。
+
 ## 手动标记卡带形态（含已知的 Switch 2 钥匙卡）
 
 `Game` 的 `cardType` 是默认展示形态，`cardTypes` 是「这款游戏实际存在哪些形态」的列表：
@@ -138,7 +147,7 @@ pnpm catalog:expand -- --limit=20 --refresh
 ## 注意
 
 - TitleDB 与 Metacritic 都是第三方公开接口，请控制 `--concurrency` 与 `--limit`，不要高频全量抓取。
-- 图片默认写进 `data/media/` 并随仓库提交。**大批量扩容（几十款以上）必须指定 `--media-dir`**，
+- 图片默认写进 `data/media/`。本次批量扩容把新图写到仓库外目录（如 `/home/ljl/dsh/forfun/cardradar-media`）并单独同步到服务器，避免数百张图进入 Git；**大批量扩容（几十款以上）必须指定 `--media-dir`**，
   把 WebP 输出到仓库外的挂载盘 / 对象存储同步目录（例如 `--media-dir=/mnt/media/cardradar`），
   再同步到服务器或 OSS；页面仍按 `/media/<file>` 访问，只要目录内容一致即可。
   一款游戏约 6 张图、300–500 KB，50 款就是 20 MB 级别，直接进 Git 会让仓库迅速膨胀。

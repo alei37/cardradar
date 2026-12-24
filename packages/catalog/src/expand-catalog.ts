@@ -32,6 +32,7 @@ import {
   type CandidateTitle,
 } from './providers/titledb.js';
 import { POPULAR_TITLES } from './popular.js';
+import { classifyParty, classifyPopularity } from './classify.js';
 
 const ROOT = path.resolve(import.meta.dirname, '../../..');
 const DATA_DIR = path.join(ROOT, 'data');
@@ -49,7 +50,7 @@ const UNMATCHED_PATH = path.join(DATA_DIR, 'unmatched-candidates.json');
 
 /** Titles that are not sellable cartridges, or that we never want in the shelf. */
 const SKIP_PATTERNS =
-  /\b(nintendo switch online|youtube|hulu|twitch|demo|trial version|soundtrack|art ?book|artbook|digital comic|guide ?book|manual|theme|avatar|mii|test|network test|beta)\b/i;
+  /\b(nintendo switch online|youtube|hulu|twitch|demo|trial version|soundtrack|art ?book|artbook|digital comic|guide ?book|manual|theme|avatar|mii|test|network test|beta|labo|media review|pre-launch online tournament|splatfest world premiere|global testfire|digital contents|special trial|friend's pass|kiosk)\b/i;
 
 /** eShop lists every localisation of old ROM re-releases as its own entry. */
 const LANGUAGE_PREFIX = /^\((english|spanish|french|german|italian|japanese|korean|chinese|dutch|portuguese|russian)\b/i;
@@ -322,6 +323,12 @@ async function buildGame(
     platform,
     cardType: defaultCardTypeForPlatform(platform),
     cardTypes: [defaultCardTypeForPlatform(platform)],
+    party: classifyParty(nlib?.publisher ?? candidate.publisher, nlib?.developer),
+    popularity: classifyPopularity(
+      metadata.titleOriginal,
+      nlib?.publisher ?? candidate.publisher,
+      nlib?.developer,
+    ),
     releaseDate: nlib?.releaseDate ?? candidate.releaseDate,
     developer: nlib?.developer ?? undefined,
     publisher: nlib?.publisher ?? candidate.publisher,
@@ -377,6 +384,8 @@ export function mergeCatalog(existing: Game[], incoming: Game[]): { games: Game[
       const merged: Game = { ...current };
       if (!merged.cardType) merged.cardType = game.cardType;
       if (!merged.cardTypes?.length) merged.cardTypes = game.cardTypes;
+      if (!merged.party) merged.party = game.party;
+      if (!merged.popularity) merged.popularity = game.popularity;
       if (!merged.releaseDate) merged.releaseDate = game.releaseDate;
       if (!merged.publisher) merged.publisher = game.publisher;
       if (!merged.developer) merged.developer = game.developer;
@@ -416,9 +425,7 @@ async function main(): Promise<void> {
   const existingIds = new Set(existing.map((game) => game.id.toUpperCase()));
   const existingSlugs = new Set(existing.map((game) => game.slug));
   const manualZh = (await readJson<Record<string, string>>(MANUAL_ZH_PATH)) ?? {};
-  const zhNames = options.titleIds.length > 0
-    ? new Map<string, string>()
-    : await loadTitleDbChineseNames({ cacheFile: TITLEDB_ZH_CACHE, refresh: options.refresh });
+  const zhNames = await loadTitleDbChineseNames({ cacheFile: TITLEDB_ZH_CACHE, refresh: options.refresh });
   if (zhNames.size > 0) console.log(`[expand] 港服中文索引命中 ${zhNames.size} 条可用的中文标题`);
   const state: ExpandState = (await readJson<ExpandState>(STATE_PATH)) ?? { done: {} };
 

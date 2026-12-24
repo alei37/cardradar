@@ -112,3 +112,23 @@ export function sentimentLabel(value?: string): string {
 export function isHttpUrl(value?: string | null): value is string {
   return Boolean(value && /^https?:\/\//i.test(value));
 }
+
+
+export function partyLabel(value?: string): string {
+  if (value === 'first_party') return '任天堂第一方';
+  if (value === 'third_party') return '第三方';
+  return '';
+}
+
+export function partyShortLabel(value?: string): string {
+  if (value === 'first_party') return '第一方';
+  if (value === 'third_party') return '第三方';
+  return '';
+}
+
+export function popularityLabel(value?: string): string {
+  if (value === 'hot') return '热门';
+  if (value === 'normal') return '普通';
+  if (value === 'niche') return '小众';
+  return '';
+}

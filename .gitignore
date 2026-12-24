@@ -12,6 +12,10 @@ data/*
 !data/trailers.json
 !data/unmatched-candidates.json
 !data/catalog-expand-failures.json
+!data/community-price-history.json
+!data/catalog-overrides.json
+!data/research/
+!data/research/**
 !data/media/
 !data/media/**
 logs/

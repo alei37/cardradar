@@ -7,6 +7,7 @@ import { serveStatic } from '@hono/node-server/serve-static';
 import { z } from 'zod';
 import type { CardType } from '@cardradar/shared';
 import {
+  getCommunityHistory,
   getGameWithPrice,
   getHistory,
   getObservations,
@@ -20,6 +21,7 @@ import {
   openDb,
   findGame,
   ROOT,
+  seedCommunityPrices,
   seedFromCatalog,
   type DB,
   type VariantFilter,
@@ -28,6 +30,8 @@ import {
 const db: DB = openDb();
 const seeded = seedFromCatalog(db);
 if (seeded > 0) console.log(`[seed] synced ${seeded} games from data/catalog.json`);
+const communitySeeded = seedCommunityPrices(db);
+if (communitySeeded > 0) console.log(`[seed] imported ${communitySeeded} community price points`);
 
 const app = new Hono();
 const WEB_DIST = path.join(ROOT, 'apps', 'web', 'dist');
@@ -93,6 +97,11 @@ app.get('/api/games', (c) => {
   const region = c.req.query('region')?.trim() ?? '';
   const cardType = parseCardTypeQuery(c.req.query('cardType'));
   const excludeKeyCard = c.req.query('excludeKeyCard') === '1' || c.req.query('excludeKeyCard') === 'true';
+  const partyRaw = c.req.query('party') ?? '';
+  const party = partyRaw === 'first_party' || partyRaw === 'third_party' ? partyRaw : '';
+  const popularityRaw = c.req.query('popularity') ?? '';
+  const popularity =
+    popularityRaw === 'hot' || popularityRaw === 'normal' || popularityRaw === 'niche' ? popularityRaw : '';
   const featured = c.req.query('featured') === '1';
   const minScore = queryNumber(c.req.query('minScore'));
   const maxScore = queryNumber(c.req.query('maxScore'));
@@ -127,6 +136,8 @@ app.get('/api/games', (c) => {
   if (excludeKeyCard) {
     games = games.filter((game) => game.cardType !== 'key_card');
   }
+  if (party) games = games.filter((game) => game.party === party);
+  if (popularity) games = games.filter((game) => game.popularity === popularity);
   if (featured) games = games.filter((game) => game.featured);
   if (minScore != null) games = games.filter((game) => (game.metacritic?.score ?? -1) >= minScore);
   if (maxScore != null) games = games.filter((game) => (game.metacritic?.score ?? 101) <= maxScore);
@@ -145,6 +156,8 @@ app.get('/api/games', (c) => {
       cardTypes: Array.from(
         new Set(allGames.flatMap((game) => [game.cardType, ...(game.price?.cardTypes ?? [])]).filter(Boolean)),
       ),
+      parties: ['first_party', 'third_party'],
+      popularities: ['hot', 'normal', 'niche'],
     },
   });
 });
@@ -163,6 +176,7 @@ app.get('/api/games/:slug', (c) => {
     game: getGameWithPrice(db, game, summary),
     offers: getOffers(db, game.id, 30, filter),
     history: getHistory(db, game.id, filter),
+    communityHistory: getCommunityHistory(db, game.id),
     variants: getVariants(db, game.id),
     observations: getObservations(db, game.id, 40),
     stats: getStats(db),

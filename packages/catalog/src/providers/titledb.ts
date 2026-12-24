@@ -1,3 +1,4 @@
+import { Converter } from 'opencc-js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { readJson, sleep, writeJson } from '../media.js';
@@ -156,6 +157,22 @@ export const DEFAULT_TITLEDB_ZH_URL = 'https://raw.githubusercontent.com/blawar/
 
 const CJK_PATTERN = /[\u3400-\u9fff]/;
 
+/** 港服索引是繁体中文，转成大陆简体；同时把任天堂官方译名里的常见差异统一。 */
+const toSimplified = Converter({ from: 'hk', to: 'cn' });
+const ZH_TERM_REPLACEMENTS: Array<[RegExp, string]> = [
+  [/玛利欧/g, '马力欧'],
+  [/玛利奥/g, '马力欧'],
+  [/马力欧赛车/g, '马力欧卡丁车'],
+  [/创作家/g, '创作家'],
+  [/萨尔达/g, '塞尔达'],
+];
+
+export function localizeZhTitle(name: string): string {
+  let result = toSimplified(name);
+  for (const [pattern, replacement] of ZH_TERM_REPLACEMENTS) result = result.replace(pattern, replacement);
+  return result;
+}
+
 /**
  * 港服索引里混着多种命名：`超級瑪利歐RPG`、`Super Mario Maker 2（超級瑪利歐創作家 2）`、
  * `《瑪利歐 + 瘋狂兔子 王國之戰》- 英中版`。这里只保留真正的中文标题。
@@ -177,7 +194,7 @@ export function normalizeZhTitle(raw: string | null | undefined): string | null 
   if (!name || !CJK_PATTERN.test(name)) return null;
   const cjkCount = (name.match(/[\u3400-\u9fff]/g) ?? []).length;
   if (cjkCount / name.length < 0.3) return null;
-  return name;
+  return localizeZhTitle(name);
 }
 
 export async function loadTitleDbChineseNames(options: {

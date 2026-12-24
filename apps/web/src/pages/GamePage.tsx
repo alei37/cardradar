@@ -28,6 +28,7 @@ import { cardTypeLabel, cardTypeShortLabel, defaultCardTypeForPlatform, discount
 import { fetchGame, fetchGames, mediaUrl } from '../api';
 import type { GameDetailResponse, GamesResponse } from '../api';
 import { CartridgeStage } from '../components/CartridgeStage';
+import { CommunityHistory } from '../components/CommunityHistory';
 import { GameCard } from '../components/GameCard';
 import { McScore } from '../components/McScore';
 import { PriceChart } from '../components/PriceChart';
@@ -38,6 +39,8 @@ import {
   formatDate,
   genreLabel,
   isHttpUrl,
+  partyLabel,
+  popularityLabel,
   pddSearchUrl,
   relativeTime,
   sentimentLabel,
@@ -242,6 +245,16 @@ export function GamePage() {
               {activeCardType === 'key_card' && <KeyRound size={13} />}
               {cardTypeLabel(activeCardType)}
             </span>
+            {game.party && (
+              <span className={cx('party-pill party-pill-large', game.party === 'first_party' && 'is-first')}>
+                {partyLabel(game.party)}
+              </span>
+            )}
+            {game.popularity && (
+              <span className={cx('tier-pill tier-pill-large', `is-${game.popularity}`)}>
+                {popularityLabel(game.popularity)}
+              </span>
+            )}
             {hasPrice && (
               <span className="verified-pill">
                 <ShieldCheck size={14} /> 百亿补贴已核实
@@ -424,6 +437,10 @@ export function GamePage() {
           </span>
         </div>
       </section>
+
+      {data.communityHistory && data.communityHistory.length > 0 && (
+        <CommunityHistory points={data.communityHistory} />
+      )}
 
       <section className="detail-section">
         <div className="section-heading">

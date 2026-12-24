@@ -3,6 +3,10 @@ export type PriceSource = 'search' | 'detail' | 'activity';
 export type CardType = 'ns1' | 'ns2_full' | 'ns2_hybrid' | 'key_card';
 export type RegionCode = 'HK' | 'JP' | 'US' | 'EU' | 'CN' | 'UNKNOWN';
 export type EditionType = 'standard' | 'complete_dlc' | 'collector';
+/** 厂商分级：任天堂第一方 / 第三方。 */
+export type PublisherParty = 'first_party' | 'third_party';
+/** 热度分级：热门 / 普通 / 小众。 */
+export type PopularityTier = 'hot' | 'normal' | 'niche';
 
 export interface MetacriticInfo {
   score: number | null;
@@ -32,6 +36,10 @@ export interface Game {
   cardType?: CardType;
   /** 该游戏实际存在的卡带形态（如只有 NS1 黑卡，或同时有 NS2 红卡 / 双兼容 / 钥匙卡）。 */
   cardTypes?: CardType[];
+  /** 厂商分级 */
+  party?: PublisherParty;
+  /** 热度分级 */
+  popularity?: PopularityTier;
   releaseDate?: string;
   developer?: string;
   publisher?: string;
@@ -138,4 +146,24 @@ export interface CatalogStats {
   listings: number;
   observations: number;
   lastObservedAt: string | null;
+}
+
+
+/** 社区整理的历史好价记录（如小黑盒日更帖），与官方核实报价分开存储与展示。 */
+export interface CommunityPricePoint {
+  date: string;
+  title: string;
+  region?: string;
+  edition?: string;
+  cardType?: CardType;
+  price: number;
+  priceCondition?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+  postUrl?: string;
+  mirrorUrl?: string;
+  postTitle?: string;
+  rawLine?: string;
+  note?: string;
+  retrievedAt?: string;
 }

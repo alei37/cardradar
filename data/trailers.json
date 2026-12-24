@@ -184,5 +184,1349 @@
     "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%203D%E4%B8%96%E7%95%8C%20%EF%BC%8B%20%E7%8B%82%E6%80%92%E4%B8%96%E7%95%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
     "title": "超级马力欧 3D世界 ＋ 狂怒世界 官方宣传片",
     "channel": "哔哩哔哩"
+  },
+  "metroid-prime-4-beyond": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AF%86%E7%89%B9%E7%BD%97%E5%BE%B7%20%E7%A9%B6%E6%9E%814%20%E7%A9%BF%E8%B6%8A%E6%9C%AA%E7%9F%A5%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "密特罗德 究极4 穿越未知 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "donkey-kong-country-returns-hd": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%92%9A%E5%A5%87%E5%88%9A%20%E5%BD%92%E6%9D%A5%20HD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "咚奇刚 归来 HD 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest-iii-hd-2d-remake": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%993%20HD-2D%E9%87%8D%E5%88%B6%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙3 HD-2D重制版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "nintendo-world-championships-nes-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Nintendo%20World%20Championships%3A%20NES%20Edition%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Nintendo World Championships: NES Edition 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "luigis-mansion-2-hd": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B7%AF%E6%98%93%E5%90%89%E6%B4%8B%E6%A5%BC%EF%BC%92%20HD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "路易吉洋楼２ HD 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "paper-mario-the-thousand-year-door": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%BA%B8%E7%89%87%E9%A9%AC%E5%8A%9B%E6%AC%A7RPG%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "纸片马力欧RPG 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "endless-ocean-luminous": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%B0%B8%E6%81%92%E8%94%9A%E8%93%9D%20%E6%B5%81%E5%85%89%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "永恒蔚蓝 流光 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "princess-peach-showtime": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%A2%A7%E5%A7%AC%E5%85%AC%E4%B8%BB%20%E8%A1%A8%E6%BC%94%E6%97%B6%E5%88%BB%EF%BC%81%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "碧姬公主 表演时刻！ 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest-monsters-the-dark-prince": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%99%20%E6%80%AA%E7%89%A9%E4%BB%99%E5%A2%833%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙 怪物仙境3 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-rpg": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7RPG%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧RPG 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "warioware-move-it": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E8%88%9E%E5%8A%A8%20%E7%93%A6%E5%88%A9%E6%AC%A7%E5%88%B6%E9%80%A0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级舞动 瓦利欧制造 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "detective-pikachu-returns": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%90%8D%E4%BE%A6%E6%8E%A2%E7%9A%AE%E5%8D%A1%E4%B8%98%20%E9%97%AA%E7%94%B5%E5%9B%9E%E5%BD%92%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "名侦探皮卡丘 闪电回归 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "everybody-1-2-switch": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Everybody%201-2-Switch!%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Everybody 1-2-Switch! 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "bayonetta-origins-cereza-and-the-lost-demon": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%93%93%E4%BC%98%E5%A6%AE%E5%A1%94%20%E8%B5%B7%E6%BA%90%EF%B8%B0%E7%91%9F%E8%95%BE%E8%8E%8E%E4%B8%8E%E8%BF%B7%E5%A4%B1%E7%9A%84%E6%81%B6%E9%AD%94%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "蓓优妮塔 起源︰瑟蕾莎与迷失的恶魔 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "metroid-prime-remastered": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AF%86%E7%89%B9%E7%BD%97%E5%BE%B7%20%E7%A9%B6%E6%9E%81%20%E5%A4%8D%E5%88%BB%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "密特罗德 究极 复刻版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "tactics-ogre-reborn": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Tactics%20Ogre%3A%20Reborn%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Tactics Ogre: Reborn 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-rabbids-sparks-of-hope": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=MARIO%20%2B%20RABBIDS%20SPARKS%20OF%20HOPE%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "MARIO + RABBIDS SPARKS OF HOPE 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "live-a-live": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=LIVE%20A%20LIVE%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "LIVE A LIVE 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "fire-emblem-warriors-three-hopes": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%81%AB%E7%84%B0%E7%BA%B9%E7%AB%A0%E6%97%A0%E5%8F%8C%20%E9%A3%8E%E8%8A%B1%E9%9B%AA%E6%9C%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "火焰纹章无双 风花雪月 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-strikers-battle-league": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%BF%80%E6%88%98%E5%89%8D%E9%94%8B%20%E6%88%98%E6%96%97%E8%81%94%E8%B5%9B%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧激战前锋 战斗联赛 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "advance-wars-1-2-re-boot-camp": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Advance%20Wars%201%2B2%3A%20Re-Boot%20Camp%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Advance Wars 1+2: Re-Boot Camp 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "triangle-strategy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=TRIANGLE%20STRATEGY%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "TRIANGLE STRATEGY 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "big-brain-academy-brain-vs-brain": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%81%B5%E6%B4%BB%E8%84%91%E5%AD%A6%E6%A0%A1%20%E4%B8%80%E8%B5%B7%E4%BC%B8%E5%B1%95%E5%A4%A7%E8%84%91%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "灵活脑学校 一起伸展大脑 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-brilliant-diamond": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E6%99%B6%E7%81%BF%E9%92%BB%E7%9F%B3%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 晶灿钻石 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-shining-pearl": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E6%98%8E%E4%BA%AE%E7%8F%8D%E7%8F%A0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 明亮珍珠 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "warioware-get-it-together": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%88%86%E4%BA%AB%E5%90%8C%E4%B9%90%EF%BC%81%E7%93%A6%E5%88%A9%E6%AC%A7%E5%88%B6%E9%80%A0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "分享同乐！瓦利欧制造 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-legend-of-zelda-skyward-sword-hd": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E5%BE%A1%E5%A4%A9%E4%B9%8B%E5%89%91%20HD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达传说 御天之剑 HD 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "monster-hunter-stories-2-wings-of-ruin": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Monster%20Hunter%20Stories%202%3A%20Wings%20of%20Ruin%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Monster Hunter Stories 2: Wings of Ruin 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-golf-super-rush": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E9%AB%98%E5%B0%94%E5%A4%AB%20%E8%B6%85%E7%BA%A7%E5%86%B2%E5%86%B2%E5%86%B2%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧高尔夫 超级冲冲冲 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "miitopia": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%BF%B7%E6%89%98%E9%82%A6%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "迷托邦 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "bravely-default-ii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=BRAVELY%20DEFAULT%20II%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "BRAVELY DEFAULT II 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hyrule-warriors-age-of-calamity": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=ZELDA%E6%97%A0%E5%8F%8C%20%E7%81%BE%E5%8E%84%E5%90%AF%E7%A4%BA%E5%BD%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "ZELDA无双 灾厄启示录 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pikmin-3-deluxe": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%9A%AE%E5%85%8B%E6%95%8F%EF%BC%93%20%E8%B1%AA%E5%8D%8E%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "皮克敏３ 豪华版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-kart-live-home-circuit": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%8D%A1%E4%B8%81%E8%BD%A6%E5%AE%9E%E5%86%B5%EF%BC%9A%E5%AE%B6%E5%BA%AD%E8%B5%9B%E8%BD%A6%E5%9C%BA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧卡丁车实况：家庭赛车场 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-bros-35": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Super%20Mario%20Bros.%2035%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Super Mario Bros. 35 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-3d-all-stars": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%203D%20%E6%94%B6%E8%97%8F%E8%BE%91%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧 3D 收藏辑 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "paper-mario-the-origami-king": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%BA%B8%E7%89%87%E9%A9%AC%E5%8A%9B%E6%AC%A7%EF%BC%9A%E6%8A%98%E7%BA%B8%E5%9B%BD%E7%8E%8B%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "纸片马力欧：折纸国王 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "clubhouse-games-51-worldwide-classics": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E4%B8%96%E7%95%8C%E6%B8%B8%E6%88%8F%E5%A4%A7%E5%85%A851%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "世界游戏大全51 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-mystery-dungeon-rescue-team-dx": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E4%B8%8D%E6%80%9D%E8%AE%AE%E3%81%AE%E3%83%80%E3%83%B3%E3%82%B8%E3%83%A7%E3%83%B3%20%E6%95%91%E5%8A%A9%E9%98%9FDX%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "ポケモン不思议のダンジョン 救助队DX 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "tokyo-mirage-sessions-fe-encore": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%B9%BB%E5%BD%B1%E5%BC%82%E9%97%BB%E5%BD%95%E2%99%AFFE%20Encore%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "幻影异闻录♯FE Encore 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-shield": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E7%9B%BE%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 盾 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-sword": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E5%89%91%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 剑 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy-viii-remastered": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20VIII%20Remastered%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY VIII Remastered 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "astral-chain": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%BC%82%E7%95%8C%E9%94%81%E9%93%BE%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "异界锁链 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-maker-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%88%9B%E4%BD%9C%E5%AE%B6%202%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧创作家 2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy-x-x-2-hd-remaster": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20X%2FX-2%20HD%20Remaster%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY X/X-2 HD Remaster 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "yoshis-crafted-world": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%80%80%E8%A5%BF%E7%9A%84%E6%89%8B%E5%B7%A5%E4%B8%96%E7%95%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "耀西的手工世界 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy-vii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20VII%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY VII 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy-ix": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20IX%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY IX 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "monster-hunter-generations-ultimate": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%80%AA%E7%89%A9%E7%8C%8E%E4%BA%BAGU%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "怪物猎人GU 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "octopath-traveler": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Octopath%20Traveler%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Octopath Traveler 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-tennis-aces": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Mario%20Tennis%20Aces%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Mario Tennis Aces 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "sushi-striker-the-way-of-sushido": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%8B%B1%E6%96%87%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "英文版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hyrule-warriors-definitive-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Hyrule%20Warriors%3A%20Definitive%20Edition%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Hyrule Warriors: Definitive Edition 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "donkey-kong-country-tropical-freeze": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%8B%B1%E6%97%A5%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "英日版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "kirby-star-allies": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%98%9F%E4%B9%8B%E5%8D%A1%E6%AF%94%20%E6%96%B0%E6%98%9F%E5%90%8C%E7%9B%9F%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "星之卡比 新星同盟 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "xenoblade-chronicles-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%BC%82%E5%BA%A6%E7%A5%9E%E5%89%912%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "异度神剑2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokken-tournament-dx": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Pokk%C3%A9n%20Tournament%20DX%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Pokkén Tournament DX 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-rabbids-kingdom-battle": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Mario%20%2B%20Rabbids%20Kingdom%20Battle%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Mario + Rabbids Kingdom Battle 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "splatoon-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Splatoon%202%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Splatoon 2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "little-nightmares-iii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Little%20Nightmares%20III%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Little Nightmares III 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hades-ii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Hades%20II%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Hades II 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hollow-knight-silksong": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Hollow%20Knight%3A%20Silksong%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Hollow Knight: Silksong 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "deltarune": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=DELTARUNE%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "DELTARUNE 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-luigi-brothership": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%EF%BC%86%E8%B7%AF%E6%98%93%E5%90%89RPG%20%E5%85%84%E5%BC%9F%E9%BD%90%E8%88%AA%EF%BC%81%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧＆路易吉RPG 兄弟齐航！ 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ea-sports-fc-25": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=EA%20SPORTS%20FC%2025%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "EA SPORTS FC 25 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "nba-2k25": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=NBA%202K25%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "NBA 2K25 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "doom-doom-ii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=DOOM%20%2B%20DOOM%20II%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "DOOM + DOOM II 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "shin-megami-tensei-v-vengeance": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Shin%20Megami%20Tensei%20V%3A%20Vengeance%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Shin Megami Tensei V: Vengeance 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "balatro": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Balatro%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Balatro 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "sonic-superstars": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=SONIC%20SUPERSTARS%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "SONIC SUPERSTARS 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mortal-kombat-1": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Mortal%20Kombat%201%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Mortal Kombat 1 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "vampire-survivors": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Vampire%20Survivors%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Vampire Survivors 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "moving-out-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Moving%20Out%202%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Moving Out 2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "persona-3-portable": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Persona%203%20Portable%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Persona 3 Portable 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "persona-4-golden": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Persona%204%20Golden%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Persona 4 Golden 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "soccer-story": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Soccer%20Story%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Soccer Story 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "it-takes-two": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=It%20Takes%20Two%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "It Takes Two 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "nier-automata-the-end-of-yorha-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=NieR%3AAutomata%20The%20End%20of%20YoRHa%20Edition%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "NieR:Automata The End of YoRHa Edition 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "two-point-campus": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Two%20Point%20Campus%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Two Point Campus 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "cult-of-the-lamb": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Cult%20of%20the%20Lamb%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Cult of the Lamb 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "sonic-origins": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%B4%A2%E5%B0%BC%E5%85%8B%20%E8%B5%B7%E6%BA%90%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "索尼克 起源 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "shin-megami-tensei-v": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Shin%20Megami%20Tensei%20V%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Shin Megami Tensei V 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "overcooked-all-you-can-eat": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Overcooked!%20All%20You%20Can%20Eat%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Overcooked! All You Can Eat 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "little-nightmares-ii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Little%20Nightmares%20II%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Little Nightmares II 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-witcher-3-wild-hunt": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%B7%AB%E5%B8%88%203%EF%BC%9A%E7%8B%82%E7%8C%8E%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "巫师 3：狂猎 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "doom-eternal": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=DOOM%20Eternal%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "DOOM Eternal 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ori-and-the-will-of-the-wisps": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Ori%20and%20the%20Will%20of%20the%20Wisps%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Ori and the Will of the Wisps 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "catherine-full-body": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%87%AF%E7%91%9F%E7%90%B3%20%E6%B5%93%E9%83%81%E5%8F%A3%E6%84%9F%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "凯瑟琳 浓郁口感 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "minecraft-dungeons": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Minecraft%20Dungeons%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Minecraft Dungeons 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "one-piece-pirate-warriors-4": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=ONE%20PIECE%3A%20PIRATE%20WARRIORS%204%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "ONE PIECE: PIRATE WARRIORS 4 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "two-point-hospital": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Two%20Point%20Hospital%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Two Point Hospital 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-sonic-at-the-olympic-games-tokyo-2020": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Mario%20%26%20Sonic%20at%20the%20Olympic%20Games%20Tokyo%202020%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Mario & Sonic at the Olympic Games Tokyo 2020 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "blasphemous": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Blasphemous%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Blasphemous 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "spyro-reignited-trilogy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Spyro%20Reignited%20Trilogy%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Spyro Reignited Trilogy 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "terraria": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Terraria%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Terraria 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "crash-team-racing-nitro-fueled": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Crash%20Team%20Racing%20Nitro-Fueled%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Crash Team Racing Nitro-Fueled 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "slay-the-spire": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Slay%20the%20Spire%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Slay the Spire 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "resident-evil-4": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=resident%20evil%204%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "resident evil 4 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "team-sonic-racing": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Team%20Sonic%20Racing%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Team Sonic Racing 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mortal-kombat-11": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%9C%9F%E4%BA%BA%E5%BF%AB%E6%89%9311%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "真人快打11 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "cuphead": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Cuphead%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Cuphead 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "katana-zero": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Katana%20ZERO%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Katana ZERO 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "unravel-two": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Unravel%20Two%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Unravel Two 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dark-souls-remastered": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=DARK%20SOULS%3A%20REMASTERED%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "DARK SOULS: REMASTERED 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-ball-fighterz": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=DRAGON%20BALL%20FighterZ%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "DRAGON BALL FighterZ 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "undertale": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Undertale%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Undertale 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "into-the-breach": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Into%20the%20Breach%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Into the Breach 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dead-cells": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Dead%20Cells%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Dead Cells 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "overcooked-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Overcooked!%202%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Overcooked! 2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "crash-bandicoot-n-sane-trilogy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Crash%20Bandicoot%20N.%20Sane%20Trilogy%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Crash Bandicoot N. Sane Trilogy 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "wolfenstein-ii-the-new-colossus": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Wolfenstein%20II%3A%20The%20New%20Colossus%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Wolfenstein II: The New Colossus 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "minecraft": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Minecraft%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Minecraft 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "street-fighter-30th-anniversary-collection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Street%20Fighter%2030th%20Anniversary%20Collection%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Street Fighter 30th Anniversary Collection 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "celeste": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Celeste%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Celeste 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "human-fall-flat": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Human%3A%20Fall%20Flat%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Human: Fall Flat 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "resident-evil-revelations": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Resident%20Evil%20Revelations%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Resident Evil Revelations 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "sonic-mania": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Sonic%20Mania%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Sonic Mania 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "monst": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Monst%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Monst 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "octopath-traveler-0": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=OCTOPATH%20TRAVELER%200%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "OCTOPATH TRAVELER 0 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-hundred-line-last-defense-academy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=The%20Hundred%20Line%20-Last%20Defense%20Academy-%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "The Hundred Line -Last Defense Academy- 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "fitness-boxing-3-your-personal-trainer": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%9C%89%E6%B0%A7%E6%8B%B3%E5%87%BB3%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "有氧拳击3 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "romancing-saga-2-revenge-of-the-seven": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Romancing%20SaGa%202%3A%20Revenge%20of%20the%20Seven%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Romancing SaGa 2: Revenge of the Seven 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ace-attorney-investigations-collection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%80%86%E8%BD%AC%E6%A3%80%E5%AF%9F%E5%AE%981%262%20%E5%BE%A1%E5%89%91%E7%B2%BE%E9%80%89%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "逆转检察官1&2 御剑精选集 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "emio-the-smiling-man-famicom-detective-club": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Famicom%E4%BE%A6%E6%8E%A2%E4%BF%B1%E4%B9%90%E9%83%A8%20%E7%AC%91%E8%84%B8%E7%94%B7%EF%BC%A5%EF%BC%AD%EF%BC%A9%EF%BC%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Famicom侦探俱乐部 笑脸男ＥＭＩＯ 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "monster-hunter-stories": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Monster%20Hunter%20Stories%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Monster Hunter Stories 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "another-code-recollection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Another%20Code%20%E5%9B%9E%E5%BF%86%E5%BD%95%EF%BC%9A%E4%B8%A4%E7%A7%8D%E8%AE%B0%E5%BF%86%EF%BC%8F%E8%AE%B0%E5%BF%86%E4%B9%8B%E9%97%A8%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Another Code 回忆录：两种记忆／记忆之门 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "outer-wilds": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Outer%20Wilds%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Outer Wilds 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dave-the-diver": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=DAVE%20THE%20DIVER%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "DAVE THE DIVER 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "samba-de-amigo-party-central": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Samba%20de%20Amigo%3A%20Party%20Central%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Samba de Amigo: Party Central 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "sea-of-stars": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Sea%20of%20Stars%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Sea of Stars 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ghost-trick-phantom-detective": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Ghost%20Trick%3A%20Phantom%20Detective%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Ghost Trick: Phantom Detective 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "story-of-seasons-a-wonderful-life": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=STORY%20OF%20SEASONS%3A%20A%20Wonderful%20Life%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "STORY OF SEASONS: A Wonderful Life 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy-v": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20V%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY V 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "final-fantasy-vi": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=FINAL%20FANTASY%20VI%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "FINAL FANTASY VI 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "atelier-ryza-3-alchemist-of-the-end-the-secret-key": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Atelier%20Ryza%203%3A%20Alchemist%20of%20the%20End%20%26%20the%20Secret%20Key%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Atelier Ryza 3: Alchemist of the End & the Secret Key 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "chained-echoes": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Chained%20Echoes%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Chained Echoes 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "harvestella": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=HARVESTELLA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "HARVESTELLA 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "taiko-no-tatsujin-rhythm-festival": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A4%AA%E9%BC%93%E8%BE%BE%E4%BA%BA%20%E9%9B%B7%E9%9F%B3%E7%A5%AD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "太鼓达人 雷音祭 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-strikers-battle-league-first-kick": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%BF%80%E6%88%98%E5%89%8D%E9%94%8B%20%E6%88%98%E6%96%97%E8%81%94%E8%B5%9B%20%E7%81%AB%E5%8A%9B%E5%BC%80%E7%90%83%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧激战前锋 战斗联赛 火力开球 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "rune-factory-5": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Rune%20Factory%205%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Rune Factory 5 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "danganronpa-2-goodbye-despair-anniversary-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Danganronpa%202%3A%20Goodbye%20Despair%20Anniversary%20Edition%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Danganronpa 2: Goodbye Despair Anniversary Edition 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-monkey-ball-banana-mania": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Super%20Monkey%20Ball%20Banana%20Mania%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Super Monkey Ball Banana Mania 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-great-ace-attorney-chronicles": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=The%20Great%20Ace%20Attorney%20Chronicles%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "The Great Ace Attorney Chronicles 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ys-ix-monstrum-nox": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Ys%20IX%3A%20Monstrum%20Nox%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Ys IX: Monstrum Nox 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "doki-doki-literature-club-plus": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Doki%20Doki%20Literature%20Club%20Plus!%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Doki Doki Literature Club Plus! 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "legend-of-mana": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Legend%20of%20Mana%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Legend of Mana 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-legend-of-heroes-trails-of-cold-steel-iv": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=The%20Legend%20of%20Heroes%3A%20Trails%20of%20Cold%20Steel%20IV%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "The Legend of Heroes: Trails of Cold Steel IV 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "animal-crossing-new-horizons-island-transfer-tool": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%9B%86%E5%90%88%E5%95%A6%EF%BC%81%E5%8A%A8%E7%89%A9%E6%A3%AE%E5%8F%8B%E4%BC%9A%E5%85%A8%E5%B2%9B%E8%BD%AC%E7%A7%BB%E6%9C%8D%E5%8A%A1%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "集合啦！动物森友会全岛转移服务 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "crosscode": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=CrossCode%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "CrossCode 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-legend-of-heroes-trails-of-cold-steel-iii": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=The%20Legend%20of%20Heroes%3A%20Trails%20of%20Cold%20Steel%20III%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "The Legend of Heroes: Trails of Cold Steel III 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hatsune-miku-project-diva-mega-mix": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Hatsune%20Miku%3A%20Project%20DIVA%20Mega%20Mix%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Hatsune Miku: Project DIVA Mega Mix 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "trials-of-mana": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%8B%B1%E6%96%87%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "英文版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mega-man-zero-zx-legacy-collection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Mega%20Man%20Zero%2FZX%20Legacy%20Collection%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Mega Man Zero/ZX Legacy Collection 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "return-of-the-obra-dinn": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Return%20of%20the%20Obra%20Dinn%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Return of the Obra Dinn 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%99%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ori-and-the-blind-forest-definitive-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Ori%20and%20the%20Blind%20Forest%3A%20Definitive%20Edition%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Ori and the Blind Forest: Definitive Edition 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ai-the-somnium-files": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=AI%3A%20THE%20SOMNIUM%20FILES%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "AI: THE SOMNIUM FILES 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "bloodstained-ritual-of-the-night": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Bloodstained%3A%20Ritual%20of%20the%20Night%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Bloodstained: Ritual of the Night 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "resident-evil": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Resident%20Evil%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Resident Evil 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "castlevania-anniversary-collection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Castlevania%20Anniversary%20Collection%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Castlevania Anniversary Collection 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "phoenix-wright-ace-attorney-trilogy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%80%86%E8%BD%AC%E8%A3%81%E5%88%A4123%E6%88%90%E6%AD%A5%E5%A0%82%E7%B2%BE%E9%80%89%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "逆转裁判123成步堂精选集 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "fitness-boxing": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Fitness%20Boxing%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Fitness Boxing 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "monster-boy-and-the-cursed-kingdom": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Monster%20Boy%20and%20the%20Cursed%20Kingdom%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Monster Boy and the Cursed Kingdom 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-party": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%B4%BE%E5%AF%B9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧派对 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mega-man-11": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Mega%20Man%2011%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Mega Man 11 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "xenoblade-chronicles-2-torna-the-golden-country": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Xenoblade%20Chronicles%202%3A%20Torna%20~%20The%20Golden%20Country%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Xenoblade Chronicles 2: Torna ~ The Golden Country 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "ys-viii-lacrimosa-of-dana": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Ys%20VIII%3A%20Lacrimosa%20of%20DANA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Ys VIII: Lacrimosa of DANA 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "bayonetta": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%93%93%E4%BC%98%E5%A6%AE%E5%A1%94%20%E9%AD%94%E5%85%B5%E6%83%8A%E5%A4%A9%E5%BD%95%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "蓓优妮塔 魔兵惊天录 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "resident-evil-revelations-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Resident%20Evil%20Revelations%202%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Resident Evil Revelations 2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "snipperclips-plus-cut-it-out-together": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E4%BD%A0%E8%A3%81%E6%88%91%E5%89%AA%EF%BC%81%E6%96%AF%E5%B0%BC%E5%B8%95Plus%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "你裁我剪！斯尼帕Plus 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "fire-emblem-warriors": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Fire%20Emblem%20Warriors%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Fire Emblem Warriors 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest-monsters-the-withered-world": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%99%E6%80%AA%E7%89%A9%E4%BB%99%E5%A2%834%20%E6%9E%AF%E6%9C%A8%E5%9B%BD%E7%9A%84%E7%A2%A7%E5%AE%89%E5%8D%A1%E4%B8%8E%E8%8A%99%E8%90%9D%E6%8B%89%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙怪物仙境4 枯木国的碧安卡与芙萝拉 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "trails-in-the-sky-the-2nd": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%A9%BA%E4%B9%8B%E8%BD%A8%E8%BF%B9%20the%202nd%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "空之轨迹 the 2nd 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "rhythm-heaven-groove": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%8A%82%E5%A5%8F%E5%A4%A9%E5%9B%BD%20%E5%A5%87%E8%BF%B9%E4%B9%8B%E6%98%9F%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "节奏天国 奇迹之星 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "tomodachi-life-living-the-dream": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=Tomodachi%20Life%20%E6%9C%8B%E5%8F%8B%E6%94%B6%E9%9B%86%20%E6%A2%A6%E6%83%B3%E7%94%9F%E6%B4%BB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "Tomodachi Life 朋友收集 梦想生活 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest-vii-reimagined": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%997%20%E9%87%8D%E5%88%B6%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙7 重制版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-bomberman-collection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E7%82%B8%E5%BC%B9%E4%BA%BA%E5%90%88%E9%9B%86%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级炸弹人合集 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-legends-z-a": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%E4%BC%A0%E8%AF%B4%20Z-A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦传说 Z-A 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-galaxy": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E9%93%B6%E6%B2%B3%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧银河 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-galaxy-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E9%93%B6%E6%B2%B3%20%EF%BC%92%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧银河 ２ 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "trails-in-the-sky-the-1st": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%A9%BA%E4%B9%8B%E8%BD%A8%E8%BF%B9%20the%201st%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "空之轨迹 the 1st 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "xenoblade-chronicles-x-definitive-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%BC%82%E5%BA%A6%E7%A5%9E%E5%89%91X%20%E7%BB%88%E6%9E%81%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "异度神剑X 终极版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "hello-kitty-island-adventure": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%87%AF%E8%92%82%E7%8C%AB%E5%B2%9B%E5%B1%BF%E5%86%92%E9%99%A9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "凯蒂猫岛屿冒险 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-monkey-ball-banana-rumble": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E7%8C%B4%E5%AD%90%E7%90%83%20%E9%A6%99%E8%95%89%E5%A4%A7%E4%B9%B1%E6%96%97%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级猴子球 香蕉大乱斗 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "crayon-shin-chan-shiro-and-the-coal-town": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%9C%A1%E7%AC%94%E5%B0%8F%E6%96%B0%20%E7%85%A4%E7%82%AD%E9%95%87%E7%9A%84%E5%B0%8F%E7%99%BD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "蜡笔小新 煤炭镇的小白 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "kirbys-return-to-dream-land-deluxe": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%98%9F%E4%B9%8B%E5%8D%A1%E6%AF%94%20Wii%20%E8%B1%AA%E5%8D%8E%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "星之卡比 Wii 豪华版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "sonic-frontiers": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%B4%A2%E5%B0%BC%E5%85%8B%20%E6%9C%AA%E7%9F%A5%E8%BE%B9%E5%A2%83%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "索尼克 未知边境 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "13-sentinels-aegis-rim": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8D%81%E4%B8%89%E6%9C%BA%E5%85%B5%E9%98%B2%E5%8D%AB%E5%9C%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "十三机兵防卫圈 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-robot-wars-30": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E6%88%9830%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级机器人大战30 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "eastward": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A3%8E%E6%9D%A5%E4%B9%8B%E5%9B%BD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "风来之国 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "new-pokemon-snap": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=New%20%E5%AE%9D%E5%8F%AF%E6%A2%A6%E9%9A%8F%E4%B9%90%E6%8B%8D%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "New 宝可梦随乐拍 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "xenoblade-chronicles-definitive-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%BC%82%E5%BA%A6%E7%A5%9E%E5%89%91%20%E7%BB%88%E6%9E%81%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "异度神剑 终极版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest-builders-2": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%99%20%E5%BB%BA%E9%80%A0%E8%80%852%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙 建造者2 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "new-super-mario-bros-u-deluxe": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=New%20%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%85%84%E5%BC%9FU%20%E8%B1%AA%E5%8D%8E%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "New 超级马力欧兄弟U 豪华版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "magical-girl-witch-trials": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%AD%94%E6%B3%95%E5%B0%91%E5%A5%B3%E7%9A%84%E9%AD%94%E5%A5%B3%E5%AE%A1%E5%88%A4%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "魔法少女的魔女审判 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "even-if-tempest": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=even%20if%20TEMPEST%20%E9%BB%84%E6%98%8F%E4%B8%AD%E9%AD%94%E5%A5%B3%E5%A6%82%E6%98%AF%E8%AF%B4%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "even if TEMPEST 黄昏中魔女如是说 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "etrange-overlord": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%BC%82%E7%95%8C%E9%AD%94%E5%A7%AC%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "异界魔姬 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-quest-i-ii-hd-2d-remake": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%991%2B2%20HD-2D%E9%87%8D%E5%88%B6%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙1+2 HD-2D重制版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "mario-kart-world": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%8D%A1%E4%B8%81%E8%BD%A6%20%E4%B8%96%E7%95%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧卡丁车 世界 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "donkey-kong-bananza": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%92%9A%E5%A5%87%E5%88%9A%20%E8%95%89%E5%8A%9B%E5%85%A8%E5%BC%80%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "咚奇刚 蕉力全开 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "kirby-air-riders": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8D%A1%E6%AF%94%E7%9A%84%E9%A9%AD%E5%A4%A9%E9%A3%9E%E8%A1%8C%E8%80%85%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "卡比的驭天飞行者 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "fire-emblem-fortunes-weave": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%81%AB%E7%84%B0%E7%BA%B9%E7%AB%A0%20%E4%B8%87%E7%BC%95%E5%8D%83%E4%B8%9D%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "火焰纹章 万缕千丝 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-pokopia": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20Pokopia%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 Pokopia 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-legend-of-zelda-ocarina-of-time": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E6%97%B6%E4%B9%8B%E7%AC%9B%20%E9%87%8D%E5%88%B6%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达传说 时之笛 重制版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "yoshi-and-the-mysterious-book": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%80%80%E8%A5%BF%E4%B8%8E%E4%B8%8D%E5%8F%AF%E6%80%9D%E8%AE%AE%E7%9A%84%E5%9B%BE%E9%89%B4%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "耀西与不可思议的图鉴 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "star-fox": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%98%9F%E9%99%85%E7%81%AB%E7%8B%90%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "星际火狐 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "professor-layton-and-the-new-world-of-steam": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%9B%B7%E9%A1%BF%E6%95%99%E6%8E%88%E4%B8%8E%E8%92%B8%E6%B1%BD%E6%96%B0%E4%B8%96%E7%95%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "雷顿教授与蒸汽新世界 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "two-point-museum": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8F%8C%E7%82%B9%E5%8D%9A%E7%89%A9%E9%A6%86%20%E6%8E%A2%E7%B4%A2%E8%80%85%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "双点博物馆 探索者版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "monster-hunter-stories-3-twisted-reflection": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%80%AA%E7%89%A9%E7%8C%8E%E4%BA%BA%E7%89%A9%E8%AF%AD3%20%E5%91%BD%E8%BF%90%E5%8F%8C%E9%BE%99%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "怪物猎人物语3 命运双龙 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "cyberpunk-2077-ultimate-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B5%9B%E5%8D%9A%E6%9C%8B%E5%85%8B2077%20%E7%BB%88%E6%9E%81%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "赛博朋克2077 终极版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "street-fighter-6": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%A1%97%E5%A4%B4%E9%9C%B8%E7%8E%8B6%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "街头霸王6 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "persona-3-reload": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A5%B3%E7%A5%9E%E5%BC%82%E9%97%BB%E5%BD%953%20Reload%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "女神异闻录3 Reload 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "dragon-ball-sparking-zero": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E4%B8%83%E9%BE%99%E7%8F%A0%20%E7%94%B5%E5%85%89%E7%82%B8%E8%A3%82ZERO%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "七龙珠 电光炸裂ZERO 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "persona-5-tactica": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A5%B3%E7%A5%9E%E5%BC%82%E9%97%BB%E5%BD%955%20%E6%88%98%E7%95%A5%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "女神异闻录5 战略版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "persona-5-strikers": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A5%B3%E7%A5%9E%E5%BC%82%E9%97%BB%E5%BD%955%20%E4%B9%B1%E6%88%98%20%E9%AD%85%E5%BD%B1%E6%94%BB%E6%89%8B%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "女神异闻录5 乱战 魅影攻手 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "maestro": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A4%A7%E5%B8%88%E6%8C%87%E6%8C%A5%E5%AE%B6%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "大师指挥家 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "bassmaster-fishing-2022-super-deluxe-edition": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%B2%88%E9%B1%BC%E5%A4%A7%E5%B8%88%E8%B5%9B2022%20%E8%B1%AA%E5%8D%8E%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "鲈鱼大师赛2022 豪华版 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-lets-go-eevee": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%B2%BE%E7%81%B5%E5%AE%9D%E5%8F%AF%E6%A2%A6%20Let's%20Go%EF%BC%81%E4%BC%8A%E5%B8%83%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "精灵宝可梦 Let's Go！伊布 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "pokemon-lets-go-pikachu": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%B2%BE%E7%81%B5%E5%AE%9D%E5%8F%AF%E6%A2%A6%20Let's%20Go%EF%BC%81%E7%9A%AE%E5%8D%A1%E4%B8%98%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "精灵宝可梦 Let's Go！皮卡丘 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "0100f5a01ea12000": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%8C%89%E8%8E%89%E8%8A%B1%E4%B9%8B%E7%82%AF%20%E5%A4%A9%E5%91%BD%E8%83%A4%E5%BC%82%E4%BC%A0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "茉莉花之炯 天命胤异传 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "orbitals": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%BD%A8%E9%81%93%E5%8F%8C%E5%AD%90%E6%98%9F%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "轨道双子星 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "cupid-parasite": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%85%B1%E7%94%9F%E4%B8%98%E6%AF%94%E7%89%B9%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "共生丘比特 官方宣传片",
+    "channel": "哔哩哔哩"
   }
 }

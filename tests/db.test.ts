@@ -5,6 +5,7 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import {
+  getCommunityHistory,
   getHistory,
   getOffers,
   getPriceSummaries,
@@ -12,6 +13,7 @@ import {
   ingestObservations,
   listGames,
   openDb,
+  seedCommunityPrices,
   seedFromCatalog,
 } from '../apps/server/src/db.ts';
 
@@ -365,6 +367,69 @@ test('catalog cardTypes round-trip through games table and migration', () => {
     const both = games.find((game) => game.slug === 'both-forms');
     assert.deepEqual(onlyNs1?.cardTypes, ['ns1']);
     assert.deepEqual(both?.cardTypes, ['ns1', 'ns2_full']);
+  } finally {
+    db.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+
+test('community community history imports, maps slug and stays idempotent', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cardradar-community-'));
+  const catalogPath = path.join(dir, 'catalog.json');
+  const historyPath = path.join(dir, 'community-price-history.json');
+  fs.writeFileSync(
+    catalogPath,
+    JSON.stringify({
+      games: [
+        {
+          id: 'ct-1',
+          slug: 'only-ns1',
+          titleZh: '只有黑卡',
+          titleOriginal: 'Only NS1',
+          aliases: [],
+          platform: 'switch',
+          genres: [],
+          media: {},
+        },
+      ],
+    }),
+  );
+  fs.writeFileSync(
+    historyPath,
+    JSON.stringify([
+      {
+        date: '2026-03-14',
+        title: '只有黑卡',
+        region: '日版',
+        edition: '标准版',
+        cardType: 'ns1',
+        price: 204,
+        priceCondition: '积分券/V3专享价',
+        catalogSlug: 'only-ns1',
+        sourceName: '小黑盒 @笼中雀sama',
+        rawLine: '1.《只有黑卡》204',
+      },
+      {
+        date: '2026-03-15',
+        title: '只有黑卡',
+        region: '港版',
+        cardType: 'ns2_full',
+        price: 239,
+        catalogSlug: 'only-ns1',
+      },
+    ]),
+  );
+  const db = openDb(path.join(dir, 'test.db'));
+  try {
+    seedFromCatalog(db, catalogPath);
+    assert.equal(seedCommunityPrices(db, historyPath), 2);
+    assert.equal(seedCommunityPrices(db, historyPath), 0);
+    const history = getCommunityHistory(db, 'ct-1');
+    assert.equal(history.length, 2);
+    assert.equal(history[0]?.price, 204);
+    assert.equal(history[0]?.cardType, 'ns1');
+    assert.equal(history[1]?.cardType, 'ns2_full');
   } finally {
     db.close();
     fs.rmSync(dir, { recursive: true, force: true });
