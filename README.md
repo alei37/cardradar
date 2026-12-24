@@ -42,6 +42,12 @@ pnpm dev:web               # http://127.0.0.1:5173，/api 与 /media 代理到 8
 pnpm build && pnpm start
 ```
 
+## M2：多端领券（设计阶段）
+
+`packages/pdd-core` 冻结了跨端领券契约（会话状态机、券与商品匹配、叠券预估、脱敏上报），
+架构与红线见 [docs/architecture/multi-platform-coupon-design.md](docs/architecture/multi-platform-coupon-design.md)。
+契约与文档的一致性由 `node tools/check-doc-contracts.mjs` 在 CI 中校验。
+
 ## 目录扩容
 
 目录不再依赖手写 seed。`pnpm catalog:expand` 以 TitleDB 为候选底座、Nlib 补元数据、Metacritic 取盒绘与评分，

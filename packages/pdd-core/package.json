@@ -1,0 +1,26 @@
+{
+  "name": "@cardradar/pdd-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CardRadar 拼多多领券核心：会话状态机、券包模型与叠券预估的跨端契约（无支付能力）",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts.d.ts",
+      "default": "./dist/contracts.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
