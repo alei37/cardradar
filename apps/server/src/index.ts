@@ -225,6 +225,7 @@ app.onError((error, c) => {
 });
 
 const port = Number(process.env.PORT ?? 8787);
-serve({ fetch: app.fetch, port, hostname: '0.0.0.0' }, (info) => {
-  console.log(`[cardradar] API + web on http://0.0.0.0:${info.port}`);
+const hostname = process.env.CARD_RADAR_HOST ?? '0.0.0.0';
+serve({ fetch: app.fetch, port, hostname }, (info) => {
+  console.log(`[cardradar] API + web on http://${hostname}:${info.port}`);
 });

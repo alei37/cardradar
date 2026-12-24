@@ -2,6 +2,8 @@
 
 Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多官方「百亿补贴」活动页或商品详情页的明确标注，**不估算、不补零、不伪造报价**；不提供支付、下单、代购或自动兑换积分。
 
+线上：<https://card.hebeijiantan.com>
+
 当前是 M0/M1 的公开网页 MVP：28 款卡带、3D 卡带盒、3D 复古卡带、评分/简介/截图/官方宣传片、价格走势与在售报价。价格数据仍在逐步接入，目前已有超级马力欧 奥德赛的真实活动页报价（¥185 / ¥187 / ¥191.99）。
 
 ![首页](docs/screenshots/home.webp)
@@ -14,8 +16,8 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多�
 - **卡带库**：搜索、平台/评分/价格/类型筛选、排序，筛选条件同步到 URL。
 - **游戏详情**：动态主色、3D 舞台、百亿补贴价格面板、价格走势图、在售报价、游戏档案、截图灯箱、官方宣传片外链、相关推荐。
 - **价格说明**：券前/券后口径、数据来源、更新节奏与不做什么，全部写清楚。
-- **移动端**：390px 宽度已验证首页、卡带库、详情页布局。
-- **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，Caddy 负责压缩，页面 JS 约 105KB gzip。
+- **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，页面 JS 约 105KB gzip。
+- **移动端**：已有体检和优化计划，见 [docs/mobile-plan.md](docs/mobile-plan.md)。
 
 ## 本地运行
 
@@ -102,34 +104,70 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 
 ## 部署
 
-服务器已有已备案域名、约 5Mbps 带宽。推荐只部署一台 2C2G 级别 ECS：
+线上地址：<https://card.hebeijiantan.com>（阿里云 ECS · 2C2G · nginx 反代 + systemd 托管，5Mbps 带宽）。
 
-1. 在项目根目录创建 `.env`：
+生产环境的实际形态：
 
-   ```env
-   DOMAIN=cardradar.example.com
-   INGEST_TOKEN=一个很长的随机串
-   ```
+```
+nginx (443) → 127.0.0.1:8790 → node apps/server/dist/index.js
+                                  ├── /api/*   Hono + node:sqlite
+                                  ├── /media/* data/media（WebP，7 天缓存）
+                                  └── /*       apps/web/dist + SPA 回退
+```
 
-2. 把 `data/catalog.json` 与 `data/media/` 同步到服务器项目目录的 `data/`（SQLite 与媒体会通过 bind mount 持久化）。首次启动时如果 `cardradar.db` 不存在，服务会自动用 `catalog.json` 建库。
+部署步骤（服务器侧，不需要在服务器上装 pnpm）：
 
-3. 服务器开放 80/443，运行：
+```bash
+# 1. 本地构建（shared → catalog → server → web）
+pnpm build
 
-   ```bash
-   docker compose up -d --build
-   ```
+# 2. 打一个自包含的运行包：dist + 生产依赖 + data + .env
+#    目录结构与仓库一致，ROOT 由 apps/server/dist 反推
+tar -czf cardradar-deploy.tgz -C cardradar-deploy .
 
-   Caddy 会自动申请 HTTPS 证书并反向代理到应用；应用只在内部 8787 暴露。
+# 3. 上传并解包到 /srv/cardradar
+scp cardradar-deploy.tgz root@<server>:/tmp/
+ssh root@<server> 'tar -xzf /tmp/cardradar-deploy.tgz -C /srv/cardradar && chown -R cardradar:cardradar /srv/cardradar'
 
-4. 验证：
+# 4. 重启服务
+ssh root@<server> 'systemctl restart cardradar && curl -s localhost:8790/api/health'
+```
 
-   ```bash
-   curl https://你的域名/api/health
-   ```
+`/srv/cardradar/.env`：
 
-带宽策略：网页不托管视频，宣传片只外链；所有图片已转 WebP；构建产物哈希化并长缓存；Caddy 开启 zstd/gzip。当前 5Mbps 足够支撑首屏（约 300–500KB 图片 + 100KB 级 JS）。
+```env
+NODE_ENV=production
+PORT=8790
+CARD_RADAR_HOST=127.0.0.1
+INGEST_TOKEN=一个很长的随机串
+```
 
-> 当前仓库已通过本地 Docker 构建与容器运行验证；尚未部署到具体阿里云主机，因为还需要服务器 SSH 访问方式与最终域名。
+systemd 单元（`/etc/systemd/system/cardradar.service`）：
+
+```ini
+[Unit]
+Description=CardRadar Switch cartridge price radar
+After=network-online.target
+
+[Service]
+Type=simple
+User=cardradar
+WorkingDirectory=/srv/cardradar
+ExecStart=/opt/node/bin/node apps/server/dist/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+nginx（`/etc/nginx/conf.d/cardradar.conf`）反代到 `127.0.0.1:8790`，HTTPS 证书由 certbot 签发并自动续期。
+
+带宽策略：网页不托管视频，宣传片只外链；图片全部 WebP；构建产物哈希化并长缓存。
+
+仓库同时带有 `Dockerfile` / `docker-compose.yml` / `Caddyfile`，可用 `docker compose up -d --build` 一键起（Caddy 自动申请证书），适合没有现成 nginx 的机器。
 
 ## 已知限制与下一步
 
