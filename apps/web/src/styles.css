@@ -4946,3 +4946,23 @@ html[data-theme="dark"] .keycard-callout {
   flex-shrink: 0;
   color: var(--red);
 }
+
+/* Low-bandwidth perf & non-cropping cover overrides */
+.game-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 240px 360px;
+}
+
+.game-card-art > img {
+  width: auto;
+  height: auto;
+  max-width: 86%;
+  max-height: 88%;
+  object-fit: contain;
+}
+
+.catalog-load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}

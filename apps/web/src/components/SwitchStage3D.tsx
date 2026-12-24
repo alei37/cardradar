@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { CardType } from '@cardradar/shared';
 import { cardTypePrefix } from '@cardradar/shared';
 
@@ -19,6 +18,88 @@ export interface SwitchStage3DProps {
   resetToken: number;
 }
 
+/* ============================================================================
+ * 1. Studio Environment & Procedural Material Maps
+ * ============================================================================ */
+
+/** Neutral studio softbox environment — eliminates harsh RoomEnvironment glare & cold tint */
+function createStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0xf2f4f7);
+
+  // Overhead warm-white main softbox
+  const topPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 10),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }),
+  );
+  topPanel.position.set(0, 6.5, 1.5);
+  topPanel.rotation.x = Math.PI / 2;
+  envScene.add(topPanel);
+
+  // Left soft fill strip
+  const leftPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(6, 7),
+    new THREE.MeshBasicMaterial({ color: 0xf7f8fa, side: THREE.DoubleSide }),
+  );
+  leftPanel.position.set(-7, 1.5, 2.5);
+  leftPanel.rotation.y = Math.PI / 2.2;
+  envScene.add(leftPanel);
+
+  // Right subtle specular strip (gives gold pins & clear case rim clean crisp reflections)
+  const rightPanel = new THREE.Mesh(
+    new THREE.PlaneGeometry(5, 7),
+    new THREE.MeshBasicMaterial({ color: 0xfffaf3, side: THREE.DoubleSide }),
+  );
+  rightPanel.position.set(7.2, 1.8, 2.0);
+  rightPanel.rotation.y = -Math.PI / 2.2;
+  envScene.add(rightPanel);
+
+  // Neutral floor bounce
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(18, 18),
+    new THREE.MeshBasicMaterial({ color: 0xd8dce3, side: THREE.DoubleSide }),
+  );
+  floor.position.set(0, -5.5, 0);
+  floor.rotation.x = -Math.PI / 2;
+  envScene.add(floor);
+
+  const envRT = pmrem.fromScene(envScene, 0.045);
+  pmrem.dispose();
+  return envRT.texture;
+}
+
+/** Fine bead-blasted ABS plastic micro-grain bump texture for realistic Switch shells */
+function createPlasticGrainTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const imgData = ctx.createImageData(size, size);
+  let seed = 1337;
+  for (let i = 0; i < imgData.data.length; i += 4) {
+    // Deterministic PRNG for consistent fine plastic grain
+    seed = (seed * 1664525 + 1013904223) & 0xffffffff;
+    const v = 112 + ((seed >>> 24) & 31);
+    imgData.data[i] = v;
+    imgData.data[i + 1] = v;
+    imgData.data[i + 2] = v;
+    imgData.data[i + 3] = 255;
+  }
+  ctx.putImageData(imgData, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 6);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/* ============================================================================
+ * 2. Geometry Profiles (Exact Nintendo Switch Hardware Specs)
+ * ============================================================================ */
+
 function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
   const shape = new THREE.Shape();
   const hw = w / 2;
@@ -36,24 +117,30 @@ function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
   return shape;
 }
 
+/**
+ * Exact Nintendo Switch cartridge silhouette (21 x 31 mm):
+ * - Smoothly rounded top corners (r ≈ 1.8mm)
+ * - Subtle top-right anti-reverse notch (step-in near upper right)
+ * - Slightly tighter bottom corners (r ≈ 1.1mm)
+ */
 function createCartridgeSilhouette(w: number, h: number): THREE.Shape {
-  // True Switch cartridge profile: rounded top, subtle top-right micro notch, slightly tapered bottom corners.
   const hw = w / 2;
   const hh = h / 2;
-  const rTop = w * 0.085;
-  const rBot = w * 0.055;
-  const notchW = w * 0.075;
-  const notchH = h * 0.032;
+  const rTop = w * 0.086;
+  const rBot = w * 0.052;
+  const notchDepth = w * 0.055;
+  const notchTopY = hh - h * 0.055;
+  const notchBotY = hh - h * 0.135;
 
   const s = new THREE.Shape();
   s.moveTo(-hw + rBot, -hh);
   s.lineTo(hw - rBot, -hh);
   s.quadraticCurveTo(hw, -hh, hw, -hh + rBot);
-  // Right edge up to micro-notch near top-right
-  s.lineTo(hw, hh - rTop - notchH * 1.4);
-  s.lineTo(hw - notchW * 0.55, hh - rTop - notchH * 0.9);
-  s.lineTo(hw - notchW * 0.55, hh - rTop);
-  s.quadraticCurveTo(hw - notchW * 0.55, hh, hw - notchW * 0.55 - rTop * 0.85, hh);
+  // Right edge up to anti-reverse micro-notch
+  s.lineTo(hw, notchBotY);
+  s.lineTo(hw - notchDepth, notchBotY + h * 0.015);
+  s.lineTo(hw - notchDepth, notchTopY);
+  s.quadraticCurveTo(hw - notchDepth, hh, hw - notchDepth - rTop * 0.85, hh);
   // Top edge to top-left
   s.lineTo(-hw + rTop, hh);
   s.quadraticCurveTo(-hw, hh, -hw, hh - rTop);
@@ -63,11 +150,15 @@ function createCartridgeSilhouette(w: number, h: number): THREE.Shape {
   return s;
 }
 
+/* ============================================================================
+ * 3. Crisp Canvas Helpers (Zero-Truncation Smart Framing + Authentic Badges)
+ * ============================================================================ */
+
 function drawKeyIcon(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number, color = '#ffffff') {
   ctx.save();
   ctx.strokeStyle = color;
   ctx.fillStyle = color;
-  ctx.lineWidth = Math.max(2, size * 0.14);
+  ctx.lineWidth = Math.max(2.5, size * 0.14);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   const r = size * 0.24;
@@ -85,27 +176,130 @@ function drawKeyIcon(ctx: CanvasRenderingContext2D, cx: number, cy: number, size
   ctx.restore();
 }
 
+function drawSwitchJoyConLogo(ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number, color = '#ffffff') {
+  ctx.save();
+  ctx.translate(cx, cy);
+  const w = size;
+  const h = size;
+  const half = w * 0.45;
+  const gap = w * 0.08;
+  const r = w * 0.24;
+
+  // Left outlined Joy-Con
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(2, size * 0.1);
+  ctx.beginPath();
+  ctx.moveTo(-gap / 2, -h / 2);
+  ctx.lineTo(-half + r, -h / 2);
+  ctx.quadraticCurveTo(-half, -h / 2, -half, -h / 2 + r);
+  ctx.lineTo(-half, h / 2 - r);
+  ctx.quadraticCurveTo(-half, h / 2, -half + r, h / 2);
+  ctx.lineTo(-gap / 2, h / 2);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(-half * 0.56, -h * 0.18, size * 0.095, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Right solid Joy-Con with cutout dot
+  ctx.beginPath();
+  ctx.moveTo(gap / 2, -h / 2);
+  ctx.lineTo(half - r, -h / 2);
+  ctx.quadraticCurveTo(half, -h / 2, half, -h / 2 + r);
+  ctx.lineTo(half, h / 2 - r);
+  ctx.quadraticCurveTo(half, h / 2, half - r, h / 2);
+  ctx.lineTo(gap / 2, h / 2);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(half * 0.56, h * 0.14, size * 0.1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/**
+ * Smart non-truncating artwork renderer:
+ * - When image aspect ratio is within 18% of target rect, fills cleanly with top-biased alignment (preserves game logos).
+ * - When aspect ratio differs significantly (e.g. 1:1 icon on tall box cover), renders a soft blurred full-bleed backdrop
+ *   behind the complete uncropped artwork so nothing important is ever cut off.
+ */
+function drawSmartArtwork(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  topBias = 0.25,
+) {
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+
+  const imgRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
+  const boxRatio = w / Math.max(1, h);
+  const ratioDiff = Math.abs(imgRatio - boxRatio) / boxRatio;
+
+  if (ratioDiff <= 0.22) {
+    // Clean cover-fit with slight top bias so title logos are never sliced
+    const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const dw = img.naturalWidth * scale;
+    const dh = img.naturalHeight * scale;
+    const dx = x + (w - dw) / 2;
+    const dy = y + (h - dh) * topBias;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  } else {
+    // Blurred full-bleed ambient fill + crisp uncropped foreground artwork
+    const bgScale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.12;
+    const bgW = img.naturalWidth * bgScale;
+    const bgH = img.naturalHeight * bgScale;
+    ctx.save();
+    ctx.filter = 'blur(26px) brightness(0.72) saturate(1.15)';
+    ctx.drawImage(img, x + (w - bgW) / 2, y + (h - bgH) / 2, bgW, bgH);
+    ctx.restore();
+
+    const fgScale = Math.min((w * 0.94) / img.naturalWidth, (h * 0.92) / img.naturalHeight);
+    const fgW = img.naturalWidth * fgScale;
+    const fgH = img.naturalHeight * fgScale;
+    const fgX = x + (w - fgW) / 2;
+    const fgY = y + (h - fgH) / 2;
+
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    ctx.drawImage(img, fgX, fgY, fgW, fgH);
+  }
+  ctx.restore();
+}
+
 function createFrontCoverTexture(
   img: HTMLImageElement | null,
   titleZh: string,
   cardType: CardType,
+  maxAnisotropy: number,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 640;
-  canvas.height = 1036; // 105:170 exact Switch box ratio
+  canvas.width = 1024;
+  canvas.height = 1658; // Exact 105:170 Nintendo Switch case cover ratio
   const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   ctx.fillStyle = '#181a20';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+  const isSwitch2 = cardType === 'ns2_full' || cardType === 'ns2_hybrid' || cardType === 'key_card';
+  const topOffset = isSwitch2 ? 148 : 0;
+  const bottomReserve = cardType === 'key_card' ? 188 : 0;
+
   if (img && img.naturalWidth > 0) {
-    // Cover fit without distortion
-    const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
-    const dw = img.naturalWidth * scale;
-    const dh = img.naturalHeight * scale;
-    const dx = (canvas.width - dw) / 2;
-    const dy = (canvas.height - dh) / 2;
-    ctx.drawImage(img, dx, dy, dw, dh);
+    drawSmartArtwork(ctx, img, 0, topOffset, canvas.width, canvas.height - topOffset - bottomReserve, 0.2);
   } else {
     const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
     grad.addColorStop(0, '#e60012');
@@ -113,104 +307,109 @@ function createFrontCoverTexture(
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 44px "PingFang SC", "Microsoft YaHei", sans-serif';
+    ctx.font = '900 68px "PingFang SC", "Microsoft YaHei", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(titleZh.slice(0, 12), canvas.width / 2, canvas.height / 2);
   }
 
-  // Switch 2 top red header strip when previewing Switch 2 / Key-Card on a Switch 1 cover
-  if (cardType === 'ns2_full' || cardType === 'ns2_hybrid' || cardType === 'key_card') {
+  if (isSwitch2) {
+    // Official Nintendo Switch 2 top red banner
     ctx.fillStyle = '#e60012';
-    ctx.fillRect(0, 0, canvas.width, 98);
+    ctx.fillRect(0, 0, canvas.width, topOffset);
+    drawSwitchJoyConLogo(ctx, 110, topOffset / 2, 64, '#ffffff');
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 32px Inter, system-ui, sans-serif';
+    ctx.font = '900 44px Inter, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(
       cardType === 'ns2_hybrid' ? 'NINTENDO SWITCH 2 EDITION' : 'NINTENDO SWITCH 2',
-      canvas.width / 2,
-      50,
+      canvas.width / 2 + 24,
+      topOffset / 2,
     );
   }
 
-  // Authentic Switch 2 Game-Key Card white bottom banner + white key badge
+  // Authentic Switch 2 Game-Key Card white bottom banner + crisp key badge
   if (cardType === 'key_card') {
-    const bannerH = 128;
-    const y = canvas.height - bannerH;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-    ctx.fillRect(0, y, canvas.width, bannerH);
+    const y = canvas.height - bottomReserve;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, y, canvas.width, bottomReserve);
     ctx.fillStyle = '#e60012';
-    ctx.fillRect(0, y, canvas.width, 6);
+    ctx.fillRect(0, y, canvas.width, 8);
 
-    // Key badge pill
     ctx.fillStyle = '#14161a';
     ctx.beginPath();
-    ctx.roundRect(28, y + 26, 74, 74, 16);
+    ctx.roundRect(42, y + 38, 108, 108, 22);
     ctx.fill();
-    drawKeyIcon(ctx, 65, y + 63, 42, '#ffffff');
+    drawKeyIcon(ctx, 96, y + 92, 60, '#ffffff');
 
     ctx.fillStyle = '#14161a';
-    ctx.font = '900 30px "PingFang SC", Inter, sans-serif';
+    ctx.font = '900 44px "PingFang SC", Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.fillText('GAME-KEY CARD · 钥匙卡', 120, y + 28);
+    ctx.fillText('GAME-KEY CARD · 钥匙卡', 176, y + 40);
     ctx.fillStyle = '#4b5563';
-    ctx.font = '600 20px "PingFang SC", Inter, sans-serif';
-    ctx.fillText('不含完整游戏数据 · 首次游玩需联网下载', 120, y + 72);
+    ctx.font = '600 30px "PingFang SC", Inter, sans-serif';
+    ctx.fillText('不含完整游戏数据 · 首次游玩需联网下载', 176, y + 104);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = Math.min(16, maxAnisotropy);
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
   tex.needsUpdate = true;
   return tex;
 }
 
-function createSpineTexture(titleZh: string, cardType: CardType): THREE.CanvasTexture {
+function createSpineTexture(titleZh: string, cardType: CardType, maxAnisotropy: number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 128;
-  canvas.height = 1024;
+  canvas.width = 192;
+  canvas.height = 1536;
   const ctx = canvas.getContext('2d')!;
 
-  // Classic Nintendo Red spine
   ctx.fillStyle = cardType === 'ns1' ? '#e60012' : '#d60016';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle highlight line along spine
-  ctx.fillStyle = 'rgba(255,255,255,0.12)';
-  ctx.fillRect(0, 0, 10, canvas.height);
+  // Subtle plastic wrap edge highlights
+  const edgeGrad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+  edgeGrad.addColorStop(0, 'rgba(255,255,255,0.16)');
+  edgeGrad.addColorStop(0.15, 'rgba(255,255,255,0)');
+  edgeGrad.addColorStop(0.85, 'rgba(0,0,0,0)');
+  edgeGrad.addColorStop(1, 'rgba(0,0,0,0.14)');
+  ctx.fillStyle = edgeGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Top Switch logo mark
+  // Top Switch Joy-Con icon + label
+  drawSwitchJoyConLogo(ctx, canvas.width / 2, 72, 54, '#ffffff');
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 18px Inter, system-ui, sans-serif';
+  ctx.font = '900 22px Inter, system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(cardType === 'ns1' ? 'SWITCH' : 'SWITCH 2', canvas.width / 2, 56);
+  ctx.fillText(cardType === 'ns1' ? 'SWITCH' : 'SWITCH 2', canvas.width / 2, 134);
 
-  // Vertical title along spine
+  // Centered vertical title along spine
   ctx.save();
-  ctx.translate(canvas.width / 2, canvas.height / 2 + 12);
+  ctx.translate(canvas.width / 2, canvas.height / 2 + 24);
   ctx.rotate(Math.PI / 2);
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 34px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.font = '800 50px "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const shortTitle = titleZh.length > 16 ? `${titleZh.slice(0, 15)}…` : titleZh;
   ctx.fillText(shortTitle, 0, 0);
   ctx.restore();
 
-  // Bottom badge (Key icon for key_card, publisher mark otherwise)
   if (cardType === 'key_card') {
-    drawKeyIcon(ctx, canvas.width / 2, canvas.height - 58, 34, '#ffffff');
+    drawKeyIcon(ctx, canvas.width / 2, canvas.height - 84, 52, '#ffffff');
   } else {
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '800 15px Inter, monospace';
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    ctx.font = '800 22px Inter, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(cardTypePrefix(cardType), canvas.width / 2, canvas.height - 48);
+    ctx.fillText(cardTypePrefix(cardType), canvas.width / 2, canvas.height - 72);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = Math.min(16, maxAnisotropy);
   tex.needsUpdate = true;
   return tex;
 }
@@ -223,72 +422,72 @@ function createBackCoverTexture(
   releaseYear: string,
   titleId: string,
   cardType: CardType,
+  maxAnisotropy: number,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 640;
-  canvas.height = 1036;
+  canvas.width = 768;
+  canvas.height = 1244;
   const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
   ctx.fillStyle = '#f8f9fb';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Red Nintendo top bar
   ctx.fillStyle = '#e60012';
-  ctx.fillRect(0, 0, canvas.width, 84);
+  ctx.fillRect(0, 0, canvas.width, 96);
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 26px Inter, sans-serif';
+  ctx.font = '900 30px Inter, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(cardType === 'ns1' ? 'NINTENDO SWITCH' : 'NINTENDO SWITCH 2', 36, 42);
+  ctx.fillText(cardType === 'ns1' ? 'NINTENDO SWITCH' : 'NINTENDO SWITCH 2', 40, 48);
   ctx.textAlign = 'right';
-  ctx.font = '700 20px monospace';
-  ctx.fillText(`${cardTypePrefix(cardType)}-${(titleId || '00000').slice(-5)}`, canvas.width - 36, 42);
+  ctx.font = '700 24px monospace';
+  ctx.fillText(`${cardTypePrefix(cardType)}-${(titleId || '00000').slice(-5)}`, canvas.width - 40, 48);
 
-  // Center emblem & game info
-  const centerY = 390;
+  const centerY = 450;
   if (iconImg && iconImg.naturalWidth > 0) {
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(canvas.width / 2 - 110, centerY - 190, 220, 220, 32);
+    ctx.roundRect(canvas.width / 2 - 132, centerY - 220, 264, 264, 36);
     ctx.clip();
-    ctx.drawImage(iconImg, canvas.width / 2 - 110, centerY - 190, 220, 220);
+    drawSmartArtwork(ctx, iconImg, canvas.width / 2 - 132, centerY - 220, 264, 264, 0.2);
     ctx.restore();
-    ctx.strokeStyle = '#e5e7eb';
+    ctx.strokeStyle = '#e2e6ec';
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.roundRect(canvas.width / 2 - 110, centerY - 190, 220, 220, 32);
+    ctx.roundRect(canvas.width / 2 - 132, centerY - 220, 264, 264, 36);
     ctx.stroke();
   }
 
   ctx.fillStyle = '#14161a';
-  ctx.font = '900 38px "PingFang SC", "Microsoft YaHei", sans-serif';
+  ctx.font = '900 44px "PingFang SC", "Microsoft YaHei", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(titleZh.slice(0, 14), canvas.width / 2, centerY + 86);
+  ctx.fillText(titleZh.slice(0, 14), canvas.width / 2, centerY + 106);
 
   ctx.fillStyle = '#6b7280';
-  ctx.font = '600 22px Inter, sans-serif';
-  ctx.fillText(titleOriginal.slice(0, 34), canvas.width / 2, centerY + 132);
+  ctx.font = '600 25px Inter, sans-serif';
+  ctx.fillText(titleOriginal.slice(0, 34), canvas.width / 2, centerY + 160);
 
-  // Play modes strip (TV / Tabletop / Handheld)
-  const boxY = 610;
+  const boxY = 720;
   ctx.fillStyle = '#ffffff';
   ctx.strokeStyle = '#d1d5db';
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.roundRect(44, boxY, canvas.width - 88, 120, 18);
+  ctx.roundRect(52, boxY, canvas.width - 104, 144, 22);
   ctx.fill();
   ctx.stroke();
 
   const modes = ['TV 模式', '桌面模式', '掌机模式'];
   modes.forEach((label, idx) => {
-    const mx = 128 + idx * 192;
+    const mx = 152 + idx * 232;
     ctx.fillStyle = '#14161a';
-    ctx.font = '700 22px "PingFang SC", sans-serif';
+    ctx.font = '700 26px "PingFang SC", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(label, mx, boxY + 52);
+    ctx.fillText(label, mx, boxY + 62);
     ctx.fillStyle = '#e60012';
-    ctx.font = '800 18px Inter, sans-serif';
-    ctx.fillText('SUPPORTED', mx, boxY + 86);
+    ctx.font = '800 21px Inter, sans-serif';
+    ctx.fillText('SUPPORTED', mx, boxY + 104);
   });
 
   if (cardType === 'key_card') {
@@ -296,234 +495,336 @@ function createBackCoverTexture(
     ctx.strokeStyle = '#fb923c';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.roundRect(44, 756, canvas.width - 88, 96, 16);
+    ctx.roundRect(52, 896, canvas.width - 104, 112, 18);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#c2410c';
-    ctx.font = '800 22px "PingFang SC", sans-serif';
+    ctx.font = '800 26px "PingFang SC", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('钥匙卡提示：需联网下载完整游戏，不绑定账号可转手', canvas.width / 2, 812);
+    ctx.fillText('钥匙卡提示：需联网下载完整游戏，不绑定账号可转手', canvas.width / 2, 960);
   }
 
-  // Bottom barcode + metadata
   ctx.fillStyle = '#14161a';
-  const bx = 48;
-  const by = 890;
-  for (let i = 0; i < 42; i++) {
-    const bw = i % 3 === 0 ? 4 : i % 2 === 0 ? 2 : 3;
-    if (i % 5 !== 0) ctx.fillRect(bx + i * 6, by, bw, 76);
+  const bx = 56;
+  const by = 1070;
+  for (let i = 0; i < 44; i++) {
+    const bw = i % 3 === 0 ? 5 : i % 2 === 0 ? 2.5 : 3.5;
+    if (i % 5 !== 0) ctx.fillRect(bx + i * 7, by, bw, 92);
   }
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#374151';
-  ctx.font = '700 22px "PingFang SC", sans-serif';
-  ctx.fillText(`${publisher} · ${releaseYear}`, canvas.width - 48, by + 34);
+  ctx.font = '700 26px "PingFang SC", sans-serif';
+  ctx.fillText(`${publisher} · ${releaseYear}`, canvas.width - 56, by + 40);
   ctx.fillStyle = '#9ca3af';
-  ctx.font = '600 18px Inter, monospace';
-  ctx.fillText('CARD RADAR ARCHIVE', canvas.width - 48, by + 68);
+  ctx.font = '600 21px Inter, monospace';
+  ctx.fillText('CARD RADAR ARCHIVE', canvas.width - 56, by + 82);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = Math.min(16, maxAnisotropy);
   tex.needsUpdate = true;
   return tex;
 }
 
+/** Razor-sharp 768x1024 Switch cartridge sticker texture (prefers square icon art to avoid cropping) */
 function createCartridgeLabelTexture(
   img: HTMLImageElement | null,
   titleZh: string,
   titleId: string,
   cardType: CardType,
+  maxAnisotropy: number,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 680;
+  canvas.width = 768;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d')!;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
 
-  // Background
-  ctx.fillStyle = '#181a20';
+  const headerH = 132;
+  const footerH = 74;
+
+  // Rounded sticker clip
+  ctx.fillStyle = '#14161a';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   if (img && img.naturalWidth > 0) {
-    const scale = Math.max(canvas.width / img.naturalWidth, (canvas.height - 96) / img.naturalHeight);
-    const dw = img.naturalWidth * scale;
-    const dh = img.naturalHeight * scale;
-    ctx.drawImage(img, (canvas.width - dw) / 2, 96 + (canvas.height - 96 - dh) / 2, dw, dh);
+    drawSmartArtwork(ctx, img, 0, headerH, canvas.width, canvas.height - headerH - footerH, 0.25);
   } else {
     ctx.fillStyle = '#e60012';
-    ctx.fillRect(0, 96, canvas.width, canvas.height - 96);
+    ctx.fillRect(0, headerH, canvas.width, canvas.height - headerH - footerH);
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 36px "PingFang SC", sans-serif';
+    ctx.font = '900 54px "PingFang SC", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(titleZh.slice(0, 10), canvas.width / 2, canvas.height / 2 + 40);
+    ctx.fillText(titleZh.slice(0, 10), canvas.width / 2, canvas.height / 2 + 24);
   }
 
-  // Top Switch / Switch 2 red header bar on sticker
+  // Authentic compact Nintendo Switch / Switch 2 red header bar
   ctx.fillStyle = '#e60012';
-  ctx.fillRect(0, 0, canvas.width, 96);
+  ctx.fillRect(0, 0, canvas.width, headerH);
+  drawSwitchJoyConLogo(ctx, 64, headerH / 2, 56, '#ffffff');
   ctx.fillStyle = '#ffffff';
-  ctx.font = '900 28px Inter, system-ui, sans-serif';
+  ctx.font = '900 38px Inter, system-ui, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(cardType === 'ns1' ? 'NINTENDO SWITCH' : 'NINTENDO SWITCH 2', 24, 48);
+  ctx.fillText(cardType === 'ns1' ? 'NINTENDO SWITCH' : 'NINTENDO SWITCH 2', 112, headerH / 2 + 1);
 
   // Authentic white key icon in top-right corner of label for Game-Key Card
   if (cardType === 'key_card') {
     ctx.fillStyle = '#14161a';
     ctx.beginPath();
-    ctx.roundRect(canvas.width - 84, 16, 64, 64, 14);
+    ctx.roundRect(canvas.width - 114, 22, 88, 88, 18);
     ctx.fill();
-    drawKeyIcon(ctx, canvas.width - 52, 48, 36, '#ffffff');
+    drawKeyIcon(ctx, canvas.width - 70, 66, 52, '#ffffff');
   }
 
-  // Bottom serial bar on sticker
-  ctx.fillStyle = 'rgba(20, 22, 26, 0.88)';
-  ctx.fillRect(0, canvas.height - 54, canvas.width, 54);
-  ctx.fillStyle = '#f3f4f6';
-  ctx.font = '700 20px monospace';
+  // Authentic bottom legal & serial bar (LA-H-XXXXX-CHT / LP-H-XXXXX-CHT)
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, canvas.height - footerH, canvas.width, footerH);
+  ctx.fillStyle = '#1f2329';
+  ctx.font = '800 30px Inter, monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const serial = `${cardTypePrefix(cardType)}-${(titleId || 'AAB6A').slice(-5).toUpperCase()}-CHT`;
-  ctx.fillText(serial, canvas.width / 2, canvas.height - 27);
+  ctx.fillText(serial, canvas.width / 2, canvas.height - footerH / 2);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = Math.min(16, maxAnisotropy);
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
   tex.needsUpdate = true;
   return tex;
 }
 
+/** Authentic molded back engraving texture: Nintendo pill, HAC-008 / BEE-006, MADE IN JAPAN, serial */
+function createCartridgeBackTexture(titleId: string, cardType: CardType, maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 384;
+  const ctx = canvas.getContext('2d')!;
+
+  const isRed = cardType !== 'ns1';
+  ctx.fillStyle = isRed ? '#bf1522' : '#23252b';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle recessed debossed border
+  ctx.strokeStyle = isRed ? 'rgba(80, 0, 8, 0.45)' : 'rgba(0, 0, 0, 0.45)';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.roundRect(14, 14, canvas.width - 28, canvas.height - 28, 22);
+  ctx.stroke();
+
+  const ink = isRed ? 'rgba(255, 225, 225, 0.42)' : 'rgba(210, 215, 224, 0.34)';
+  const stamp = isRed ? 'rgba(255, 235, 235, 0.56)' : 'rgba(220, 226, 236, 0.48)';
+
+  // Nintendo oval racetrack emblem
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.roundRect(126, 48, 260, 68, 34);
+  ctx.stroke();
+
+  ctx.fillStyle = ink;
+  ctx.font = '900 38px Inter, system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Nintendo', canvas.width / 2, 83);
+
+  ctx.font = '700 22px Inter, monospace';
+  ctx.fillText(isRed ? 'BEE-006   PAT. PEND.' : 'HAC-008   PAT. PEND.', canvas.width / 2, 160);
+  ctx.font = '600 19px Inter, sans-serif';
+  ctx.fillText('MADE IN JAPAN', canvas.width / 2, 198);
+
+  // Stamped 11-character cartridge revision code (like real Switch cartridges)
+  ctx.fillStyle = stamp;
+  ctx.font = '700 28px monospace';
+  const revCode = `${(titleId || 'AAB6A').slice(-5).toUpperCase()}22A000`;
+  ctx.fillText(revCode, canvas.width / 2, 276);
+
+  // Subtle CE / recycling marks
+  ctx.fillStyle = ink;
+  ctx.font = '700 22px Inter, sans-serif';
+  ctx.fillText('CE   UKCA', canvas.width / 2, 332);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(8, maxAnisotropy);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/* ============================================================================
+ * 4. Photorealistic Switch Cartridge Mesh (Exact 21 × 31 × 3.3 mm Ratio)
+ * ============================================================================ */
+
+interface CartridgeDimensions {
+  width: number;
+  height: number;
+  depth: number;
+}
+
 function buildCartridgeMesh(
   labelTex: THREE.Texture,
+  backPlateTex: THREE.Texture,
+  grainTex: THREE.Texture,
   cardType: CardType,
-  scale = 1,
+  dims: CartridgeDimensions,
 ): THREE.Group {
   const group = new THREE.Group();
-  const W = 0.96 * scale;
-  const H = 1.42 * scale;
-  const D = 0.145 * scale;
+  const { width: W, height: H, depth: D } = dims;
+  const bevel = Math.min(W, D) * 0.095;
 
   const isRedShell = cardType !== 'ns1';
   const shellMat = new THREE.MeshStandardMaterial({
-    color: isRedShell ? 0xd90b1c : 0x262930,
-    roughness: 0.42,
-    metalness: 0.06,
+    color: isRedShell ? 0xd41926 : 0x282a30,
+    roughness: 0.62,
+    metalness: 0.04,
+    bumpMap: grainTex,
+    bumpScale: 0.0025,
+    envMapIntensity: 0.45,
   });
 
-  // Main extruded cartridge body with bevel
+  const recessMat = new THREE.MeshStandardMaterial({
+    color: isRedShell ? 0xa9101b : 0x1b1d22,
+    roughness: 0.72,
+    metalness: 0.03,
+    bumpMap: grainTex,
+    bumpScale: 0.002,
+    envMapIntensity: 0.35,
+  });
+
+  // 1. Extruded cartridge body with chamfered edges
   const bodyShape = createCartridgeSilhouette(W, H);
   const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
     depth: D,
     bevelEnabled: true,
-    bevelThickness: 0.016 * scale,
-    bevelSize: 0.014 * scale,
-    bevelSegments: 3,
-    curveSegments: 16,
+    bevelThickness: bevel,
+    bevelSize: bevel * 0.85,
+    bevelSegments: 4,
+    curveSegments: 20,
   });
   bodyGeo.translate(0, 0, -D / 2);
   const body = new THREE.Mesh(bodyGeo, shellMat);
   group.add(body);
 
-  // Subtle molded grip ribs on top-left & top-right sides
-  const gripMat = new THREE.MeshStandardMaterial({
-    color: isRedShell ? 0xb80816 : 0x1c1e24,
-    roughness: 0.55,
-    metalness: 0.05,
-  });
-  for (let i = 0; i < 4; i++) {
-    const rib = new THREE.Mesh(
-      new THREE.BoxGeometry(0.018 * scale, 0.022 * scale, D * 0.72),
-      gripMat,
-    );
-    rib.position.set(-W / 2 - 0.008 * scale, H * 0.16 + i * 0.055 * scale, 0);
-    group.add(rib);
-  }
+  // 2. Top edge subtle pull lip (for gripping cartridge out of Switch slot)
+  const lip = new THREE.Mesh(
+    new THREE.BoxGeometry(W * 0.72, H * 0.018, D * 0.84),
+    recessMat,
+  );
+  lip.position.set(-W * 0.03, H / 2 + bevel * 0.35, 0);
+  group.add(lip);
 
-  // Front sticker recessed plane
-  const labelW = W * 0.84;
-  const labelH = H * 0.76;
-  const labelGeo = new THREE.PlaneGeometry(labelW, labelH);
-  const labelMat = new THREE.MeshStandardMaterial({
+  // 3. Front recessed sticker pocket + crisp rounded sticker
+  const pocketW = W * 0.855;
+  const pocketH = H * 0.755;
+  const pocketY = H * 0.055;
+  const frontZ = D / 2 + bevel;
+
+  const pocketShape = createRoundedRectShape(pocketW, pocketH, W * 0.045);
+  const pocketBg = new THREE.Mesh(new THREE.ShapeGeometry(pocketShape), recessMat);
+  pocketBg.position.set(0, pocketY, frontZ + 0.0008);
+  group.add(pocketBg);
+
+  const labelW = pocketW * 0.965;
+  const labelH = pocketH * 0.972;
+  const labelMat = new THREE.MeshPhysicalMaterial({
     map: labelTex,
-    roughness: 0.24,
-    metalness: 0.04,
+    roughness: 0.26,
+    metalness: 0.02,
+    clearcoat: 0.28,
+    clearcoatRoughness: 0.22,
+    envMapIntensity: 0.55,
   });
-  const label = new THREE.Mesh(labelGeo, labelMat);
-  label.position.set(0, H * 0.06, D / 2 + 0.017 * scale);
-  group.add(label);
+  const labelMesh = new THREE.Mesh(new THREE.PlaneGeometry(labelW, labelH), labelMat);
+  labelMesh.name = 'cartridge-label';
+  labelMesh.position.set(0, pocketY, frontZ + 0.0022);
+  group.add(labelMesh);
 
-  // Bottom front molded arrow triangle (signature Nintendo Switch cartridge detail)
+  // 4. Bottom front molded recessed downward arrow triangle (signature Nintendo Switch detail)
   const triShape = new THREE.Shape();
-  const tw = 0.095 * scale;
-  const th = 0.075 * scale;
+  const tw = W * 0.115;
+  const th = H * 0.056;
   triShape.moveTo(-tw / 2, th / 2);
   triShape.lineTo(tw / 2, th / 2);
   triShape.lineTo(0, -th / 2);
   triShape.closePath();
-  const triGeo = new THREE.ShapeGeometry(triShape);
-  const triMat = new THREE.MeshStandardMaterial({
-    color: isRedShell ? 0xa30714 : 0x17191e,
-    roughness: 0.7,
-  });
-  const tri = new THREE.Mesh(triGeo, triMat);
-  tri.position.set(0, -H * 0.415, D / 2 + 0.017 * scale);
-  group.add(tri);
+  const triMesh = new THREE.Mesh(new THREE.ShapeGeometry(triShape), recessMat);
+  triMesh.position.set(0, -H * 0.415, frontZ + 0.0012);
+  group.add(triMesh);
 
-  // BACK SIDE: Contact bay recess + 8 metallic gold contact pins + 9 plastic divider ribs
-  const bayW = W * 0.86;
-  const bayH = H * 0.34;
-  const bayBg = new THREE.Mesh(
+  // 5. BACK SIDE — Upper debossed Nintendo / HAC-008 / serial plate
+  const backZ = -D / 2 - bevel;
+  const backPlateMat = new THREE.MeshStandardMaterial({
+    map: backPlateTex,
+    roughness: 0.64,
+    metalness: 0.03,
+    envMapIntensity: 0.4,
+  });
+  const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.84, H * 0.39), backPlateMat);
+  backPlate.rotation.y = Math.PI;
+  backPlate.position.set(0, H * 0.23, backZ - 0.0012);
+  group.add(backPlate);
+
+  // 6. BACK SIDE — Deep contact bay + green PCB edge + 9 brushed-gold pins + 8 plastic divider fins
+  const bayW = W * 0.88;
+  const bayH = H * 0.36;
+  const bayY = -H * 0.275;
+
+  const bayFloor = new THREE.Mesh(
     new THREE.PlaneGeometry(bayW, bayH),
-    new THREE.MeshStandardMaterial({
-      color: isRedShell ? 0x1e2126 : 0x14161b,
-      roughness: 0.65,
-    }),
+    new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.75, metalness: 0.05 }),
   );
-  bayBg.rotation.y = Math.PI;
-  bayBg.position.set(0, -H * 0.28, -D / 2 - 0.017 * scale);
-  group.add(bayBg);
+  bayFloor.rotation.y = Math.PI;
+  bayFloor.position.set(0, bayY, backZ - 0.001);
+  group.add(bayFloor);
+
+  // Authentic dark-green PCB strip visible at top of pin channels
+  const pcbStrip = new THREE.Mesh(
+    new THREE.PlaneGeometry(bayW * 0.96, bayH * 0.16),
+    new THREE.MeshStandardMaterial({ color: 0x1f5c35, roughness: 0.42, metalness: 0.12 }),
+  );
+  pcbStrip.rotation.y = Math.PI;
+  pcbStrip.position.set(0, bayY + bayH * 0.38, backZ - 0.0018);
+  group.add(pcbStrip);
 
   const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xe6be53,
-    metalness: 0.94,
+    color: 0xe8c15a,
+    metalness: 0.96,
     roughness: 0.16,
+    envMapIntensity: 1.25,
   });
-  const pinCount = 8;
-  const pinSpacing = bayW / (pinCount + 0.8);
-  const pinW = pinSpacing * 0.56;
-  const pinH = bayH * 0.78;
+
+  const pinCount = 9;
+  const pinSpacing = bayW / (pinCount + 0.6);
+  const pinW = pinSpacing * 0.62;
+  const pinH = bayH * 0.76;
   for (let i = 0; i < pinCount; i++) {
     const px = -((pinCount - 1) / 2) * pinSpacing + i * pinSpacing;
-    const pin = new THREE.Mesh(new THREE.BoxGeometry(pinW, pinH, 0.008 * scale), goldMat);
-    pin.position.set(px, -H * 0.28, -D / 2 - 0.019 * scale);
+    const pin = new THREE.Mesh(new THREE.BoxGeometry(pinW, pinH, D * 0.06), goldMat);
+    pin.position.set(px, bayY - bayH * 0.04, backZ - D * 0.035);
     group.add(pin);
   }
 
-  // Plastic divider ribs between pins
+  // 8 raised matte-plastic divider fins between the 9 gold contact pins (+ outer walls)
   for (let i = 0; i <= pinCount; i++) {
     const rx = -(pinCount / 2) * pinSpacing + i * pinSpacing;
     const rib = new THREE.Mesh(
-      new THREE.BoxGeometry(0.016 * scale, bayH * 0.94, 0.022 * scale),
+      new THREE.BoxGeometry(pinSpacing * 0.22, bayH * 0.94, D * 0.14),
       shellMat,
     );
-    rib.position.set(rx, -H * 0.28, -D / 2 - 0.024 * scale);
+    rib.position.set(rx, bayY, backZ - D * 0.065);
     group.add(rib);
   }
 
-  // Back top molded Nintendo plate
-  const backPlate = new THREE.Mesh(
-    new THREE.PlaneGeometry(W * 0.78, H * 0.38),
-    new THREE.MeshStandardMaterial({
-      color: isRedShell ? 0xc20919 : 0x202329,
-      roughness: 0.5,
-    }),
-  );
-  backPlate.rotation.y = Math.PI;
-  backPlate.position.set(0, H * 0.21, -D / 2 - 0.017 * scale);
-  group.add(backPlate);
-
   return group;
 }
+
+/* ============================================================================
+ * 5. Main Interactive 3D Stage Component
+ * ============================================================================ */
 
 export function SwitchStage3D({
   titleZh,
@@ -540,13 +841,12 @@ export function SwitchStage3D({
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
 
-  // Refs for smooth animation without recreating WebGL context on mode change
   const stateRef = useRef({
     mode,
-    targetRotX: 0.1,
-    targetRotY: -0.46,
-    rotX: 0.1,
-    rotY: -0.46,
+    targetRotX: 0.08,
+    targetRotY: -0.42,
+    rotX: 0.08,
+    rotY: -0.42,
     velX: 0,
     velY: 0,
     openProgress: 0,
@@ -558,14 +858,14 @@ export function SwitchStage3D({
   useEffect(() => {
     stateRef.current.mode = mode;
     if (mode === 'open') {
-      stateRef.current.targetRotX = 0.12;
-      stateRef.current.targetRotY = -0.32;
+      stateRef.current.targetRotX = 0.09;
+      stateRef.current.targetRotY = -0.26;
     } else if (mode === 'cart') {
-      stateRef.current.targetRotX = 0.08;
-      stateRef.current.targetRotY = -0.35;
+      stateRef.current.targetRotX = 0.06;
+      stateRef.current.targetRotY = -0.34;
     } else {
-      stateRef.current.targetRotX = 0.1;
-      stateRef.current.targetRotY = -0.48;
+      stateRef.current.targetRotX = 0.08;
+      stateRef.current.targetRotY = -0.42;
     }
   }, [mode, resetToken]);
 
@@ -581,193 +881,269 @@ export function SwitchStage3D({
       return;
     }
 
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth || 360, container.clientHeight || 440);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.96;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const envTex = createStudioEnvironment(renderer);
     scene.environment = envTex;
 
     const camera = new THREE.PerspectiveCamera(
-      34,
+      32,
       (container.clientWidth || 360) / (container.clientHeight || 440),
       0.1,
       100,
     );
-    camera.position.set(0, 0.08, 4.7);
+    camera.position.set(0, 0.04, 4.95);
 
-    // Clean Nintendo-studio 3-point lighting
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xdbe3f0, 0.85);
+    // Balanced neutral studio 3-point lighting (no blown-out highlights or blue tint)
+    const hemi = new THREE.HemisphereLight(0xfdfefe, 0xe2e5ea, 0.52);
     scene.add(hemi);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
-    keyLight.position.set(3.2, 4.5, 4.8);
+    const keyLight = new THREE.DirectionalLight(0xfffdf9, 0.92);
+    keyLight.position.set(2.6, 3.8, 5.2);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.75);
-    rimLight.position.set(-4.0, 2.0, -3.5);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.32);
+    rimLight.position.set(-3.2, 1.8, -4.0);
     scene.add(rimLight);
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // Load cover & icon images asynchronously and update textures
-    let frontTex = createFrontCoverTexture(null, titleZh, cardType);
-    const spineTex = createSpineTexture(titleZh, cardType);
-    let backTex = createBackCoverTexture(null, titleZh, titleOriginal, publisher, releaseYear, titleId, cardType);
-    let cartLabelTex = createCartridgeLabelTexture(null, titleZh, titleId, cardType);
+    const grainTex = createPlasticGrainTexture();
+    let frontTex = createFrontCoverTexture(null, titleZh, cardType, maxAnisotropy);
+    const spineTex = createSpineTexture(titleZh, cardType, maxAnisotropy);
+    let backTex = createBackCoverTexture(null, titleZh, titleOriginal, publisher, releaseYear, titleId, cardType, maxAnisotropy);
+    let cartLabelTex = createCartridgeLabelTexture(null, titleZh, titleId, cardType, maxAnisotropy);
+    const cartBackTex = createCartridgeBackTexture(titleId, cardType, maxAnisotropy);
 
-    // --- 1. CASE GROUP (Exact 105 x 170 x 11 mm proportions scaled x1.42) ---
+    // --- 1. RETAIL SWITCH CASE (Exact 105 × 170 × 11 mm proportions, S = 1.42) ---
     const caseGroup = new THREE.Group();
     const S = 1.42;
-    const W = 1.05 * S;
-    const H = 1.70 * S;
-    const D = 0.115 * S;
+    const W = 1.05 * S; // 1.491
+    const H = 1.70 * S; // 2.414
+    const D = 0.11 * S; // 0.156
     const halfD = D / 2;
 
-    // Clear translucent polycarbonate plastic material
-    const clearPlasticMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf8fafc,
+    // Crystal-clear polypropylene outer shell material (only on rim & tray, never washing out cover)
+    const clearCaseRimMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf4f7fb,
       transparent: true,
-      // A real Switch case rim is clear: keep it barely visible so the printed
-      // sleeve is not washed out by a milky white film.
-      opacity: 0.09,
-      roughness: 0.12,
-      metalness: 0.02,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
-      ior: 1.49,
-      reflectivity: 0.9,
+      opacity: 0.28,
+      roughness: 0.16,
+      metalness: 0.0,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: 0.8,
       depthWrite: false,
     });
-    const trayPlasticMat = new THREE.MeshPhysicalMaterial({
+
+    const clearTrayMat = new THREE.MeshPhysicalMaterial({
       color: 0xeef2f7,
       transparent: true,
-      opacity: 0.82,
-      roughness: 0.25,
-      metalness: 0.02,
-      clearcoat: 0.7,
+      opacity: 0.72,
+      roughness: 0.24,
+      metalness: 0.0,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 0.65,
     });
 
-    // Back shell + interior tray (stationary half)
-    const backShellShape = createRoundedRectShape(W, H, 0.075);
-    const backShellGeo = new THREE.ExtrudeGeometry(backShellShape, {
+    const clipPlasticMat = new THREE.MeshStandardMaterial({
+      color: 0xd9dfe8,
+      roughness: 0.38,
+      metalness: 0.02,
+      envMapIntensity: 0.45,
+    });
+
+    // Back polypropylene tray
+    const shellShape = createRoundedRectShape(W, H, 0.072);
+    const backShellGeo = new THREE.ExtrudeGeometry(shellShape, {
       depth: halfD,
       bevelEnabled: true,
-      bevelThickness: 0.01,
-      bevelSize: 0.01,
-      bevelSegments: 2,
+      bevelThickness: 0.011,
+      bevelSize: 0.011,
+      bevelSegments: 3,
     });
     backShellGeo.translate(0, 0, -halfD);
-    const backShell = new THREE.Mesh(backShellGeo, trayPlasticMat);
+    const backShell = new THREE.Mesh(backShellGeo, clearTrayMat);
     caseGroup.add(backShell);
 
-    // Back printed cover sleeve (slightly inset from clear edge)
-    const sleeveW = W * 0.975;
-    const sleeveH = H * 0.98;
-    const backArtMat = new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.28, metalness: 0.02 });
+    // Subtle right-edge thumb-opening indent on the back shell
+    const thumbNotch = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.08, 0.08, 0.02, 16),
+      clipPlasticMat,
+    );
+    thumbNotch.rotation.z = Math.PI / 2;
+    thumbNotch.position.set(W / 2 + 0.003, 0, -halfD * 0.2);
+    caseGroup.add(thumbNotch);
+
+    // Back printed cover insert (satin-gloss paper inside clear sleeve)
+    const sleeveW = W * 0.968;
+    const sleeveH = H * 0.976;
+    const backArtMat = new THREE.MeshPhysicalMaterial({
+      map: backTex,
+      roughness: 0.34,
+      metalness: 0.0,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.24,
+      envMapIntensity: 0.5,
+    });
     const backArt = new THREE.Mesh(new THREE.PlaneGeometry(sleeveW, sleeveH), backArtMat);
     backArt.rotation.y = Math.PI;
-    backArt.position.set(0, 0, -halfD - 0.011);
+    backArt.position.set(0, 0, -halfD - 0.012);
     caseGroup.add(backArt);
 
-    // Clear outer glossy sleeve over back
-    const clearBackSheet = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.985, H * 0.985), clearPlasticMat);
-    clearBackSheet.rotation.y = Math.PI;
-    clearBackSheet.position.set(0, 0, -halfD - 0.015);
-    caseGroup.add(clearBackSheet);
-
-    // Left Red Spine (authentic Nintendo Switch left spine!)
-    const spineMat = new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.28, metalness: 0.02 });
+    // Authentic Nintendo Red Left Spine
+    const spineMat = new THREE.MeshPhysicalMaterial({
+      map: spineTex,
+      roughness: 0.32,
+      metalness: 0.0,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.2,
+      envMapIntensity: 0.55,
+    });
     const spine = new THREE.Mesh(new THREE.PlaneGeometry(D * 0.96, sleeveH), spineMat);
     spine.rotation.y = -Math.PI / 2;
-    spine.position.set(-W / 2 - 0.011, 0, 0);
+    spine.position.set(-W / 2 - 0.012, 0, 0);
     caseGroup.add(spine);
 
-    // Interior cartridge clip cradle + miniature clipped cartridge (visible when opened!)
-    const cradle = new THREE.Mesh(
-      new THREE.BoxGeometry(0.72, 0.94, 0.03),
-      new THREE.MeshStandardMaterial({ color: 0xdbe2ec, roughness: 0.45 }),
-    );
-    cradle.position.set(0.02, -0.08, 0.008);
-    caseGroup.add(cradle);
+    // EXACT 1:1 REAL-WORLD CARTRIDGE INSIDE CASE (21 × 31 × 3.3 mm at S = 1.42!)
+    const realCartW = 0.21 * S; // 0.298 (20% of case width — true to real Switch!)
+    const realCartH = 0.31 * S; // 0.440 (18.2% of case height!)
+    const realCartD = 0.033 * S; // 0.047
 
-    const innerCart = buildCartridgeMesh(cartLabelTex, cardType, 0.88);
-    innerCart.position.set(0.1, -0.06, 0.01);
+    // Molded interior cartridge holder cradle (sits in lower-center of right tray, just like real Switch case)
+    const cradleY = -H * 0.14;
+    const cradleGroup = new THREE.Group();
+    cradleGroup.position.set(0.02, cradleY, 0.008);
+
+    const cradleBase = new THREE.Mesh(
+      new THREE.BoxGeometry(realCartW * 1.24, realCartH * 1.18, 0.014),
+      clipPlasticMat,
+    );
+    cradleGroup.add(cradleBase);
+
+    // Left & right retention snap walls around the 1:1 cartridge
+    const wallH = realCartH * 0.72;
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.016, wallH, realCartD * 0.9), clipPlasticMat);
+    leftWall.position.set(-realCartW * 0.56, 0, realCartD * 0.35);
+    cradleGroup.add(leftWall);
+
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.016, wallH, realCartD * 0.9), clipPlasticMat);
+    rightWall.position.set(realCartW * 0.56, 0, realCartD * 0.35);
+    cradleGroup.add(rightWall);
+
+    // Top stop bar & bottom finger scoop tab
+    const topStop = new THREE.Mesh(new THREE.BoxGeometry(realCartW * 0.8, 0.016, realCartD * 0.85), clipPlasticMat);
+    topStop.position.set(0, realCartH * 0.54, realCartD * 0.32);
+    cradleGroup.add(topStop);
+
+    caseGroup.add(cradleGroup);
+
+    const innerCart = buildCartridgeMesh(cartLabelTex, cartBackTex, grainTex, cardType, {
+      width: realCartW,
+      height: realCartH,
+      depth: realCartD,
+    });
+    innerCart.position.set(0.02, cradleY, 0.026);
     caseGroup.add(innerCart);
 
-    // Front Door Pivot on Left Hinge (x = -W/2) so the case physically opens!
+    // Front Door Pivot on Left Hinge (x = -W/2)
     const frontHinge = new THREE.Group();
     frontHinge.position.set(-W / 2, 0, 0);
     caseGroup.add(frontHinge);
 
-    const frontShellGeo = new THREE.ExtrudeGeometry(backShellShape, {
-      depth: halfD * 0.92,
+    const frontShellGeo = new THREE.ExtrudeGeometry(shellShape, {
+      depth: halfD * 0.9,
       bevelEnabled: true,
-      bevelThickness: 0.01,
-      bevelSize: 0.01,
-      bevelSegments: 2,
+      bevelThickness: 0.011,
+      bevelSize: 0.011,
+      bevelSegments: 3,
     });
-    const frontShell = new THREE.Mesh(frontShellGeo, clearPlasticMat);
+    const frontShell = new THREE.Mesh(frontShellGeo, clearCaseRimMat);
     frontShell.position.set(W / 2, 0, 0.004);
     frontHinge.add(frontShell);
 
-    // Front cover artwork (inset slightly inside the translucent clear case rim)
-    const frontArtMat = new THREE.MeshStandardMaterial({ map: frontTex, roughness: 0.24, metalness: 0.03 });
+    // Front cover artwork — crisp satin-gloss finish with zero milky haze
+    const frontArtMat = new THREE.MeshPhysicalMaterial({
+      map: frontTex,
+      roughness: 0.32,
+      metalness: 0.0,
+      clearcoat: 0.34,
+      clearcoatRoughness: 0.22,
+      envMapIntensity: 0.52,
+    });
     const frontArt = new THREE.Mesh(new THREE.PlaneGeometry(sleeveW, sleeveH), frontArtMat);
-    frontArt.position.set(W / 2, 0, halfD + 0.009);
+    frontArt.position.set(W / 2, 0, halfD + 0.011);
     frontHinge.add(frontArt);
 
-    // Inner front cover printed backing (so when opened, inside of front door looks clean)
+    // Clean inner front liner + 2 authentic booklet clips on the left inside door
     const innerFrontMat = new THREE.MeshStandardMaterial({
-      color: cardType === 'ns1' ? 0xf3f4f6 : 0xfef2f2,
-      roughness: 0.55,
+      color: cardType === 'ns1' ? 0xf2f4f8 : 0xfdf2f2,
+      roughness: 0.62,
+      envMapIntensity: 0.35,
     });
     const innerFront = new THREE.Mesh(new THREE.PlaneGeometry(sleeveW, sleeveH), innerFrontMat);
     innerFront.rotation.y = Math.PI;
-    innerFront.position.set(W / 2, 0, 0.004);
+    innerFront.position.set(W / 2, 0, 0.003);
     frontHinge.add(innerFront);
 
-    // Glossy clear film overlay in front of cover art
-    const clearFrontSheet = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.99, H * 0.99), clearPlasticMat);
-    clearFrontSheet.position.set(W / 2, 0, halfD + 0.015);
-    frontHinge.add(clearFrontSheet);
+    // Two molded transparent booklet clips on inside-left cover
+    [-0.58, 0.58].forEach((cy) => {
+      const clip = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.036, 0.022), clipPlasticMat);
+      clip.position.set(W - 0.14, cy, -0.008);
+      frontHinge.add(clip);
+    });
 
     rootGroup.add(caseGroup);
 
-    // --- 2. STANDALONE PHYSICAL CARTRIDGE GROUP ---
-    const cartGroup = buildCartridgeMesh(cartLabelTex, cardType, 1.32);
+    // --- 2. STANDALONE PHYSICAL CARTRIDGE (Exact 21 : 31 : 3.3 Ratio, Hero Showcase Scale) ---
+    const cartGroup = buildCartridgeMesh(cartLabelTex, cartBackTex, grainTex, cardType, {
+      width: 1.12,
+      height: 1.653,
+      depth: 0.176,
+    });
     cartGroup.visible = mode === 'cart';
     rootGroup.add(cartGroup);
 
-    // Async image loading
+    const applyLabelTexture = (nextTex: THREE.CanvasTexture) => {
+      cartLabelTex.dispose();
+      cartLabelTex = nextTex;
+      [cartGroup, innerCart].forEach((grp) => {
+        grp.traverse((obj) => {
+          if (obj instanceof THREE.Mesh && obj.name === 'cartridge-label') {
+            const mat = obj.material as THREE.MeshPhysicalMaterial;
+            mat.map = cartLabelTex;
+            mat.needsUpdate = true;
+          }
+        });
+      });
+    };
+
+    // Async image loading: coverUrl for front box; prefer iconUrl (square art) for cartridge sticker & back icon
     let disposed = false;
+    let hasDedicatedIcon = false;
+
     if (coverUrl) {
       const img = new Image();
       img.crossOrigin = 'anonymous';
       img.onload = () => {
         if (disposed) return;
-        const nextFront = createFrontCoverTexture(img, titleZh, cardType);
+        const nextFront = createFrontCoverTexture(img, titleZh, cardType, maxAnisotropy);
         frontTex.dispose();
         frontTex = nextFront;
         frontArtMat.map = frontTex;
         frontArtMat.needsUpdate = true;
 
-        const nextCart = createCartridgeLabelTexture(img, titleZh, titleId, cardType);
-        cartLabelTex.dispose();
-        cartLabelTex = nextCart;
-        // Update both standalone cartridge and inner clipped cartridge label textures
-        [cartGroup, innerCart].forEach((grp) => {
-          grp.traverse((obj) => {
-            if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial && obj.material.map) {
-              obj.material.map = cartLabelTex;
-              obj.material.needsUpdate = true;
-            }
-          });
-        });
+        // Use coverUrl for cartridge sticker only if no dedicated square icon loaded
+        if (!hasDedicatedIcon) {
+          applyLabelTexture(createCartridgeLabelTexture(img, titleZh, titleId, cardType, maxAnisotropy));
+        }
       };
       img.src = coverUrl;
     }
@@ -785,16 +1161,22 @@ export function SwitchStage3D({
           releaseYear,
           titleId,
           cardType,
+          maxAnisotropy,
         );
         backTex.dispose();
         backTex = nextBack;
         backArtMat.map = backTex;
         backArtMat.needsUpdate = true;
+
+        if (iconUrl) {
+          hasDedicatedIcon = true;
+          applyLabelTexture(createCartridgeLabelTexture(iconImg, titleZh, titleId, cardType, maxAnisotropy));
+        }
       };
       iconImg.src = iconUrl || coverUrl || '';
     }
 
-    // Pointer interaction (full 360° Y orbit + clamped X tilt + inertia)
+    // Smooth 360° pointer orbit with inertia
     const dom = renderer.domElement;
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
@@ -821,8 +1203,8 @@ export function SwitchStage3D({
       if (dom.hasPointerCapture(e.pointerId)) dom.releasePointerCapture(e.pointerId);
     };
     const onDoubleClick = () => {
-      stateRef.current.targetRotX = 0.1;
-      stateRef.current.targetRotY = stateRef.current.mode === 'open' ? -0.32 : -0.46;
+      stateRef.current.targetRotX = 0.08;
+      stateRef.current.targetRotY = stateRef.current.mode === 'open' ? -0.26 : -0.42;
       stateRef.current.velX = 0;
       stateRef.current.velY = 0;
     };
@@ -863,22 +1245,20 @@ export function SwitchStage3D({
       caseGroup.visible = !isCart;
       cartGroup.visible = isCart;
 
-      // Smooth open-case hinge animation (0 -> -112 degrees)
+      // Smooth open-case hinge animation (0 -> -112 deg)
       const targetOpen = s.mode === 'open' ? 1 : 0;
       s.openProgress += (targetOpen - s.openProgress) * 0.09;
       frontHinge.rotation.y = -s.openProgress * (Math.PI * 0.62);
-      // The clipped cartridge only makes sense once the lid is open.
-      innerCart.visible = s.openProgress > 0.06;
+      innerCart.visible = s.openProgress > 0.05;
+      cradleGroup.visible = s.openProgress > 0.05;
 
-      // Shift case slightly right when opened so both halves stay centered,
-      // and shrink it because an opened case spans roughly twice the width.
-      caseGroup.position.x = s.openProgress * 0.30;
-      caseGroup.scale.setScalar(1 - 0.36 * s.openProgress);
+      caseGroup.position.x = s.openProgress * 0.34;
+      caseGroup.scale.setScalar(1 - 0.32 * s.openProgress);
 
-      const floatY = Math.sin(t * 1.5) * 0.035;
+      const floatY = Math.sin(t * 1.4) * 0.028;
       rootGroup.position.y = floatY;
       rootGroup.rotation.x = s.rotX;
-      rootGroup.rotation.y = s.rotY + (!s.dragging ? Math.sin(t * 0.65) * 0.03 : 0);
+      rootGroup.rotation.y = s.rotY + (!s.dragging ? Math.sin(t * 0.6) * 0.025 : 0);
 
       renderer.render(scene, camera);
     };
@@ -893,12 +1273,13 @@ export function SwitchStage3D({
       dom.removeEventListener('pointerup', onPointerUp);
       dom.removeEventListener('pointercancel', onPointerUp);
       dom.removeEventListener('dblclick', onDoubleClick);
+      grainTex.dispose();
       frontTex.dispose();
       spineTex.dispose();
       backTex.dispose();
       cartLabelTex.dispose();
+      cartBackTex.dispose();
       envTex.dispose();
-      pmrem.dispose();
       renderer.dispose();
     };
   }, [titleZh, titleOriginal, publisher, releaseYear, titleId, coverUrl, iconUrl, cardType]);

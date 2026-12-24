@@ -25,8 +25,8 @@ interface GameCardProps {
 
 export function GameCard({ game, priority = false, showLowest = false }: GameCardProps) {
   const accent = accentForSlug(game.slug);
-  const coverSmall = mediaUrl(game.media.coverSmall ?? game.media.cover);
-  const cover = mediaUrl(game.media.cover);
+  // Always load coverSmall in grid cards so Retina screens don't download 150KB+ full covers
+  const coverThumb = mediaUrl(game.media.coverSmall ?? game.media.cover);
   const price = game.price;
   const isLowest =
     price?.finalPrice != null &&
@@ -44,14 +44,12 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
       aria-label={`查看 ${game.titleZh} 详情`}
     >
       <div className="game-card-art">
-        {coverSmall ? (
+        {coverThumb ? (
           <img
-            src={coverSmall}
-            srcSet={cover ? `${coverSmall} 380w, ${cover} 600w` : undefined}
-            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 240px"
+            src={coverThumb}
             alt={`${game.titleZh} 封面`}
             loading={priority ? 'eager' : 'lazy'}
-            fetchPriority={priority ? 'high' : 'auto'}
+            fetchPriority={priority ? 'high' : 'low'}
             decoding="async"
           />
         ) : (

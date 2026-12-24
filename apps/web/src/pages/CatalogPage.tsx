@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowUpDown, Filter, RotateCcw, Search } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import type { CardType, GameWithPrice } from '@cardradar/shared';
@@ -17,6 +17,8 @@ import {
 import { GameCard } from '../components/GameCard';
 import { useDocumentTitle } from '../hooks';
 import { cx, genreLabel } from '../utils';
+
+const PAGE_SIZE = 20;
 
 const SORT_OPTIONS = [
   { value: 'featured', label: '推荐优先' },
@@ -76,12 +78,8 @@ const PRICE_OPTIONS = [
   { value: '300plus', label: '¥300 以上' },
 ];
 
-function matchesQuery(game: GameWithPrice, query: string): boolean {
-  if (!query.trim()) return true;
-  const clean = (value: string) => value.toLowerCase().replace(/[\s™®©\-_:：·]+/g, '');
-  const needle = clean(query);
-  const haystack = clean([game.slug, game.titleZh, game.titleOriginal, ...(game.aliases ?? [])].join(' '));
-  return haystack.includes(needle);
+function cleanSearchText(value: string): string {
+  return value.toLowerCase().replace(/[\s™®©\-_:：·]+/g, '');
 }
 
 function matchesPrice(game: GameWithPrice, range: string): boolean {
@@ -129,7 +127,9 @@ export function CatalogPage() {
   const [data, setData] = useState<GamesResponse | null>(null);
   const [error, setError] = useState('');
   const [query, setQuery] = useState(searchParams.get('q') ?? '');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
+  const deferredQuery = useDeferredValue(query);
   const qParam = searchParams.get('q') ?? '';
   const sort = searchParams.get('sort') ?? 'featured';
   const platform = searchParams.get('platform') ?? '';
@@ -164,6 +164,24 @@ export function CatalogPage() {
     setQuery(qParam);
   }, [qParam]);
 
+  // Debounce URL query sync so typing stays instant without router thrashing
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed === qParam) return;
+    const timer = window.setTimeout(() => {
+      const next = new URLSearchParams(searchParams);
+      if (trimmed) next.set('q', trimmed);
+      else next.delete('q');
+      setSearchParams(next, { replace: true });
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [query, qParam, searchParams, setSearchParams]);
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [deferredQuery, sort, platform, region, cardType, excludeKeyCard, party, popularity, genre, score, priceRange]);
+
   const updateParam = (key: string, value: string) => {
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value);
@@ -175,22 +193,28 @@ export function CatalogPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const onQueryChange = (value: string) => {
-    setQuery(value);
-    const next = new URLSearchParams(searchParams);
-    if (value.trim()) next.set('q', value.trim());
-    else next.delete('q');
-    setSearchParams(next, { replace: true });
-  };
-
   const clearFilters = () => {
     setQuery('');
     setSearchParams(new URLSearchParams(), { replace: true });
   };
 
   const games = data?.games ?? [];
+
+  // Precompute normalized search haystack once per dataset load
+  const indexedGames = useMemo(
+    () =>
+      games.map((game) => ({
+        game,
+        haystack: cleanSearchText([game.slug, game.titleZh, game.titleOriginal, ...(game.aliases ?? [])].join(' ')),
+      })),
+    [games],
+  );
+
   const filtered = useMemo(() => {
-    let list = games.filter((game) => matchesQuery(game, qParam));
+    const needle = cleanSearchText(deferredQuery);
+    let list = needle
+      ? indexedGames.filter((item) => item.haystack.includes(needle)).map((item) => item.game)
+      : games;
     if (platform) list = list.filter((game) => game.platform === platform);
     if (genre) {
       const target = genre.toLowerCase();
@@ -202,7 +226,10 @@ export function CatalogPage() {
     if (party) list = list.filter((game) => game.party === party);
     if (popularity) list = list.filter((game) => game.popularity === popularity);
     return sortGames(list, sort);
-  }, [games, qParam, platform, genre, score, priceRange, sort, party, popularity]);
+  }, [indexedGames, games, deferredQuery, platform, genre, score, priceRange, sort, party, popularity]);
+
+  const visibleGames = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
+  const remainingCount = Math.max(0, filtered.length - visibleGames.length);
 
   const genres = useMemo(() => {
     const counts = new Map<string, number>();
@@ -221,7 +248,7 @@ export function CatalogPage() {
   }, [games, genre]);
 
   const hasFilters = Boolean(
-    qParam || sort !== 'featured' || platform || region || cardType || excludeKeyCard || genre || score || priceRange ||
+    query.trim() || sort !== 'featured' || platform || region || cardType || excludeKeyCard || genre || score || priceRange ||
     party || popularity,
   );
   const pricedCount = games.filter((game) => game.price?.finalPrice != null).length;
@@ -249,12 +276,12 @@ export function CatalogPage() {
           <Search size={19} aria-hidden="true" />
           <input
             value={query}
-            onChange={(event) => onQueryChange(event.target.value)}
+            onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索：塞尔达、马力欧、RPG…"
             aria-label="搜索卡带库"
           />
           {query && (
-            <button type="button" className="clear-input" onClick={() => onQueryChange('')} aria-label="清空搜索">
+            <button type="button" className="clear-input" onClick={() => setQuery('')} aria-label="清空搜索">
               ×
             </button>
           )}
@@ -454,11 +481,24 @@ export function CatalogPage() {
           </button>
         </div>
       ) : (
-        <div className="game-grid">
-          {filtered.map((game, index) => (
-            <GameCard key={game.id} game={game} priority={index < 4} showLowest />
-          ))}
-        </div>
+        <>
+          <div className="game-grid">
+            {visibleGames.map((game, index) => (
+              <GameCard key={game.id} game={game} priority={index < 4} showLowest />
+            ))}
+          </div>
+          {remainingCount > 0 && (
+            <div className="catalog-load-more">
+              <button
+                type="button"
+                className="button button-ghost"
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              >
+                加载更多（剩余 {remainingCount} 款）
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

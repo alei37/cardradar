@@ -19,5 +19,13 @@ export default defineConfig({
     target: 'es2022',
     sourcemap: false,
     cssCodeSplit: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ['three'],
+          router: ['react', 'react-dom', 'react-router-dom'],
+        },
+      },
+    },
   },
 });

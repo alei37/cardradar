@@ -16,7 +16,7 @@ Nintendo Switch / Switch 2 实体卡带价格雷达。价格只来自拼多多�
 - **卡带库**：搜索、平台/厂商（任天堂第一方 / 第三方）/热度（热门 / 普通 / 小众）/评分/价格/类型筛选、排序，筛选条件同步到 URL。
 - **游戏详情**：动态主色、3D 舞台、百亿补贴价格面板、价格走势图、社区历史好价（小黑盒）、在售报价、游戏档案、截图灯箱、官方宣传片外链、相关推荐。
 - **价格说明**：券前/券后口径、数据来源、更新节奏与不做什么，全部写清楚。
-- **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，页面 JS 约 105KB gzip。
+- **5Mbps 友好**：没有站内视频，图片全部 WebP，Vite 哈希静态资源长缓存，three / 路由分包，列表接口 gzip + ETag + compact 瘦身。
 - **移动端**：已有体检和优化计划，见 [docs/mobile-plan.md](docs/mobile-plan.md)。
 
 ## 本地运行
@@ -79,11 +79,11 @@ Dockerfile / docker-compose.yml / Caddyfile
 
 ## 数据与 API
 
-- `GET /api/games`：支持 `q / sort / platform / genre`、`party`（`first_party`/`third_party`）、`popularity`（`hot`/`normal`/`niche`）以及 `region`、`cardType`、`excludeKeyCard=1`、`minScore / maxScore`、`minPrice / maxPrice` 查询；响应 `filters` 里会返回可用的 `regions`、`cardTypes`、`parties` 与 `popularities`。
+- `GET /api/games`：支持 `q / sort / platform / genre`、`party`（`first_party`/`third_party`）、`popularity`（`hot`/`normal`/`niche`）以及 `region`、`cardType`、`excludeKeyCard=1`、`minScore / maxScore`、`minPrice / maxPrice` 查询；`compact=1` 时去除长描述/截图/宣传片字段，响应 `filters` 里会返回可用的 `regions`、`cardTypes`、`parties` 与 `popularities`。
 - `GET /api/games/:slug`：支持 `region / edition / cardType / excludeKeyCard=1`，返回游戏、价格摘要、历史、**社区历史好价（`communityHistory`）**、**变体列表（`variants`）**、在售报价、统计。变体之间价格完全隔离：低价钥匙卡或日版不会污染港版完整实体卡的走势。
 - `GET /api/stats`：收录数、已有报价数、快照数、最近更新时间。
 - `POST /api/ingest/observations`：采集器推送报价，可带 `region / edition / cardType`（缺省时按标题自动解析）。存在 `INGEST_TOKEN` 时要求 `Authorization: Bearer <token>`；`NODE_ENV=production` 且未配置 token 时直接关闭写入。
-- `/media/*`：WebP 媒体；带 7 天缓存与 stale-while-revalidate。
+- `/media/*`：WebP 媒体；带 30 天 `immutable` 缓存。
 - `/assets/*`：Vite 哈希资源；带一年 immutable 缓存。
 
 价格口径：
@@ -137,7 +137,7 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 ```
 nginx (443) → 127.0.0.1:8790 → node apps/server/dist/index.js
                                   ├── /api/*   Hono + node:sqlite
-                                  ├── /media/* data/media（WebP，7 天缓存）
+                                  ├── /media/* data/media（WebP，30 天缓存）
                                   └── /*       apps/web/dist + SPA 回退
 ```
 

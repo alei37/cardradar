@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Hono } from 'hono';
+import { compress } from 'hono/compress';
 import { cors } from 'hono/cors';
+import { etag } from 'hono/etag';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { z } from 'zod';
@@ -37,6 +39,9 @@ const app = new Hono();
 const WEB_DIST = path.join(ROOT, 'apps', 'web', 'dist');
 
 app.use('*', cors({ origin: '*', allowMethods: ['GET', 'POST', 'OPTIONS'], allowHeaders: ['Content-Type', 'Authorization'] }));
+// Gzip/Brotli compression for API JSON & JS/CSS/HTML assets (critical for low-bandwidth VPS)
+app.use('*', compress());
+app.use('/api/*', etag());
 
 app.get('/api/health', (c) =>
   c.json({
@@ -47,7 +52,10 @@ app.get('/api/health', (c) =>
   }),
 );
 
-app.get('/api/stats', (c) => c.json(getStats(db)));
+app.get('/api/stats', (c) => {
+  c.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
+  return c.json(getStats(db));
+});
 
 function normalize(value: string): string {
   return value.toLowerCase().replace(/[\s™®©\-_:：·]/g, '');
@@ -103,6 +111,7 @@ app.get('/api/games', (c) => {
   const popularity =
     popularityRaw === 'hot' || popularityRaw === 'normal' || popularityRaw === 'niche' ? popularityRaw : '';
   const featured = c.req.query('featured') === '1';
+  const compact = c.req.query('compact') === '1';
   const minScore = queryNumber(c.req.query('minScore'));
   const maxScore = queryNumber(c.req.query('maxScore'));
   const minPrice = queryNumber(c.req.query('minPrice'));
@@ -146,8 +155,21 @@ app.get('/api/games', (c) => {
 
   games = sortGames(games, sort);
 
+  // Compact mode strips long descriptions & screenshot arrays to cut catalog JSON payload by ~60%
+  const payloadGames = compact
+    ? games.map(({ descriptionOriginal: _do, descriptionSource: _ds, trailerTitle: _tt, media, ...rest }) => ({
+        ...rest,
+        media: {
+          cover: media.cover,
+          coverSmall: media.coverSmall,
+          icon: media.icon,
+        },
+      }))
+    : games;
+
+  c.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
   return c.json({
-    games,
+    games: payloadGames,
     stats: getStats(db),
     filters: {
       platforms: Array.from(new Set(allGames.map((game) => game.platform))),
@@ -172,6 +194,7 @@ app.get('/api/games/:slug', (c) => {
   const filter: VariantFilter | undefined =
     region || edition || cardType || excludeKeyCard ? { region, edition, cardType, excludeKeyCard } : undefined;
   const summary = getPriceSummaries(db, filter).get(game.id);
+  c.header('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
   return c.json({
     game: getGameWithPrice(db, game, summary),
     offers: getOffers(db, game.id, 30, filter),
@@ -240,7 +263,7 @@ app.post('/api/ingest/observations', async (c) => {
 app.use('/media/*', async (c, next) => {
   await next();
   if (c.res.status === 200 && !(c.res.headers.get('content-type') ?? '').includes('text/html')) {
-    c.header('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    c.header('Cache-Control', 'public, max-age=2592000, immutable');
   }
 });
 app.use('/assets/*', async (c, next) => {
@@ -266,6 +289,7 @@ app.notFound((c) => {
   if (fs.existsSync(path.join(WEB_DIST, 'index.html'))) {
     return c.body(fs.readFileSync(path.join(WEB_DIST, 'index.html'), 'utf8'), 200, {
       'content-type': 'text/html; charset=utf-8',
+      'cache-control': 'no-cache',
     });
   }
   return c.text('CardRadar API is running. Web UI is not built yet.', 404);
