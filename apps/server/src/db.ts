@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS games (
   aliases TEXT NOT NULL DEFAULT '[]',
   platform TEXT NOT NULL DEFAULT 'switch',
   card_type TEXT,
+  card_types TEXT,
   release_date TEXT,
   developer TEXT,
   publisher TEXT,
@@ -125,6 +126,9 @@ function migrateSchema(db: DB): void {
   if (!tableColumns(db, 'games').has('card_type')) {
     db.exec('ALTER TABLE games ADD COLUMN card_type TEXT');
   }
+  if (!tableColumns(db, 'games').has('card_types')) {
+    db.exec('ALTER TABLE games ADD COLUMN card_types TEXT');
+  }
   if (!tableColumns(db, 'listings').has('card_type')) {
     db.exec('ALTER TABLE listings ADD COLUMN card_type TEXT');
   }
@@ -183,6 +187,16 @@ function normalizeCardType(value: unknown, fallback: CardType = 'ns1'): CardType
 function gameFromRow(row: Record<string, unknown>): Game {
   const platform = row.platform === 'switch2' ? 'switch2' : 'switch';
   const defaultCard = defaultCardTypeForPlatform(platform);
+  const cardType = normalizeCardType(row.card_type, defaultCard);
+  const storedCardTypes = parseJson<unknown>(row.card_types, []);
+  const cardTypes = Array.isArray(storedCardTypes)
+    ? Array.from(
+        new Set(
+          storedCardTypes
+            .filter((value): value is CardType => value === 'ns1' || value === 'ns2_full' || value === 'ns2_hybrid' || value === 'key_card'),
+        ),
+      )
+    : [];
   return {
     id: String(row.id),
     slug: String(row.slug),
@@ -190,7 +204,8 @@ function gameFromRow(row: Record<string, unknown>): Game {
     titleOriginal: String(row.title_original),
     aliases: parseJson<string[]>(row.aliases, []),
     platform,
-    cardType: normalizeCardType(row.card_type, defaultCard),
+    cardType,
+    cardTypes: cardTypes.length > 0 ? cardTypes : [cardType],
     releaseDate: row.release_date ? String(row.release_date) : undefined,
     developer: row.developer ? String(row.developer) : undefined,
     publisher: row.publisher ? String(row.publisher) : undefined,
@@ -218,11 +233,11 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
   const now = new Date().toISOString();
   const statement = db.prepare(`
     INSERT INTO games (
-      id, slug, title_zh, title_original, aliases, platform, card_type, release_date, developer, publisher,
+      id, slug, title_zh, title_original, aliases, platform, card_type, card_types, release_date, developer, publisher,
       genres, description_zh, description_original, description_source, media, trailer_url,
       trailer_title, trailer_source, official_url, metacritic, title_id, nsu_id, featured,
       tracked, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       slug = excluded.slug,
       title_zh = excluded.title_zh,
@@ -230,6 +245,7 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
       aliases = excluded.aliases,
       platform = excluded.platform,
       card_type = excluded.card_type,
+      card_types = excluded.card_types,
       release_date = excluded.release_date,
       developer = excluded.developer,
       publisher = excluded.publisher,
@@ -253,6 +269,13 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
   try {
     for (const game of games) {
       const cardType = normalizeCardType(game.cardType, defaultCardTypeForPlatform(game.platform));
+      const cardTypes = Array.from(
+        new Set(
+          (game.cardTypes ?? [])
+            .filter((value): value is CardType => value === 'ns1' || value === 'ns2_full' || value === 'ns2_hybrid' || value === 'key_card'),
+        ),
+      );
+      if (cardTypes.length === 0) cardTypes.push(cardType);
       statement.run(
         game.id,
         game.slug,
@@ -261,6 +284,7 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
         JSON.stringify(Array.from(new Set([game.titleZh, game.titleOriginal, ...(game.aliases ?? [])]))),
         game.platform,
         cardType,
+        JSON.stringify(cardTypes),
         game.releaseDate ?? null,
         game.developer ?? null,
         game.publisher ?? null,

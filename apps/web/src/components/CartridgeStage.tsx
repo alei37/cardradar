@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Box, BookOpen, CreditCard, KeyRound, Move3d, RotateCcw } from 'lucide-react';
 import type { CardType, GameWithPrice } from '@cardradar/shared';
 import { defaultCardTypeForPlatform } from '@cardradar/shared';
@@ -18,28 +18,42 @@ interface CartridgeStageProps {
   game: GameWithPrice;
   variant?: 'hero' | 'detail';
   activeCardType?: CardType;
+  /** 该游戏实际存在的卡带形态（可由详情页的 variants 传入）。 */
+  extraCardTypes?: CardType[];
 }
 
 const PREVIEW_TYPES: { value: CardType; label: string }[] = [
   { value: 'ns1', label: 'NS1 黑卡' },
   { value: 'ns2_full', label: 'NS2 红卡' },
+  { value: 'ns2_hybrid', label: 'NS2 双兼容' },
   { value: 'key_card', label: '钥匙卡' },
 ];
 
-export function CartridgeStage({ game, variant = 'hero', activeCardType }: CartridgeStageProps) {
+export function CartridgeStage({ game, variant = 'hero', activeCardType, extraCardTypes }: CartridgeStageProps) {
   const cover = mediaUrl(game.media.cover ?? game.media.coverSmall);
   const coverSmall = mediaUrl(game.media.coverSmall ?? game.media.cover);
   const icon = mediaUrl(game.media.icon ?? game.media.coverSmall ?? game.media.cover);
   const accent = useDominantColor(coverSmall, accentForSlug(game.slug));
   const defaultType = activeCardType ?? game.cardType ?? defaultCardTypeForPlatform(game.platform);
+  const availableTypes = useMemo(() => {
+    const set = new Set<CardType>(game.cardTypes?.length ? game.cardTypes : [game.cardType ?? defaultCardTypeForPlatform(game.platform)]);
+    for (const type of game.price?.cardTypes ?? []) set.add(type);
+    for (const type of extraCardTypes ?? []) set.add(type);
+    if (activeCardType) set.add(activeCardType);
+    const ordered = PREVIEW_TYPES.filter((item) => set.has(item.value));
+    return ordered.length > 0 ? ordered : [{ value: defaultType, label: defaultType }];
+  }, [activeCardType, defaultType, extraCardTypes, game.cardType, game.cardTypes, game.price?.cardTypes]);
 
   const [mode, setMode] = useState<StageViewMode>('box');
   const [previewCardType, setPreviewCardType] = useState<CardType>(defaultType);
   const [resetToken, setResetToken] = useState(0);
 
   useEffect(() => {
-    setPreviewCardType(activeCardType ?? game.cardType ?? defaultCardTypeForPlatform(game.platform));
-  }, [activeCardType, game.cardType, game.platform, game.slug]);
+    const preferred = availableTypes.some((item) => item.value === defaultType)
+      ? defaultType
+      : availableTypes[0]!.value;
+    setPreviewCardType(preferred);
+  }, [availableTypes, defaultType, game.slug]);
 
   const style = {
     '--accent': accent,
@@ -122,23 +136,25 @@ export function CartridgeStage({ game, variant = 'hero', activeCardType }: Cartr
           </button>
         </div>
 
-        <div className="segmented segmented-subtle" role="group" aria-label="卡带外壳形态">
-          {PREVIEW_TYPES.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              className={cx(
-                previewCardType === item.value && 'is-active',
-                item.value === 'key_card' && 'is-keycard-btn',
-              )}
-              onClick={() => setPreviewCardType(item.value)}
-              aria-pressed={previewCardType === item.value}
-            >
-              {item.value === 'key_card' && <KeyRound size={12} />}
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {availableTypes.length > 1 && (
+          <div className="segmented segmented-subtle" role="group" aria-label="卡带外壳形态">
+            {availableTypes.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                className={cx(
+                  previewCardType === item.value && 'is-active',
+                  item.value === 'key_card' && 'is-keycard-btn',
+                )}
+                onClick={() => setPreviewCardType(item.value)}
+                aria-pressed={previewCardType === item.value}
+              >
+                {item.value === 'key_card' && <KeyRound size={12} />}
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         <button
           type="button"

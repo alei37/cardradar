@@ -1,142 +1,188 @@
 {
   "zelda-tears-of-the-kingdom": {
-    "videoId": "uHGShqcAHlQ",
-    "title": "The Legend of Zelda: Tears of the Kingdom – Official Trailer #3",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达传说 王国之泪 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "zelda-breath-of-the-wild": {
-    "videoId": "1rPxiXXxftE",
-    "title": "The Legend of Zelda: Breath of the Wild - Official Game Trailer - Nintendo E3 2016",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E6%97%B7%E9%87%8E%E4%B9%8B%E6%81%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达传说 旷野之息 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "super-mario-odyssey": {
-    "videoId": "wGQHQc_3ycE",
-    "title": "Super Mario Odyssey - Game Trailer - Nintendo E3 2017",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%20%E5%A5%A5%E5%BE%B7%E8%B5%9B%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧 奥德赛 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "mario-kart-8-deluxe": {
-    "videoId": "ZKB9FEXhJ68",
-    "title": "Mario Kart 8 Deluxe Overview Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%8D%A1%E4%B8%81%E8%BD%A68%20%E8%B1%AA%E5%8D%8E%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧卡丁车8 豪华版 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "animal-crossing-new-horizons": {
-    "videoId": "_3YNL0OWio0",
-    "title": "Animal Crossing: New Horizons - Nintendo Switch Trailer - Nintendo E3 2019",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%9B%86%E5%90%88%E5%95%A6%EF%BC%81%E5%8A%A8%E7%89%A9%E6%A3%AE%E5%8F%8B%E4%BC%9A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "集合啦！动物森友会 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "splatoon-3": {
-    "videoId": "GUYDXVDLmns",
-    "title": "Splatoon 3 - Announcement Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%96%AF%E6%99%AE%E6%8B%89%E9%81%813%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "斯普拉遁3 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "super-smash-bros-ultimate": {
-    "videoId": "WLu7e8RZoYc",
-    "title": "Super Smash Bros. Ultimate - Overview Trailer feat. The Announcer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E4%BB%BB%E5%A4%A9%E5%A0%82%E6%98%8E%E6%98%9F%E5%A4%A7%E4%B9%B1%E6%96%97%20%E7%89%B9%E5%88%AB%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "任天堂明星大乱斗 特别版 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "pokemon-scarlet": {
-    "videoId": "dAQBo9BGRdA",
-    "title": "Pokémon Scarlet & Pokémon Violet – Overview Trailer – Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E6%9C%B1%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 朱 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "pokemon-violet": {
-    "videoId": "dAQBo9BGRdA",
-    "title": "Pokémon Scarlet & Pokémon Violet – Overview Trailer – Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E7%B4%AB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦 紫 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "pokemon-legends-arceus": {
-    "videoId": "I4RynqpahT8",
-    "title": "Pokémon Legends: Arceus - Overview Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%E4%BC%A0%E8%AF%B4%20%E9%98%BF%E5%B0%94%E5%AE%99%E6%96%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "宝可梦传说 阿尔宙斯 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "xenoblade-chronicles-3": {
-    "videoId": "t-iNpDKuYb8",
-    "title": "Xenoblade Chronicles 3 - Announcement Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%BC%82%E5%BA%A6%E7%A5%9E%E5%89%913%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "异度神剑3 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "fire-emblem-engage": {
-    "videoId": "DMtDNA_kiZ4",
-    "title": "Fire Emblem Engage — Launch Trailer — Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%81%AB%E7%84%B0%E7%BA%B9%E7%AB%A0%20Engage%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "火焰纹章 Engage 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "kirby-forgotten-land": {
-    "videoId": "H3LAkr0ANgw",
-    "title": "Kirby and the Forgotten Land – Announcement Trailer – Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%98%9F%E4%B9%8B%E5%8D%A1%E6%AF%94%20%E6%8E%A2%E7%B4%A2%E5%8F%91%E7%8E%B0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "星之卡比 探索发现 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "metroid-dread": {
-    "videoId": "8NjCICl7dDo",
-    "title": "Metroid Dread – Announcement Trailer – Nintendo Switch | E3 2021",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%AF%86%E7%89%B9%E7%BD%97%E5%BE%B7%20%E7%94%9F%E5%AD%98%E6%81%90%E6%83%A7%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "密特罗德 生存恐惧 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "super-mario-bros-wonder": {
-    "videoId": "ljx3QQ4uApg",
-    "title": "Super Mario Bros. Wonder – Overview Trailer – Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%85%84%E5%BC%9F%20%E6%83%8A%E5%A5%87%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧兄弟 惊奇 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "pikmin-4": {
-    "videoId": "tqpbMLVa9EI",
-    "title": "Pikmin 4 – Overview Trailer – Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%9A%AE%E5%85%8B%E6%95%8F4%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "皮克敏4 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "bayonetta-3": {
-    "videoId": "pWSA4p8jprQ",
-    "title": "Bayonetta 3 - Overview Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%8C%8E%E5%A4%A9%E4%BD%BF%E9%AD%94%E5%A5%B33%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "猎天使魔女3 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "monster-hunter-rise": {
-    "videoId": "xLtxF5IV0Fg",
-    "title": "Monster Hunter Rise - Announcement Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%80%AA%E7%89%A9%E7%8C%8E%E4%BA%BA%20%E5%B4%9B%E8%B5%B7%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "怪物猎人 崛起 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "persona-5-royal": {
-    "videoId": "MDSXGIigC3Q",
-    "title": "Persona 5 Royal - Take Over Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A5%B3%E7%A5%9E%E5%BC%82%E9%97%BB%E5%BD%955%20%E7%9A%87%E5%AE%B6%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "女神异闻录5 皇家版 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "octopath-traveler-ii": {
-    "videoId": "-jXBsqSXD0U",
-    "title": "OCTOPATH TRAVELER II - Announcement Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%AD%A7%E8%B7%AF%E6%97%85%E4%BA%BA%20II%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "歧路旅人 II 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "stardew-valley": {
-    "videoId": "FjJx6u_5RdU",
-    "title": "Stardew Valley - Trailer (Nintendo Switch)",
-    "channel": "Nintendo UK"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E6%98%9F%E9%9C%B2%E8%B0%B7%E7%89%A9%E8%AF%AD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "星露谷物语 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "hollow-knight": {
-    "videoId": "kWo5g-tsBNk",
-    "title": "Hollow Knight - Launch Trailer - Nintendo E3 2018",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%A9%BA%E6%B4%9E%E9%AA%91%E5%A3%AB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "空洞骑士 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "hades": {
-    "videoId": "mD8x5xLHRho",
-    "title": "Hades - Launch Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%93%88%E8%BF%AA%E6%96%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "哈迪斯 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "nintendo-switch-sports": {
-    "videoId": "SqSMxb9txSw",
-    "title": "Nintendo Switch Sports - Launch Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E4%BB%BB%E5%A4%A9%E5%A0%82%E8%BF%90%E5%8A%A8%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "任天堂运动 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "mario-party-superstars": {
-    "videoId": "2jEq0F656aY",
-    "title": "Mario Party Superstars - Overview Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%B4%BE%E5%AF%B9%20%E8%B6%85%E7%BA%A7%E6%98%8E%E6%98%9F%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "马力欧派对 超级明星 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "luigis-mansion-3": {
-    "videoId": "rgldcSmxY5o",
-    "title": "Luigi’s Mansion 3 - Overview Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B7%AF%E6%98%93%E5%90%89%E6%B4%8B%E9%A6%863%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "路易吉洋馆3 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "dragon-quest-xi-s": {
-    "videoId": "PgfOu4dEIDw",
-    "title": "DRAGON QUEST XI S: Echoes of an Elusive Age - Definitive Age - Overview Trailer - Nintendo Switch",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%99XI%20S%20%E5%AF%BB%E8%A7%85%E9%80%9D%E5%8E%BB%E7%9A%84%E6%97%B6%E5%85%89%20%E5%86%B3%E5%AE%9A%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "勇者斗恶龙XI S 寻觅逝去的时光 决定版 官方宣传片",
+    "channel": "哔哩哔哩"
   },
   "fire-emblem-three-houses": {
-    "videoId": "rkux5h0PeXo",
-    "title": "Fire Emblem Three Houses - Official Game Trailer - Nintendo E3 2018",
-    "channel": "Nintendo of America"
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E7%81%AB%E7%84%B0%E7%BA%B9%E7%AB%A0%20%E9%A3%8E%E8%8A%B1%E9%9B%AA%E6%9C%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "火焰纹章 风花雪月 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-party-jamboree": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%B4%BE%E5%AF%B9%20%E7%A9%BA%E5%89%8D%E7%9B%9B%E4%BC%9A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧派对 空前盛会 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "the-legend-of-zelda-echoes-of-wisdom": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E6%99%BA%E6%85%A7%E7%9A%84%E5%86%8D%E7%8E%B0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "塞尔达传说 智慧的再现 官方宣传片",
+    "channel": "哔哩哔哩"
+  },
+  "super-mario-3d-world-bowsers-fury": {
+    "provider": "bilibili",
+    "url": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%203D%E4%B8%96%E7%95%8C%20%EF%BC%8B%20%E7%8B%82%E6%80%92%E4%B8%96%E7%95%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+    "title": "超级马力欧 3D世界 ＋ 狂怒世界 官方宣传片",
+    "channel": "哔哩哔哩"
   }
 }

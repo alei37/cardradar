@@ -321,6 +321,7 @@ async function buildGame(
     aliases: buildAliases(metadata.titleOriginal, metadata.titleZh, nlib?.name),
     platform,
     cardType: defaultCardTypeForPlatform(platform),
+    cardTypes: [defaultCardTypeForPlatform(platform)],
     releaseDate: nlib?.releaseDate ?? candidate.releaseDate,
     developer: nlib?.developer ?? undefined,
     publisher: nlib?.publisher ?? candidate.publisher,
@@ -375,6 +376,7 @@ export function mergeCatalog(existing: Game[], incoming: Game[]): { games: Game[
     if (current) {
       const merged: Game = { ...current };
       if (!merged.cardType) merged.cardType = game.cardType;
+      if (!merged.cardTypes?.length) merged.cardTypes = game.cardTypes;
       if (!merged.releaseDate) merged.releaseDate = game.releaseDate;
       if (!merged.publisher) merged.publisher = game.publisher;
       if (!merged.developer) merged.developer = game.developer;

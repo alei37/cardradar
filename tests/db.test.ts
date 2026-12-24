@@ -10,7 +10,9 @@ import {
   getPriceSummaries,
   getVariants,
   ingestObservations,
+  listGames,
   openDb,
+  seedFromCatalog,
 } from '../apps/server/src/db.ts';
 
 function makeDb() {
@@ -317,6 +319,54 @@ test('legacy databases are migrated in place without losing data', () => {
     assert.deepEqual(summary?.regions, ['港版']);
   } finally {
     migrated.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('catalog cardTypes round-trip through games table and migration', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cardradar-cardtypes-'));
+  const catalogPath = path.join(dir, 'catalog.json');
+  fs.writeFileSync(
+    catalogPath,
+    JSON.stringify({
+      games: [
+        {
+          id: 'ct-1',
+          slug: 'only-ns1',
+          titleZh: '只有黑卡',
+          titleOriginal: 'Only NS1',
+          aliases: [],
+          platform: 'switch',
+          cardType: 'ns1',
+          cardTypes: ['ns1'],
+          genres: [],
+          media: {},
+        },
+        {
+          id: 'ct-2',
+          slug: 'both-forms',
+          titleZh: '黑卡和红卡',
+          titleOriginal: 'Both Forms',
+          aliases: [],
+          platform: 'switch',
+          cardType: 'ns1',
+          cardTypes: ['ns1', 'ns2_full'],
+          genres: [],
+          media: {},
+        },
+      ],
+    }),
+  );
+  const db = openDb(path.join(dir, 'test.db'));
+  try {
+    seedFromCatalog(db, catalogPath);
+    const games = listGames(db);
+    const onlyNs1 = games.find((game) => game.slug === 'only-ns1');
+    const both = games.find((game) => game.slug === 'both-forms');
+    assert.deepEqual(onlyNs1?.cardTypes, ['ns1']);
+    assert.deepEqual(both?.cardTypes, ['ns1', 'ns2_full']);
+  } finally {
+    db.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });

@@ -103,6 +103,7 @@ test('renew refreshes heartbeat and fails after the lock is stolen', async () =>
   try {
     const lock = new ProfileLock(lockPath, 'cli');
     const first = await lock.acquire();
+    await new Promise((resolve) => setTimeout(resolve, 5));
     const renewed = await lock.renew();
     assert.notEqual(renewed.heartbeatAt, first.heartbeatAt);
 

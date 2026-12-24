@@ -32,9 +32,9 @@
           "/media/zelda-tears-of-the-kingdom-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=uHGShqcAHlQ",
-      "trailerTitle": "The Legend of Zelda: Tears of the Kingdom – Official Trailer #3",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E7%8E%8B%E5%9B%BD%E4%B9%8B%E6%B3%AA%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "塞尔达传说 王国之泪 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=The%20Legend%20of%20Zelda%3A%20Tears%20of%20the%20Kingdom",
       "metacritic": {
         "score": 96,
@@ -49,7 +49,10 @@
       "nsuId": "70010000063714",
       "featured": true,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01007EF00011E000",
@@ -83,9 +86,9 @@
           "/media/zelda-breath-of-the-wild-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=1rPxiXXxftE",
-      "trailerTitle": "The Legend of Zelda: Breath of the Wild - Official Game Trailer - Nintendo E3 2016",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E6%97%B7%E9%87%8E%E4%B9%8B%E6%81%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "塞尔达传说 旷野之息 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=The%20Legend%20of%20Zelda%3A%20Breath%20of%20the%20Wild",
       "metacritic": {
         "score": 97,
@@ -100,7 +103,10 @@
       "nsuId": "70010000000025",
       "featured": true,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100000000010000",
@@ -132,9 +138,9 @@
           "/media/super-mario-odyssey-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=wGQHQc_3ycE",
-      "trailerTitle": "Super Mario Odyssey - Game Trailer - Nintendo E3 2017",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%20%E5%A5%A5%E5%BE%B7%E8%B5%9B%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "超级马力欧 奥德赛 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Super%20Mario%20Odyssey",
       "metacritic": {
         "score": 97,
@@ -149,7 +155,10 @@
       "nsuId": "70010000001130",
       "featured": true,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100152000022000",
@@ -182,9 +191,9 @@
           "/media/mario-kart-8-deluxe-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=ZKB9FEXhJ68",
-      "trailerTitle": "Mario Kart 8 Deluxe Overview Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%8D%A1%E4%B8%81%E8%BD%A68%20%E8%B1%AA%E5%8D%8E%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "马力欧卡丁车8 豪华版 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Mario%20Kart%208%20Deluxe",
       "metacritic": {
         "score": 92,
@@ -199,7 +208,10 @@
       "nsuId": "70010000000153",
       "featured": true,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01006F8002326000",
@@ -230,9 +242,9 @@
           "/media/animal-crossing-new-horizons-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=_3YNL0OWio0",
-      "trailerTitle": "Animal Crossing: New Horizons - Nintendo Switch Trailer - Nintendo E3 2019",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E9%9B%86%E5%90%88%E5%95%A6%EF%BC%81%E5%8A%A8%E7%89%A9%E6%A3%AE%E5%8F%8B%E4%BC%9A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "集合啦！动物森友会 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Animal%20Crossing%3A%20New%20Horizons",
       "metacritic": {
         "score": 90,
@@ -247,7 +259,10 @@
       "nsuId": "70010000027619",
       "featured": true,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100C2500FC20000",
@@ -280,9 +295,9 @@
           "/media/splatoon-3-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=GUYDXVDLmns",
-      "trailerTitle": "Splatoon 3 - Announcement Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%96%AF%E6%99%AE%E6%8B%89%E9%81%813%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "斯普拉遁3 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Splatoon%203",
       "metacritic": {
         "score": 83,
@@ -297,7 +312,10 @@
       "nsuId": "70010000046395",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01006A800016E000",
@@ -330,9 +348,9 @@
           "/media/super-smash-bros-ultimate-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=WLu7e8RZoYc",
-      "trailerTitle": "Super Smash Bros. Ultimate - Overview Trailer feat. The Announcer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E4%BB%BB%E5%A4%A9%E5%A0%82%E6%98%8E%E6%98%9F%E5%A4%A7%E4%B9%B1%E6%96%97%20%E7%89%B9%E5%88%AB%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "任天堂明星大乱斗 特别版 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Super%20Smash%20Bros.%20Ultimate",
       "metacritic": {
         "score": 93,
@@ -347,7 +365,10 @@
       "nsuId": "70010000012332",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100A3D008C5C000",
@@ -379,9 +400,9 @@
           "/media/pokemon-scarlet-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=dAQBo9BGRdA",
-      "trailerTitle": "Pokémon Scarlet & Pokémon Violet – Overview Trailer – Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E6%9C%B1%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "宝可梦 朱 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Pok%C3%A9mon%20Scarlet",
       "metacritic": {
         "score": 72,
@@ -396,7 +417,10 @@
       "nsuId": "70010000053966",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01008F6008C5E000",
@@ -428,9 +452,9 @@
           "/media/pokemon-violet-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=dAQBo9BGRdA",
-      "trailerTitle": "Pokémon Scarlet & Pokémon Violet – Overview Trailer – Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%20%E7%B4%AB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "宝可梦 紫 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Pok%C3%A9mon%20Violet",
       "metacritic": {
         "score": 71,
@@ -445,7 +469,10 @@
       "nsuId": "70010000053971",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01001F5010DFA000",
@@ -477,9 +504,9 @@
           "/media/pokemon-legends-arceus-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=I4RynqpahT8",
-      "trailerTitle": "Pokémon Legends: Arceus - Overview Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%AE%9D%E5%8F%AF%E6%A2%A6%E4%BC%A0%E8%AF%B4%20%E9%98%BF%E5%B0%94%E5%AE%99%E6%96%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "宝可梦传说 阿尔宙斯 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Pok%C3%A9mon%20Legends%3A%20Arceus",
       "metacritic": {
         "score": 83,
@@ -494,7 +521,10 @@
       "nsuId": "70010000039945",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "010074F013262000",
@@ -525,9 +555,9 @@
           "/media/xenoblade-chronicles-3-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=t-iNpDKuYb8",
-      "trailerTitle": "Xenoblade Chronicles 3 - Announcement Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%BC%82%E5%BA%A6%E7%A5%9E%E5%89%913%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "异度神剑3 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Xenoblade%20Chronicles%203",
       "metacritic": {
         "score": 89,
@@ -542,7 +572,10 @@
       "nsuId": "70010000053336",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100A6301214E000",
@@ -574,9 +607,9 @@
           "/media/fire-emblem-engage-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=DMtDNA_kiZ4",
-      "trailerTitle": "Fire Emblem Engage — Launch Trailer — Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%81%AB%E7%84%B0%E7%BA%B9%E7%AB%A0%20Engage%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "火焰纹章 Engage 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Fire%20Emblem%20Engage",
       "metacritic": {
         "score": 80,
@@ -591,7 +624,10 @@
       "nsuId": "70010000058802",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01004D300C5AE000",
@@ -623,9 +659,9 @@
           "/media/kirby-forgotten-land-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=H3LAkr0ANgw",
-      "trailerTitle": "Kirby and the Forgotten Land – Announcement Trailer – Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%98%9F%E4%B9%8B%E5%8D%A1%E6%AF%94%20%E6%8E%A2%E7%B4%A2%E5%8F%91%E7%8E%B0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "星之卡比 探索发现 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Kirby%20and%20the%20Forgotten%20Land",
       "metacritic": {
         "score": 85,
@@ -640,7 +676,10 @@
       "nsuId": "70010000046405",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "010093801237C000",
@@ -672,9 +711,9 @@
           "/media/metroid-dread-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=8NjCICl7dDo",
-      "trailerTitle": "Metroid Dread – Announcement Trailer – Nintendo Switch | E3 2021",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%AF%86%E7%89%B9%E7%BD%97%E5%BE%B7%20%E7%94%9F%E5%AD%98%E6%81%90%E6%83%A7%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "密特罗德 生存恐惧 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Metroid%20Dread",
       "metacritic": {
         "score": 88,
@@ -689,7 +728,10 @@
       "nsuId": "70010000042924",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "010015100B514000",
@@ -721,9 +763,9 @@
           "/media/super-mario-bros-wonder-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=ljx3QQ4uApg",
-      "trailerTitle": "Super Mario Bros. Wonder – Overview Trailer – Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E5%85%84%E5%BC%9F%20%E6%83%8A%E5%A5%87%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "超级马力欧兄弟 惊奇 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Super%20Mario%20Bros.%20Wonder",
       "metacritic": {
         "score": 92,
@@ -738,7 +780,10 @@
       "nsuId": "70010000068688",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100B7C00933A000",
@@ -771,9 +816,9 @@
           "/media/pikmin-4-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=tqpbMLVa9EI",
-      "trailerTitle": "Pikmin 4 – Overview Trailer – Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%9A%AE%E5%85%8B%E6%95%8F4%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "皮克敏4 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Pikmin%204",
       "metacritic": {
         "score": 87,
@@ -788,7 +833,10 @@
       "nsuId": "70010000005308",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01004A4010FEA000",
@@ -819,9 +867,9 @@
           "/media/bayonetta-3-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=pWSA4p8jprQ",
-      "trailerTitle": "Bayonetta 3 - Overview Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%8C%8E%E5%A4%A9%E4%BD%BF%E9%AD%94%E5%A5%B33%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "猎天使魔女3 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Bayonetta%203",
       "metacritic": {
         "score": 86,
@@ -836,7 +884,10 @@
       "nsuId": "70010000046400",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100B04011742000",
@@ -867,9 +918,9 @@
           "/media/monster-hunter-rise-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=xLtxF5IV0Fg",
-      "trailerTitle": "Monster Hunter Rise - Announcement Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%80%AA%E7%89%A9%E7%8C%8E%E4%BA%BA%20%E5%B4%9B%E8%B5%B7%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "怪物猎人 崛起 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Monster%20Hunter%20Rise",
       "metacritic": {
         "score": 88,
@@ -884,7 +935,10 @@
       "nsuId": "70010000029016",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01005CA01580E000",
@@ -915,9 +969,9 @@
           "/media/persona-5-royal-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=MDSXGIigC3Q",
-      "trailerTitle": "Persona 5 Royal - Take Over Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%A5%B3%E7%A5%9E%E5%BC%82%E9%97%BB%E5%BD%955%20%E7%9A%87%E5%AE%B6%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "女神异闻录5 皇家版 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Persona%205%20Royal",
       "metacritic": {
         "score": 94,
@@ -932,7 +986,10 @@
       "nsuId": "70010000043147",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100A3501946E000",
@@ -963,9 +1020,9 @@
           "/media/octopath-traveler-ii-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=-jXBsqSXD0U",
-      "trailerTitle": "OCTOPATH TRAVELER II - Announcement Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%AD%A7%E8%B7%AF%E6%97%85%E4%BA%BA%20II%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "歧路旅人 II 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Octopath%20Traveler%20II",
       "metacritic": {
         "score": 85,
@@ -980,7 +1037,10 @@
       "nsuId": "70010000058128",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100E65002BB8000",
@@ -1012,9 +1072,9 @@
           "/media/stardew-valley-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=FjJx6u_5RdU",
-      "trailerTitle": "Stardew Valley - Trailer (Nintendo Switch)",
-      "trailerSource": "Nintendo UK",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E6%98%9F%E9%9C%B2%E8%B0%B7%E7%89%A9%E8%AF%AD%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "星露谷物语 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Stardew%20Valley",
       "metacritic": {
         "score": 87,
@@ -1029,7 +1089,10 @@
       "nsuId": "70010000001801",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100633007D48000",
@@ -1062,9 +1125,9 @@
           "/media/hollow-knight-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=kWo5g-tsBNk",
-      "trailerTitle": "Hollow Knight - Launch Trailer - Nintendo E3 2018",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%A9%BA%E6%B4%9E%E9%AA%91%E5%A3%AB%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "空洞骑士 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Hollow%20Knight",
       "metacritic": {
         "score": 90,
@@ -1079,7 +1142,10 @@
       "nsuId": "70010000003208",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100535012974000",
@@ -1112,9 +1178,9 @@
           "/media/hades-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=mD8x5xLHRho",
-      "trailerTitle": "Hades - Launch Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%93%88%E8%BF%AA%E6%96%AF%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "哈迪斯 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Hades",
       "metacritic": {
         "score": 93,
@@ -1129,7 +1195,10 @@
       "nsuId": "70010000033131",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100D2F00D5C0000",
@@ -1162,9 +1231,9 @@
           "/media/nintendo-switch-sports-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=SqSMxb9txSw",
-      "trailerTitle": "Nintendo Switch Sports - Launch Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E4%BB%BB%E5%A4%A9%E5%A0%82%E8%BF%90%E5%8A%A8%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "任天堂运动 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Nintendo%20Switch%20Sports",
       "metacritic": {
         "score": 72,
@@ -1179,7 +1248,10 @@
       "nsuId": "70010000049931",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01006FE013472000",
@@ -1211,9 +1283,9 @@
           "/media/mario-party-superstars-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=2jEq0F656aY",
-      "trailerTitle": "Mario Party Superstars - Overview Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%B4%BE%E5%AF%B9%20%E8%B6%85%E7%BA%A7%E6%98%8E%E6%98%9F%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "马力欧派对 超级明星 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Mario%20Party%20Superstars",
       "metacritic": {
         "score": 80,
@@ -1228,7 +1300,10 @@
       "nsuId": "70010000042934",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100DCA0064A6000",
@@ -1260,9 +1335,9 @@
           "/media/luigis-mansion-3-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=rgldcSmxY5o",
-      "trailerTitle": "Luigi’s Mansion 3 - Overview Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E8%B7%AF%E6%98%93%E5%90%89%E6%B4%8B%E9%A6%863%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "路易吉洋馆3 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Luigi%27s%20Mansion%203",
       "metacritic": {
         "score": 86,
@@ -1277,7 +1352,10 @@
       "nsuId": "70010000001620",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "01006C300E9F0000",
@@ -1309,9 +1387,9 @@
           "/media/dragon-quest-xi-s-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=PgfOu4dEIDw",
-      "trailerTitle": "DRAGON QUEST XI S: Echoes of an Elusive Age - Definitive Age - Overview Trailer - Nintendo Switch",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%8B%87%E8%80%85%E6%96%97%E6%81%B6%E9%BE%99XI%20S%20%E5%AF%BB%E8%A7%85%E9%80%9D%E5%8E%BB%E7%9A%84%E6%97%B6%E5%85%89%20%E5%86%B3%E5%AE%9A%E7%89%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "勇者斗恶龙XI S 寻觅逝去的时光 决定版 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Dragon%20Quest%20XI%20S%3A%20Echoes%20of%20an%20Elusive%20Age%20-%20Definitive%20Edition",
       "metacritic": {
         "score": 91,
@@ -1326,7 +1404,10 @@
       "nsuId": "70010000021451",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "010055D009F78000",
@@ -1358,9 +1439,9 @@
           "/media/fire-emblem-three-houses-screen-2.webp"
         ]
       },
-      "trailerUrl": "https://www.youtube.com/watch?v=rkux5h0PeXo",
-      "trailerTitle": "Fire Emblem Three Houses - Official Game Trailer - Nintendo E3 2018",
-      "trailerSource": "Nintendo of America",
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E7%81%AB%E7%84%B0%E7%BA%B9%E7%AB%A0%20%E9%A3%8E%E8%8A%B1%E9%9B%AA%E6%9C%88%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "火焰纹章 风花雪月 官方宣传片",
+      "trailerSource": "哔哩哔哩",
       "officialUrl": "https://www.nintendo.com/us/search/?q=Fire%20Emblem%3A%20Three%20Houses",
       "metacritic": {
         "score": 89,
@@ -1375,7 +1456,10 @@
       "nsuId": "70010000007606",
       "featured": false,
       "tracked": true,
-      "cardType": "ns1"
+      "cardType": "ns1",
+      "cardTypes": [
+        "ns1"
+      ]
     },
     {
       "id": "0100965017338000",
@@ -1419,7 +1503,13 @@
       "titleId": "0100965017338000",
       "nsuId": "70010000084608",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardTypes": [
+        "ns1"
+      ],
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%E6%B4%BE%E5%AF%B9%20%E7%A9%BA%E5%89%8D%E7%9B%9B%E4%BC%9A%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "超级马力欧派对 空前盛会 官方宣传片",
+      "trailerSource": "哔哩哔哩"
     },
     {
       "id": "01008CF01BAAC000",
@@ -1464,7 +1554,13 @@
       "titleId": "01008CF01BAAC000",
       "nsuId": "70010000084618",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardTypes": [
+        "ns1"
+      ],
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E5%A1%9E%E5%B0%94%E8%BE%BE%E4%BC%A0%E8%AF%B4%20%E6%99%BA%E6%85%A7%E7%9A%84%E5%86%8D%E7%8E%B0%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "塞尔达传说 智慧的再现 官方宣传片",
+      "trailerSource": "哔哩哔哩"
     },
     {
       "id": "010028600EBDA000",
@@ -1507,7 +1603,13 @@
       "titleId": "010028600EBDA000",
       "nsuId": "70010000034439",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardTypes": [
+        "ns1"
+      ],
+      "trailerUrl": "https://search.bilibili.com/video?keyword=%E8%B6%85%E7%BA%A7%E9%A9%AC%E5%8A%9B%E6%AC%A7%203D%E4%B8%96%E7%95%8C%20%EF%BC%8B%20%E7%8B%82%E6%80%92%E4%B8%96%E7%95%8C%20%E5%AE%98%E6%96%B9%E5%AE%A3%E4%BC%A0%E7%89%87",
+      "trailerTitle": "超级马力欧 3D世界 ＋ 狂怒世界 官方宣传片",
+      "trailerSource": "哔哩哔哩"
     }
   ]
 }

@@ -226,7 +226,12 @@ export function GamePage() {
 
       <section className="detail-hero">
         <div className="detail-stage-column">
-          <CartridgeStage game={game} variant="detail" activeCardType={activeCardType} />
+          <CartridgeStage
+              game={game}
+              variant="detail"
+              activeCardType={activeCardType}
+              extraCardTypes={variants.map((variant) => variant.cardType)}
+            />
         </div>
         <div className="detail-copy">
           <div className="detail-badges">
@@ -583,7 +588,7 @@ export function GamePage() {
               </em>
             </span>
           </a>
-          <p className="trailer-note">宣传片不在本站托管，点击会在新窗口打开来源页面；不使用视频流量拖慢网页。</p>
+          <p className="trailer-note">宣传片默认打开哔哩哔哩来源，不在本站托管，也不会用视频流量拖慢网页。</p>
         </section>
       )}
 

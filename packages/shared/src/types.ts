@@ -30,6 +30,8 @@ export interface Game {
   aliases: string[];
   platform: Platform;
   cardType?: CardType;
+  /** 该游戏实际存在的卡带形态（如只有 NS1 黑卡，或同时有 NS2 红卡 / 双兼容 / 钥匙卡）。 */
+  cardTypes?: CardType[];
   releaseDate?: string;
   developer?: string;
   publisher?: string;

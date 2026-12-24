@@ -12,7 +12,7 @@ const MEDIA_DIR = path.join(DATA_DIR, 'media');
 const CACHE_DIR = path.join(DATA_DIR, '.cache', 'meta');
 const FORCE = process.argv.includes('--refresh');
 const CUSTOM_COVER_SLUGS = new Set(['persona-5-royal', 'hades', 'stardew-valley']);
-let TRAILER_MAP: Record<string, { videoId: string; title: string; channel: string }> = {};
+let TRAILER_MAP: Record<string, { provider?: string; url?: string; bvid?: string; title?: string; channel?: string }> = {};
 
 async function mapLimit<T, R>(items: T[], limit: number, task: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const results = new Array<R>(items.length);
@@ -138,7 +138,7 @@ async function buildGame(seed: SeedGame): Promise<Game> {
       icon: icon ?? nlib.icon ?? undefined,
       screenshots: [screen1, screen2].filter((value): value is string => Boolean(value)),
     },
-    trailerUrl: trailer ? `https://www.youtube.com/watch?v=${trailer.videoId}` : undefined,
+    trailerUrl: trailer?.url,
     trailerTitle: trailer?.title,
     trailerSource: trailer?.channel,
     officialUrl: `https://www.nintendo.com/us/search/?q=${encodeURIComponent(seed.titleOriginal)}`,
@@ -159,7 +159,7 @@ async function buildGame(seed: SeedGame): Promise<Game> {
 }
 
 async function main(): Promise<void> {
-  TRAILER_MAP = (await getJson<Record<string, { videoId: string; title: string; channel: string }>>(path.join(DATA_DIR, 'trailers.json'))) ?? {};
+  TRAILER_MAP = (await getJson<Record<string, { provider?: string; url?: string; bvid?: string; title?: string; channel?: string }>>(path.join(DATA_DIR, 'trailers.json'))) ?? {};
   await fs.mkdir(MEDIA_DIR, { recursive: true });
   await fs.mkdir(CACHE_DIR, { recursive: true });
   console.log(`Fetching ${SEED_GAMES.length} games...`);
