@@ -22,12 +22,13 @@ import sharp from 'sharp';
 import type { Game, Platform } from '@cardradar/shared';
 import { defaultCardTypeForPlatform } from '@cardradar/shared';
 import { downloadImage, mapLimit, readJson, writeJson } from './media.js';
-import { fetchNlibGame } from './providers/nintendo.js';
+import { fetchNlibChineseName, fetchNlibGame } from './providers/nintendo.js';
 import { fetchMetacriticGame } from './providers/metacritic.js';
 import { searchMetacriticGame } from './providers/metacritic-search.js';
 import {
   cleanTitle,
   loadTitleDbCandidates,
+  loadTitleDbChineseNames,
   type CandidateTitle,
 } from './providers/titledb.js';
 import { POPULAR_TITLES } from './popular.js';
@@ -38,6 +39,7 @@ const CATALOG_PATH = path.join(DATA_DIR, 'catalog.json');
 const MEDIA_DIR = path.join(DATA_DIR, 'media');
 const CACHE_DIR = path.join(DATA_DIR, '.cache');
 const TITLEDB_CACHE = path.join(CACHE_DIR, 'titledb', 'US.en.json');
+const TITLEDB_ZH_CACHE = path.join(CACHE_DIR, 'titledb', 'HK.zh.json');
 const STATE_PATH = path.join(CACHE_DIR, 'expand-state.json');
 const META_CACHE_DIR = path.join(CACHE_DIR, 'expand');
 const MANUAL_ZH_PATH = path.join(DATA_DIR, 'catalog-zh.json');
@@ -212,6 +214,7 @@ async function resolveCandidate(
   candidate: CandidateTitle,
   options: CliOptions,
   manualZh: Record<string, string>,
+  zhNames: Map<string, string>,
 ): Promise<CandidateMetadata> {
   const cacheFile = path.join(META_CACHE_DIR, `${candidate.titleId}.json`);
   const cached = options.refresh ? null : await readJson<CandidateMetadata>(cacheFile);
@@ -223,7 +226,14 @@ async function resolveCandidate(
   });
 
   const titleOriginal = cleanTitle(nlib?.name ?? candidate.name);
-  const titleZh = manualZh[candidate.titleId] ?? manualZh[titleOriginal] ?? titleOriginal;
+  // 中文名优先级：人工映射 > 港服中文索引 > Nlib 中文接口 > 英文原名
+  const nlibZh = zhNames.has(candidate.titleId) ? null : await fetchNlibChineseName(candidate.titleId);
+  const titleZh =
+    manualZh[candidate.titleId] ??
+    manualZh[titleOriginal] ??
+    zhNames.get(candidate.titleId) ??
+    nlibZh ??
+    titleOriginal;
 
   const search = await searchMetacriticGame(titleOriginal);
   let score: number | null = null;
@@ -404,6 +414,10 @@ async function main(): Promise<void> {
   const existingIds = new Set(existing.map((game) => game.id.toUpperCase()));
   const existingSlugs = new Set(existing.map((game) => game.slug));
   const manualZh = (await readJson<Record<string, string>>(MANUAL_ZH_PATH)) ?? {};
+  const zhNames = options.titleIds.length > 0
+    ? new Map<string, string>()
+    : await loadTitleDbChineseNames({ cacheFile: TITLEDB_ZH_CACHE, refresh: options.refresh });
+  if (zhNames.size > 0) console.log(`[expand] 港服中文索引命中 ${zhNames.size} 条可用的中文标题`);
   const state: ExpandState = (await readJson<ExpandState>(STATE_PATH)) ?? { done: {} };
 
   let candidates: CandidateTitle[];
@@ -458,7 +472,7 @@ async function main(): Promise<void> {
     index += 1;
     const position = index;
     try {
-      const metadata = await resolveCandidate(candidate, options, manualZh);
+      const metadata = await resolveCandidate(candidate, options, manualZh, zhNames);
       const result = await buildGame(candidate, metadata, options, takenSlugs);
       if (!result.game) {
         failures.push({ titleId: candidate.titleId, name: candidate.name, reason: result.reason ?? 'unknown' });

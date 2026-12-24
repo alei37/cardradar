@@ -18,6 +18,9 @@ export interface NlibGame {
 }
 
 const cache = new Map<string, NlibGame>();
+const zhCache = new Map<string, string | null>();
+
+const CJK = /[\u3400-\u9fff]/;
 
 export async function fetchNlibGame(tid: string, attempts = 3): Promise<NlibGame> {
   const cached = cache.get(tid);
@@ -40,4 +43,27 @@ export async function fetchNlibGame(tid: string, attempts = 3): Promise<NlibGame
     }
   }
   throw lastError instanceof Error ? lastError : new Error(`Nlib ${tid}: unknown error`);
+}
+
+/**
+ * 取 Nlib 的中文名（`?lang=zh`）。英文区标题往往没有中文资源，
+ * 因此返回 `null` 表示「没有中文名」，由调用方回退到其它来源。
+ */
+export async function fetchNlibChineseName(tid: string): Promise<string | null> {
+  if (zhCache.has(tid)) return zhCache.get(tid) ?? null;
+  try {
+    const response = await fetch(`https://api.nlib.cc/nx/${tid}?lang=zh`, {
+      headers: { 'user-agent': UA, accept: 'application/json' },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = (await response.json()) as { name?: string | null };
+    const name = data?.name?.trim() ?? '';
+    const value = CJK.test(name) ? name : null;
+    zhCache.set(tid, value);
+    return value;
+  } catch {
+    zhCache.set(tid, null);
+    return null;
+  }
 }

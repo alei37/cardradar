@@ -48,7 +48,8 @@
       "titleId": "0100F2C0115B6000",
       "nsuId": "70010000063714",
       "featured": true,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01007EF00011E000",
@@ -98,7 +99,8 @@
       "titleId": "01007EF00011E000",
       "nsuId": "70010000000025",
       "featured": true,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100000000010000",
@@ -146,7 +148,8 @@
       "titleId": "0100000000010000",
       "nsuId": "70010000001130",
       "featured": true,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100152000022000",
@@ -195,7 +198,8 @@
       "titleId": "0100152000022000",
       "nsuId": "70010000000153",
       "featured": true,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01006F8002326000",
@@ -242,7 +246,8 @@
       "titleId": "01006F8002326000",
       "nsuId": "70010000027619",
       "featured": true,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100C2500FC20000",
@@ -291,7 +296,8 @@
       "titleId": "0100C2500FC20000",
       "nsuId": "70010000046395",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01006A800016E000",
@@ -340,7 +346,8 @@
       "titleId": "01006A800016E000",
       "nsuId": "70010000012332",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100A3D008C5C000",
@@ -388,7 +395,8 @@
       "titleId": "0100A3D008C5C000",
       "nsuId": "70010000053966",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01008F6008C5E000",
@@ -436,7 +444,8 @@
       "titleId": "01008F6008C5E000",
       "nsuId": "70010000053971",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01001F5010DFA000",
@@ -484,7 +493,8 @@
       "titleId": "01001F5010DFA000",
       "nsuId": "70010000039945",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "010074F013262000",
@@ -531,7 +541,8 @@
       "titleId": "010074F013262000",
       "nsuId": "70010000053336",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100A6301214E000",
@@ -579,7 +590,8 @@
       "titleId": "0100A6301214E000",
       "nsuId": "70010000058802",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01004D300C5AE000",
@@ -627,7 +639,8 @@
       "titleId": "01004D300C5AE000",
       "nsuId": "70010000046405",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "010093801237C000",
@@ -675,7 +688,8 @@
       "titleId": "010093801237C000",
       "nsuId": "70010000042924",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "010015100B514000",
@@ -723,7 +737,8 @@
       "titleId": "010015100B514000",
       "nsuId": "70010000068688",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100B7C00933A000",
@@ -772,7 +787,8 @@
       "titleId": "0100B7C00933A000",
       "nsuId": "70010000005308",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01004A4010FEA000",
@@ -819,7 +835,8 @@
       "titleId": "01004A4010FEA000",
       "nsuId": "70010000046400",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100B04011742000",
@@ -866,7 +883,8 @@
       "titleId": "0100B04011742000",
       "nsuId": "70010000029016",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01005CA01580E000",
@@ -913,7 +931,8 @@
       "titleId": "01005CA01580E000",
       "nsuId": "70010000043147",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100A3501946E000",
@@ -960,7 +979,8 @@
       "titleId": "0100A3501946E000",
       "nsuId": "70010000058128",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100E65002BB8000",
@@ -1008,7 +1028,8 @@
       "titleId": "0100E65002BB8000",
       "nsuId": "70010000001801",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100633007D48000",
@@ -1057,7 +1078,8 @@
       "titleId": "0100633007D48000",
       "nsuId": "70010000003208",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100535012974000",
@@ -1106,7 +1128,8 @@
       "titleId": "0100535012974000",
       "nsuId": "70010000033131",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100D2F00D5C0000",
@@ -1155,7 +1178,8 @@
       "titleId": "0100D2F00D5C0000",
       "nsuId": "70010000049931",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01006FE013472000",
@@ -1203,7 +1227,8 @@
       "titleId": "01006FE013472000",
       "nsuId": "70010000042934",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100DCA0064A6000",
@@ -1251,7 +1276,8 @@
       "titleId": "0100DCA0064A6000",
       "nsuId": "70010000001620",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "01006C300E9F0000",
@@ -1299,7 +1325,8 @@
       "titleId": "01006C300E9F0000",
       "nsuId": "70010000021451",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "010055D009F78000",
@@ -1347,7 +1374,8 @@
       "titleId": "010055D009F78000",
       "nsuId": "70010000007606",
       "featured": false,
-      "tracked": true
+      "tracked": true,
+      "cardType": "ns1"
     },
     {
       "id": "0100965017338000",

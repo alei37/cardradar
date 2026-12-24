@@ -122,14 +122,15 @@ cardradar/
 ├─ packages/
 │  ├─ shared/                 # 现有：类型与价格工具
 │  ├─ catalog/                # 现有：目录扩容
-│  └─ pdd-core/               # NEW 跨端核心（不含 UI、不含网络框架）
-│     ├─ src/contracts.ts     # 冻结契约（本阶段交付）
-│     ├─ src/session/         # 会话状态机（M2.1）
-│     ├─ src/wallet/          # 券包标准化解析（M2.1）
-│     ├─ src/estimate/        # 券 × 商品匹配与预估（M2.1）
-│     ├─ src/claim/           # 任务编排器 + 熔断（M2.2）
-│     ├─ src/report/          # 脱敏报价上报器（M2.2）
-│     └─ src/adapters/        # 各端适配器（desktop / dsh / cli）
+│  └─ pdd-core/               # 跨端核心（不含 UI、不含浏览器依赖）
+│     ├─ src/contracts.ts         # 冻结契约
+│     ├─ src/profile-lock.ts      # 跨端 Profile 文件锁（M2.1 已实现）
+│     ├─ src/session-machine.ts   # 扫码登录状态机（M2.1 已实现）
+│     ├─ src/claim-orchestrator.ts# 领券编排 + 熔断（M2.1 已实现）
+│     ├─ src/estimator.ts         # 叠券预估纯函数（M2.1 已实现）
+│     ├─ src/reporter.ts          # 脱敏批次构造与上报（M2.1 已实现）
+│     ├─ src/wallet/              # 券包页面解析（M2.2，需适配器）
+│     └─ src/adapters/            # 各端适配器（desktop / dsh / cli，M2.2）
 ├─ tools/                     # 现有采集脚本
 └─ docs/
    ├─ architecture/multi-platform-coupon-design.md   # 本文
@@ -141,12 +142,13 @@ cardradar/
 | 层 | 目录 | 负责 | **禁止** |
 | --- | --- | --- | --- |
 | 契约 | `src/contracts.ts` | 全部类型与接口 | 出现实现代码 |
-| 会话 | `src/session/` | `SessionState` 流转、二维码生命周期 | 触碰商品页、提订单 |
-| 券包 | `src/wallet/` | 页面文本 → `CouponItem` 标准化、去重 | 保存原始 HTML、保存 Cookie |
-| 预估 | `src/estimate/` | `UserCouponWallet` × `PriceBaseline` → `PersonalizedPriceEstimate` | 发起网络请求 |
-| 编排 | `src/claim/` | `CouponClaimTask` 队列、退避、熔断 | 直接操作页面（必须经 `PddCoreAdapter`） |
-| 上报 | `src/report/` | `ObservationBatch` 组包、重试、脱敏校验 | 读取账号信息 |
-| 适配 | `src/adapters/` | 实现 `PddCoreAdapter` | 导出任何支付语义方法 |
+| 文件锁 | `src/profile-lock.ts` | `ProfileLock`：原子抢锁、心跳续租、陈旧锁自愈 | 读写 Profile 内容 |
+| 会话 | `src/session-machine.ts` | `SessionMachine`：`SessionState` 流转、二维码生命周期 | 触碰商品页、提订单 |
+| 券包 | `src/wallet/`（M2.2） | 页面文本 → `CouponItem` 标准化、去重 | 保存原始 HTML、保存 Cookie |
+| 预估 | `src/estimator.ts` | `UserCouponWallet` × `PriceBaseline` → `PersonalizedPriceEstimate` | 发起网络请求 |
+| 编排 | `src/claim-orchestrator.ts` | `CouponClaimTask` 队列、退避、熔断 | 直接操作页面（必须经 `PddCoreAdapter`） |
+| 上报 | `src/reporter.ts` | `ObservationBatch` 组包、白名单脱敏、重试 | 读取账号信息 |
+| 适配 | `src/adapters/`（M2.2） | 实现 `PddCoreAdapter` | 导出任何支付语义方法 |
 
 `pdd-core` 本身不依赖浏览器；所有页面操作都通过 `PddCoreAdapter` 注入，因此同一套编排逻辑可以在
 DSH 插件（复用宿主浏览器）、桌面端（自带 Chromium）、本地 CLI（Playwright 调试）里跑。
@@ -397,9 +399,11 @@ CI 追加三个测试：
 
 ### 5.3 运行期
 
-- **Profile 文件锁**：`~/.cardradar/profile.lock` 内容为 `{ pid, startedAt, heartbeatAt }`，
-  每 15 秒心跳；超过 90 秒无心跳视为陈旧锁可抢占。所有端（DSH 插件 / 桌面 sidecar / CLI）共用同一把锁，
-  这是「避免并发 Profile 损坏」的唯一入口。
+- **Profile 文件锁**：`~/.cardradar/profile.lock`，内容为
+  `{ pid, owner, acquiredAt, heartbeatAt, token }`（由 `ProfileLock` 写入，`token` 用于确认锁归属）。
+  每 15 秒心跳；超过 90 秒无心跳或持有进程已退出即判定为陈旧锁并安全抢占。
+  所有端（DSH 插件 / 桌面 sidecar / CLI）共用同一把锁，这是「避免并发 Profile 损坏」的唯一入口。
+  实现见 `packages/pdd-core/src/profile-lock.ts`。
 - **单实例守卫**：sidecar 启动即抢锁，抢不到直接退出并提示「已在运行」。
 - **Cookie 生命周期**：只在 `~/.cardradar/profile/` 内，权限 `0700`；任何序列化出口（日志、上报、
   崩溃上报）先过 `redact()`，命中 `PID`/`mobile_token`/`api_uid` 等键直接替换为 `***`。
@@ -412,13 +416,13 @@ CI 追加三个测试：
 
 ## 6. 分阶段路线图
 
-### M2.1 —— 契约冻结 + 只读能力（1.5 周）
+### M2.1 —— 契约冻结 + 纯逻辑引擎（**已完成**）
 
 | 项 | 内容 |
 | --- | --- |
 | 输入 | 本文 + `contracts.ts`；现有云端 API；`dsh-pdd-web-assistant` 的登录态实现 |
-| 输出 | `packages/pdd-core/src/{session,wallet,estimate}/`；DSH 插件骨架（能登录、能读券包、能算预估）；单测覆盖 1.2 节的 9 条规则 |
-| 可验证 | `pnpm --filter @cardradar/pdd-core build` 通过；给定券包 + 价格的快照测试结果稳定；`NEED_VERIFY` 能被正确置位并通知 |
+| 输出（已交付） | `src/contracts.ts`、`src/profile-lock.ts`、`src/session-machine.ts`、`src/claim-orchestrator.ts`、`src/estimator.ts`、`src/reporter.ts`；`tests/pdd-core/*` 共 6 个测试文件 |
+| 可验证（已通过） | `pnpm --filter @cardradar/pdd-core build`；`pnpm test` 61 条用例；`node tools/check-doc-contracts.mjs` 退出码 0 |
 | **不含** | 任何领券点击、任何上报 |
 
 ### M2.2 —— 领券编排 + 上报（2 周）
@@ -449,12 +453,37 @@ CI 追加三个测试：
 4. **两套价格口径硬分离**：`PriceBaseline` 上云、`PersonalizedPriceEstimate` 不出本机，从数据结构层面避免「个人券价格」污染公开数据。
 5. **文件锁而非进程锁**：跨端共享同一 Profile 时，只有文件锁能在崩溃后自愈（心跳超时抢占）。
 
-## 附录 B：待确认的决策点
+## 附录 B：已确认决策（ADR）
 
-1. 桌面端 sidecar 的本地端口是否强制 TLS（自签）？目前倾向「仅监听 127.0.0.1 + 一次性 token」。
-2. DSH 面板是否允许内嵌 3D 卡带柜 iframe？目前倾向外链打开，避免 WebGL 在宿主 WebView 里抢占资源。
-3. Android L4 无障碍模块是否单独立项？涉及应用商店政策，需要产品与法务一起定。
-4. 是否把「店铺券」纳入 M2.2 首版？店铺券需要按店铺 id 匹配商品，匹配错误会给出错误的到手价，倾向 M2.3 再评估。
+### ADR-1 桌面 sidecar 的本地安全边界
+
+**决策**：不上自签 TLS。sidecar 严格只监听 `127.0.0.1`，每次启动生成一次性随机 Bearer Token 注入外壳，
+并同时校验 `Origin` 与 `Host` 白名单（只接受 `127.0.0.1` / `localhost` 与外壳自身的 origin）。
+**理由**：自签证书在 Windows / Linux 上都要处理信任链，收益仅是链路加密；而本机回环流量本身不经过网卡，
+真正的威胁是跨站请求与 DNS Rebinding——用 `Host` / `Origin` 白名单 + 一次性 Token 恰好挡住这两类攻击。
+**影响**：`apps/desktop/sidecar` 的 HTTP 层必须实现上面三项校验，缺一不可。
+
+### ADR-2 DSH 面板与 3D 卡带库
+
+**决策**：DSH 面板不内嵌 3D WebGL iframe，提供「打开完整版网页」的外链入口。
+**理由**：three.js 场景常驻会占用宿主 GPU / WebGL 上下文，插件面板本身只需展示券包与日志；
+iframe 里的 WebGL 还容易被宿主的 CSP 与渲染进程策略打断。
+**影响**：`DshPluginBridge` 不提供 iframe 容器能力；面板里统一用 `shell.openExternal` 打开 `https://card.hebeijiantan.com`。
+
+### ADR-3 Android 无障碍辅助模块
+
+**决策**：单独立项，独立仓库，与主仓 PWA / Capacitor 查价端**物理隔离**。
+**理由**：无障碍服务权限敏感、审核政策随应用商店变化，放在主仓会把合规风险带到查价端；
+独立仓库也让「默认不安装」成为默认状态。
+**影响**：主仓只保留第 2.5 节的窄接口约定（输入：页面分类；输出：是否允许单次点击），不引入任何无障碍代码。
+
+### ADR-4 店铺券排期
+
+**决策**：M2.2 首版只支持百亿消费券与全场平台券（`platform_subsidy` / `promo_general` / `regional` /
+`checkin` / `egg_smash`），店铺券 `shop` 延后到 M2.3 评估。
+**理由**：店铺券必须按店铺 id 精确匹配商品，匹配错误会直接给出错误的到手价，误导性比「少算优惠」更严重。
+**影响**：`estimator.ts` 的 `EXCLUDED_COUPON_TYPES` 固定包含 `shop` 与 `payment_instant`，
+单测覆盖「只有店铺券时不产生任何抵扣」。
 
 ## 附录 C：契约字段速查（与 `packages/pdd-core/src/contracts.ts` 逐字一致）
 
@@ -619,11 +648,11 @@ CI 追加三个测试：
 | `subsidy` | `boolean` |
 | `verifiedSubsidy` | `boolean` |
 | `couponText?` | `string` |
-| `source` | `'search' \| 'detail' \| 'activity'` |
+| `source` | `PriceSource` |
 | `observedAt` | `string` |
 | `region?` | `string` |
 | `edition?` | `string` |
-| `cardType?` | `'ns1' \| 'ns2_full' \| 'ns2_hybrid' \| 'key_card'` |
+| `cardType?` | `CardType` |
 
 **ObservationBatch**
 

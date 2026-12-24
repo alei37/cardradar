@@ -14,6 +14,8 @@
  *    适配器没有「跳过验证」能力（`AdapterCapability` 中不存在对应项）。
  */
 
+import type { CardType, PriceSource } from '@cardradar/shared';
+
 // ---------------------------------------------------------------------------
 // 1. 会话与扫码登录
 // ---------------------------------------------------------------------------
@@ -294,11 +296,13 @@ export interface ObservationReport {
   subsidy: boolean;
   verifiedSubsidy: boolean;
   couponText?: string;
-  source: 'search' | 'detail' | 'activity';
+  /** 采集来源，沿用 `@cardradar/shared` 的 `PriceSource`，避免两端漂移。 */
+  source: PriceSource;
   observedAt: string;
   region?: string;
   edition?: string;
-  cardType?: 'ns1' | 'ns2_full' | 'ns2_hybrid' | 'key_card';
+  /** 卡带形态，沿用 `@cardradar/shared` 的 `CardType`。 */
+  cardType?: CardType;
 }
 
 /** 一次上报批次的信封，便于本地重试与去重。 */

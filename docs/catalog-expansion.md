@@ -10,10 +10,22 @@
 | 候选底座 | [TitleDB](https://github.com/blawar/titledb) `US.en.json` | 开源 eShop 索引（约 90 MB / 3.7 万条），只取基础游戏（id 以 `000` 结尾、非 Demo、非 DLC） |
 | 元数据 | [Nlib](https://api.nlib.cc/) `GET /nx/{titleId}` | 发售日、发行商、开发商、类型、横幅、图标、截图、简介 |
 | 盒绘 / 评分 | Metacritic finder + detail API | 先用标题搜到 slug，再取 2:3 盒绘与媒体评分 |
-| 中文名 | `data/catalog-zh.json` | 人工维护的 `titleId -> 中文名` 映射，缺省回退英文名 |
+| 中文名 | TitleDB `HK.zh.json` → Nlib `?lang=zh` → `data/catalog-zh.json` | 港服索引优先（官方繁体中文），Nlib 中文接口兜底；人工映射优先级最高，可把繁体改成简体 |
 
 TitleDB 本身不提供盒绘（`frontBoxArt` 全为空），所以盒绘以 Metacritic 为主；拿不到盒绘的条目会被跳过并记进
 `data/catalog-expand-failures.json`，而不是塞一个方形图标当封面。
+
+### 中文名从哪来
+
+1. `data/catalog-zh.json`（人工映射，最高优先级，适合把港服繁体改成简体或修正译名）；
+2. TitleDB 港服中文索引 `HK.zh.json`（约 50 MB，22k 条，其中约 1.2 万条有中文标题）；
+   索引里混着 `Super Mario Maker 2（超級瑪利歐創作家 2）`、`《瑪利歐 + 瘋狂兔子 王國之戰》- 英中版`
+   这类店铺式命名，脚本会去掉地区/语言后缀并只保留中文部分；
+3. Nlib `GET /nx/{titleId}?lang=zh` 返回的中文名；
+4. 都拿不到时回退英文原名。
+
+**注意**：港服索引给的是官方繁体（`超級瑪利歐RPG`）。如果想要简体，改 `data/catalog-zh.json`
+即可，脚本下次合并只补空缺字段，不会覆盖人工标题。英文原名始终保留在 `aliases` 里，站内搜索中英文都能命中。
 
 ## 运行方式
 
@@ -119,6 +131,9 @@ pnpm catalog:expand -- --limit=20 --refresh
 ## 注意
 
 - TitleDB 与 Metacritic 都是第三方公开接口，请控制 `--concurrency` 与 `--limit`，不要高频全量抓取。
-- 图片默认写进 `data/media/` 并随仓库提交；量大时用 `--media-dir` 指到仓库外，页面仍按 `/media/<file>` 访问。
+- 图片默认写进 `data/media/` 并随仓库提交。**大批量扩容（几十款以上）必须指定 `--media-dir`**，
+  把 WebP 输出到仓库外的挂载盘 / 对象存储同步目录（例如 `--media-dir=/mnt/media/cardradar`），
+  再同步到服务器或 OSS；页面仍按 `/media/<file>` 访问，只要目录内容一致即可。
+  一款游戏约 6 张图、300–500 KB，50 款就是 20 MB 级别，直接进 Git 会让仓库迅速膨胀。
 - 新条目只有英文名时，页面会直接显示英文；确认中文名后写进 `data/catalog-zh.json` 并重跑 merge（或在 catalog 里手改）。
 - 部分老游戏在 Metacritic 上是合集页 / 分平台页，可能会缺盒绘，这类条目会被跳过并进入 failures 文件，等待人工补图。

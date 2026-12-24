@@ -147,3 +147,82 @@ export async function loadTitleDbCandidates(
 export async function writeCandidateCache(file: string, candidates: CandidateTitle[]): Promise<void> {
   await writeJson(file, { generatedAt: new Date().toISOString(), candidates });
 }
+
+/**
+ * 港服中文索引（TitleDB `HK.zh.json`，约 50 MB）只用来补中文名：
+ * 键是应用 id，值是官方繁体/简体中文标题。命中后再走人工 `data/catalog-zh.json` 覆盖。
+ */
+export const DEFAULT_TITLEDB_ZH_URL = 'https://raw.githubusercontent.com/blawar/titledb/master/HK.zh.json';
+
+const CJK_PATTERN = /[\u3400-\u9fff]/;
+
+/**
+ * 港服索引里混着多种命名：`超級瑪利歐RPG`、`Super Mario Maker 2（超級瑪利歐創作家 2）`、
+ * `《瑪利歐 + 瘋狂兔子 王國之戰》- 英中版`。这里只保留真正的中文标题。
+ */
+export function normalizeZhTitle(raw: string | null | undefined): string | null {
+  let name = cleanTitle(raw ?? '');
+  if (!name) return null;
+  // 先去掉地区 / 语言后缀，避免把「（美版）」误当成标题。
+  name = name
+    .replace(/[（(]\s*(美版|日版|港版|欧版|国行|亚洲版|欧洲版)\s*[）)]/g, '')
+    .replace(/[-–—]\s*(英中|中英|中文|英文)版?\s*$/g, '')
+    .trim();
+  const paren = name.match(/[（(]([^）)]*)[）)]\s*$/);
+  const outside = name.replace(/[（(][^）)]*[）)]/g, '');
+  if (paren?.[1] && CJK_PATTERN.test(paren[1]) && !CJK_PATTERN.test(outside)) {
+    name = paren[1].trim();
+  }
+  name = name.replace(/[《》]/g, '').trim();
+  if (!name || !CJK_PATTERN.test(name)) return null;
+  const cjkCount = (name.match(/[\u3400-\u9fff]/g) ?? []).length;
+  if (cjkCount / name.length < 0.3) return null;
+  return name;
+}
+
+export async function loadTitleDbChineseNames(options: {
+  cacheFile: string;
+  url?: string;
+  refresh?: boolean;
+  maxAgeMs?: number;
+}): Promise<Map<string, string>> {
+  const url = options.url ?? DEFAULT_TITLEDB_ZH_URL;
+  const maxAge = options.maxAgeMs ?? 7 * 24 * 60 * 60 * 1000;
+  let usable = false;
+  try {
+    const stat = await fs.stat(options.cacheFile);
+    usable = Date.now() - stat.mtimeMs < maxAge;
+  } catch {
+    usable = false;
+  }
+
+  if (!usable || options.refresh) {
+    try {
+      const response = await fetch(url, {
+        headers: { 'user-agent': 'cardradar-catalog-expander' },
+        signal: AbortSignal.timeout(180_000),
+      });
+      if (!response.ok) throw new Error(`TitleDB zh HTTP ${response.status}`);
+      await fs.mkdir(path.dirname(options.cacheFile), { recursive: true });
+      await fs.writeFile(options.cacheFile, await response.text());
+    } catch (error) {
+      console.warn(`[titledb] 中文索引下载失败，使用本地缓存：${(error as Error).message}`);
+    }
+  }
+
+  let raw: Record<string, TitleDbEntry>;
+  try {
+    raw = JSON.parse(await fs.readFile(options.cacheFile, 'utf8')) as Record<string, TitleDbEntry>;
+  } catch {
+    return new Map();
+  }
+
+  const names = new Map<string, string>();
+  for (const entry of Object.values(raw) as Array<TitleDbEntry | null>) {
+    if (!entry?.id) continue;
+    const name = normalizeZhTitle(entry.name);
+    if (!name) continue;
+    names.set(entry.id.toUpperCase(), name);
+  }
+  return names;
+}
