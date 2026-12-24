@@ -177,11 +177,26 @@ async function main(): Promise<void> {
   });
 
   const valid = games.filter((game): game is Game => Boolean(game));
+  const catalogPath = path.join(DATA_DIR, 'catalog.json');
+  let existingCount = 0;
+  try {
+    const existing = JSON.parse(await fs.readFile(catalogPath, 'utf8')) as { games?: unknown[] };
+    existingCount = Array.isArray(existing.games) ? existing.games.length : 0;
+  } catch {
+    // No existing catalog is fine; this is a first-time bootstrap.
+  }
+  if (valid.length < existingCount && !process.argv.includes('--force')) {
+    console.error(
+      `[catalog] Refusing to overwrite ${existingCount}-game catalog with ${valid.length} fetched games; pass --force to rebuild intentionally.`,
+    );
+    process.exitCode = 1;
+    return;
+  }
   const payload = {
     fetchedAt: new Date().toISOString(),
     games: valid,
   };
-  await fs.writeFile(path.join(DATA_DIR, 'catalog.json'), `${JSON.stringify(payload, null, 2)}\n`);
+  await fs.writeFile(catalogPath, `${JSON.stringify(payload, null, 2)}\n`);
   console.log(`Wrote ${valid.length} games to data/catalog.json`);
 }
 
