@@ -272,5 +272,23 @@
   },
   "01005270232F2000": {
     "titleZh": "歧路旅人0"
+  },
+  "0400A3A01EE4C000": {
+    "cardType": "key_card",
+    "cardTypes": [
+      "key_card"
+    ]
+  },
+  "0400D1E0237CC000": {
+    "cardType": "key_card",
+    "cardTypes": [
+      "key_card"
+    ]
+  },
+  "0400A02022D2A000": {
+    "cardType": "key_card",
+    "cardTypes": [
+      "key_card"
+    ]
   }
 }

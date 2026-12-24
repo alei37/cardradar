@@ -430,6 +430,16 @@ test('community community history imports, maps slug and stays idempotent', () =
     assert.equal(history[0]?.price, 204);
     assert.equal(history[0]?.cardType, 'ns1');
     assert.equal(history[1]?.cardType, 'ns2_full');
+    // 形态/价格修正不应制造重复行：按同日同 rawLine 原地更新。
+    const points = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+    points[1].cardType = 'key_card';
+    points[1].price = 239.5;
+    fs.writeFileSync(historyPath, JSON.stringify(points));
+    assert.equal(seedCommunityPrices(db, historyPath), 0);
+    const corrected = getCommunityHistory(db, 'ct-1');
+    assert.equal(corrected.length, 2);
+    assert.equal(corrected[1]?.cardType, 'key_card');
+    assert.equal(corrected[1]?.price, 239.5);
   } finally {
     db.close();
     fs.rmSync(dir, { recursive: true, force: true });

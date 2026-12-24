@@ -846,11 +846,11 @@ export function seedCommunityPrices(
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const exists = db.prepare(`
-    SELECT 1 FROM community_prices
-    WHERE game_id = ? AND day = ? AND region IS ? AND edition IS ? AND card_type IS ?
-      AND price = ? AND raw_line IS ?
+    SELECT rowid AS id, card_type, price FROM community_prices
+    WHERE game_id = ? AND day = ? AND region IS ? AND edition IS ? AND raw_line IS ?
     LIMIT 1
   `);
+  const update = db.prepare('UPDATE community_prices SET card_type = ?, price = ? WHERE rowid = ?');
   let inserted = 0;
   db.exec('BEGIN');
   try {
@@ -865,7 +865,15 @@ export function seedCommunityPrices(
       const region = row.region != null ? String(row.region) : null;
       const edition = row.edition != null ? String(row.edition) : null;
       const rawLine = row.rawLine != null ? String(row.rawLine) : null;
-      if (exists.get(gameId, day, region, edition, cardType, price, rawLine)) continue;
+      const existing = exists.get(gameId, day, region, edition, rawLine) as
+        | { id: number; card_type: string | null; price: number }
+        | undefined;
+      if (existing) {
+        if (existing.card_type !== cardType || Number(existing.price) !== price) {
+          update.run(cardType, price, existing.id);
+        }
+        continue;
+      }
       const result = insert.run(
         gameId,
         day,

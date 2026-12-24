@@ -12278,9 +12278,9 @@
         "Pokopia"
       ],
       "platform": "switch2",
-      "cardType": "ns2_full",
+      "cardType": "key_card",
       "cardTypes": [
-        "ns2_full"
+        "key_card"
       ],
       "party": "first_party",
       "popularity": "hot",
@@ -12517,9 +12517,9 @@
         "双点博物馆"
       ],
       "platform": "switch2",
-      "cardType": "ns2_full",
+      "cardType": "key_card",
       "cardTypes": [
-        "ns2_full"
+        "key_card"
       ],
       "party": "third_party",
       "popularity": "normal",
@@ -12565,9 +12565,9 @@
         "怪物猎人物语3 命运双龙"
       ],
       "platform": "switch2",
-      "cardType": "ns2_full",
+      "cardType": "key_card",
       "cardTypes": [
-        "ns2_full"
+        "key_card"
       ],
       "party": "third_party",
       "popularity": "normal",
