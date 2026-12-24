@@ -42,6 +42,20 @@ pnpm dev:web               # http://127.0.0.1:5173，/api 与 /media 代理到 8
 pnpm build && pnpm start
 ```
 
+## 目录扩容
+
+目录不再依赖手写 seed。`pnpm catalog:expand` 以 TitleDB 为候选底座、Nlib 补元数据、Metacritic 取盒绘与评分，
+增量合并进 `data/catalog.json`，人工写的中文简介 / 宣传片 / `featured` 永不被覆盖：
+
+```bash
+pnpm catalog:expand -- --dry-run --limit=10   # 预览
+pnpm catalog:expand -- --limit=20             # 真正追加
+pnpm catalog:expand -- --title-ids=0100ABCD00123000
+```
+
+完整参数、断点续跑、未匹配候选池审核流程与 Switch 2 钥匙卡标记方式见
+[docs/catalog-expansion.md](docs/catalog-expansion.md)。
+
 ## 目录
 
 ```
@@ -59,10 +73,10 @@ Dockerfile / docker-compose.yml / Caddyfile
 
 ## 数据与 API
 
-- `GET /api/games`：支持 `q / sort / platform / score / price / genre` 查询。
-- `GET /api/games/:slug`：游戏、价格摘要、历史、在售报价、相关推荐。
+- `GET /api/games`：支持 `q / sort / platform / genre` 以及 `region`、`cardType`、`excludeKeyCard=1`、`minScore / maxScore`、`minPrice / maxPrice` 查询；响应 `filters` 里会返回可用的 `regions` 与 `cardTypes`。
+- `GET /api/games/:slug`：支持 `region / edition / cardType / excludeKeyCard=1`，返回游戏、价格摘要、历史、**变体列表（`variants`）**、在售报价、统计。变体之间价格完全隔离：低价钥匙卡或日版不会污染港版完整实体卡的走势。
 - `GET /api/stats`：收录数、已有报价数、快照数、最近更新时间。
-- `POST /api/ingest/observations`：采集器推送报价。存在 `INGEST_TOKEN` 时要求 `Authorization: Bearer <token>`；`NODE_ENV=production` 且未配置 token 时直接关闭写入。
+- `POST /api/ingest/observations`：采集器推送报价，可带 `region / edition / cardType`（缺省时按标题自动解析）。存在 `INGEST_TOKEN` 时要求 `Authorization: Bearer <token>`；`NODE_ENV=production` 且未配置 token 时直接关闭写入。
 - `/media/*`：WebP 媒体；带 7 天缓存与 stale-while-revalidate。
 - `/assets/*`：Vite 哈希资源；带一年 immutable 缓存。
 

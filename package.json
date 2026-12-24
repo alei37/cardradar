@@ -14,7 +14,8 @@
     "catalog:fetch": "pnpm --filter @cardradar/catalog run fetch",
     "seed": "pnpm --filter @cardradar/server seed",
     "collect": "node tools/collect-brand-feed.mjs",
-    "test": "pnpm --filter @cardradar/server exec node --import tsx --test ../../tests/price.test.ts ../../tests/db.test.ts"
+    "test": "pnpm --filter @cardradar/server exec node --import tsx --test ../../tests/price.test.ts ../../tests/variant.test.ts ../../tests/db.test.ts",
+    "catalog:expand": "pnpm --filter @cardradar/catalog run expand"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -12,6 +12,10 @@ import { pathToFileURL } from 'node:url';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CATALOG_PATH = path.join(ROOT, 'data', 'catalog.json');
 const OUTPUT_PATH = path.join(ROOT, 'data', 'pdd-activity-observations.json');
+// Switch / Switch 2 cartridges seen on the feed that do not match the current
+// catalog yet. Reviewed manually before they are added to data/catalog.json.
+const UNMATCHED_PATH = path.join(ROOT, 'data', 'unmatched-candidates.json');
+const UNMATCHED_LIMIT = 500;
 const BRAND_URL =
   'https://mobile.yangkeduo.com/brand_activity_subsidy.html?_pdd_fs=1&_pdd_tc=ffffff&_pdd_sbs=1&access_from=home';
 const ASSISTANT_DIR = process.env.PDD_ASSISTANT_PATH
@@ -166,6 +170,7 @@ async function main() {
   const { PddWebSession } = await import(pathToFileURL(ASSISTANT_ENTRY).href);
   const session = new PddWebSession();
   const candidates = new Map();
+  const unmatched = new Map();
 
   try {
     await session._launch(true);
@@ -191,7 +196,45 @@ async function main() {
         if (/安全验证|拼多多安全验证/.test(text)) throw new Error('PDD 要求安全验证，已停止采集');
         if (isAccessory(text)) continue;
         const game = matchGame(matchers, text);
-        if (!game) continue;
+        if (!game) {
+          if (/switch|ns2|ns\s*2|任天堂|卡带|游戏卡/i.test(text)) {
+            const lines = rawText
+              .split(/\n+/)
+              .map((line) => line.trim())
+              .filter(Boolean);
+            const titleLine =
+              lines.find((line) => /switch|ns2|ns\s*2|任天堂|卡带|游戏卡/i.test(line) && line.length > 6) ||
+              lines[0] ||
+              '';
+            const normalized = normalize(titleLine).slice(0, 80);
+            if (normalized) {
+              const variant = parseVariant(text);
+              const existing = unmatched.get(normalized);
+              const { finalPrice } = cleanPrice(text);
+              if (existing) {
+                existing.count += 1;
+                existing.lastSeenAt = new Date().toISOString();
+                if (finalPrice != null) {
+                  existing.priceMin = existing.priceMin == null ? finalPrice : Math.min(existing.priceMin, finalPrice);
+                  existing.priceMax = existing.priceMax == null ? finalPrice : Math.max(existing.priceMax, finalPrice);
+                }
+              } else {
+                unmatched.set(normalized, {
+                  title: titleLine.slice(0, 200),
+                  normalizedTitle: normalized,
+                  count: 1,
+                  firstSeenAt: new Date().toISOString(),
+                  lastSeenAt: new Date().toISOString(),
+                  region: variant.region ?? null,
+                  cardType: variant.cardType,
+                  priceMin: finalPrice ?? null,
+                  priceMax: finalPrice ?? null,
+                });
+              }
+            }
+          }
+          continue;
+        }
         if (onlyGame && game.slug !== onlyGame) continue;
         const { finalPrice, listPrice } = cleanPrice(text);
         if (finalPrice == null || finalPrice < 20 || finalPrice > 2000) continue;
@@ -317,6 +360,43 @@ async function main() {
         await page.goBack({ waitUntil: 'domcontentloaded' }).catch(() => {});
         await delay(1800);
       }
+    }
+
+    if (unmatched.size > 0) {
+      let previous = [];
+      try {
+        previous = JSON.parse(await fs.readFile(UNMATCHED_PATH, 'utf8'));
+      } catch {
+        previous = [];
+      }
+      const merged = new Map();
+      for (const entry of Array.isArray(previous) ? previous : []) {
+        if (entry?.normalizedTitle) merged.set(entry.normalizedTitle, { ...entry, count: entry.count ?? 1 });
+      }
+      for (const [key, entry] of unmatched) {
+        const old = merged.get(key);
+        if (!old) {
+          merged.set(key, entry);
+          continue;
+        }
+        merged.set(key, {
+          ...old,
+          title: entry.title,
+          count: (old.count ?? 1) + entry.count,
+          lastSeenAt: entry.lastSeenAt,
+          region: old.region ?? entry.region,
+          cardType: old.cardType ?? entry.cardType,
+          priceMin:
+            old.priceMin == null || entry.priceMin == null ? (old.priceMin ?? entry.priceMin) : Math.min(old.priceMin, entry.priceMin),
+          priceMax:
+            old.priceMax == null || entry.priceMax == null ? (old.priceMax ?? entry.priceMax) : Math.max(old.priceMax, entry.priceMax),
+        });
+      }
+      const list = Array.from(merged.values())
+        .sort((a, b) => (b.count ?? 0) - (a.count ?? 0))
+        .slice(0, UNMATCHED_LIMIT);
+      await fs.writeFile(UNMATCHED_PATH, `${JSON.stringify(list, null, 2)}\n`);
+      console.log(`[brand] recorded ${list.length} unmatched candidate(s) to ${UNMATCHED_PATH}`);
     }
 
     await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(observations, null, 2)}\n`);

@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import {
   getHistory,
@@ -144,5 +148,175 @@ test('variant and key_card observations are isolated in history, summaries, and 
     assert.equal(keyCardHistory[0]?.finalPrice, 199);
   } finally {
     db.close();
+  }
+});
+
+test('region and key-card prices stay isolated', () => {
+  const db = makeDb();
+  try {
+    const day = new Date(Date.now() - 60_000).toISOString();
+    const hk = ingestObservations(db, [
+      observation({
+        goodsId: 'hk-268',
+        title: '塞尔达传说 王国之泪 港版 实体卡',
+        finalPrice: 268,
+        region: '港版',
+        cardType: 'ns1',
+        observedAt: day,
+      }),
+      observation({
+        goodsId: 'key-199',
+        title: '塞尔达传说 王国之泪 港版 钥匙卡 Game-Key Card',
+        finalPrice: 199,
+        region: '港版',
+        cardType: 'key_card',
+        observedAt: day,
+      }),
+    ]);
+    assert.equal(hk.inserted, 2);
+    assert.deepEqual(hk.gameIds, ['g1']);
+
+    const unfiltered = getPriceSummaries(db).get('g1');
+    assert.equal(unfiltered?.lowestFinal, 199);
+    assert.equal(unfiltered?.finalPrice, 199);
+    assert.deepEqual(unfiltered?.cardTypes?.sort(), ['key_card', 'ns1']);
+    assert.equal(unfiltered?.hasKeyCard, true);
+
+    const physicalOnly = getPriceSummaries(db, { excludeKeyCard: true }).get('g1');
+    assert.equal(physicalOnly?.finalPrice, 268);
+    assert.equal(physicalOnly?.lowestFinal, 268);
+    assert.equal(physicalOnly?.listingCount, 1);
+
+    const physicalHistory = getHistory(db, 'g1', { excludeKeyCard: true });
+    assert.deepEqual(physicalHistory.map((point) => point.finalPrice), [268]);
+    const allHistory = getHistory(db, 'g1');
+    assert.deepEqual(allHistory.map((point) => point.finalPrice), [199]);
+
+    const keyOffers = getOffers(db, 'g1', 10, { cardType: 'key_card' });
+    assert.equal(keyOffers.length, 1);
+    assert.equal(keyOffers[0]?.finalPrice, 199);
+    const physicalOffers = getOffers(db, 'g1', 10, { excludeKeyCard: true });
+    assert.equal(physicalOffers.length, 1);
+    assert.equal(physicalOffers[0]?.finalPrice, 268);
+
+    const variants = getVariants(db, 'g1');
+    assert.equal(variants.length, 2);
+    assert.deepEqual(
+      variants.map((variant) => [variant.cardType, variant.finalPrice]),
+      [
+        ['key_card', 199],
+        ['ns1', 268],
+      ],
+    );
+
+    const hkOnly = getPriceSummaries(db, { region: '港版' }).get('g1');
+    assert.equal(hkOnly?.lowestFinal, 199);
+    const jpOnly = getPriceSummaries(db, { region: '日版' }).get('g1');
+    assert.equal(jpOnly, undefined);
+  } finally {
+    db.close();
+  }
+});
+
+test('ingest fills region / edition / cardType from the listing title', () => {
+  const db = makeDb();
+  try {
+    ingestObservations(db, [
+      observation({
+        goodsId: 'auto-variant',
+        title: '塞尔达传说 王国之泪 日版 含DLC完整版 实体卡',
+        finalPrice: 320,
+      }),
+    ]);
+    const row = db
+      .prepare('SELECT region, edition, card_type FROM price_observations WHERE goods_id = ?')
+      .get('auto-variant') as { region: string; edition: string; card_type: string };
+    assert.equal(row.region, '日版');
+    assert.equal(row.edition, '含DLC完整版');
+    assert.equal(row.card_type, 'ns1');
+  } finally {
+    db.close();
+  }
+});
+
+test('legacy databases are migrated in place without losing data', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cardradar-migrate-'));
+  const legacyPath = path.join(dir, 'legacy.db');
+  const legacy = new DatabaseSync(legacyPath);
+  legacy.exec(`
+    CREATE TABLE games (
+      id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, title_zh TEXT NOT NULL,
+      title_original TEXT NOT NULL, aliases TEXT NOT NULL DEFAULT '[]',
+      platform TEXT NOT NULL DEFAULT 'switch', release_date TEXT, developer TEXT,
+      publisher TEXT, genres TEXT NOT NULL DEFAULT '[]', description_zh TEXT,
+      description_original TEXT, description_source TEXT, media TEXT NOT NULL DEFAULT '{}',
+      trailer_url TEXT, trailer_title TEXT, trailer_source TEXT, official_url TEXT,
+      metacritic TEXT, title_id TEXT, nsu_id TEXT, featured INTEGER NOT NULL DEFAULT 0,
+      tracked INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+    );
+    CREATE TABLE listings (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, goods_id TEXT UNIQUE NOT NULL, game_id TEXT,
+      title TEXT NOT NULL, shop_name TEXT, url TEXT, image_url TEXT, region TEXT, edition TEXT,
+      first_seen_at TEXT NOT NULL, last_seen_at TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1
+    );
+    CREATE TABLE price_observations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, goods_id TEXT NOT NULL, game_id TEXT,
+      title TEXT NOT NULL, shop_name TEXT, url TEXT, image_url TEXT, list_price REAL,
+      final_price REAL, subsidy INTEGER NOT NULL DEFAULT 0,
+      verified_subsidy INTEGER NOT NULL DEFAULT 0, coupon_text TEXT,
+      source TEXT NOT NULL DEFAULT 'search', region TEXT, edition TEXT,
+      observed_at TEXT NOT NULL, created_at TEXT NOT NULL
+    );
+    CREATE TABLE daily_best (
+      game_id TEXT NOT NULL, day TEXT NOT NULL, list_price REAL, final_price REAL,
+      updated_at TEXT NOT NULL, PRIMARY KEY (game_id, day)
+    );
+  `);
+  const now = new Date().toISOString();
+  legacy
+    .prepare(
+      `INSERT INTO games (id, slug, title_zh, title_original, created_at, updated_at)
+       VALUES ('legacy-1', 'legacy-game', '老库游戏', 'Legacy Game', ?, ?)`,
+    )
+    .run(now, now);
+  legacy
+    .prepare(
+      `INSERT INTO price_observations
+        (goods_id, game_id, title, final_price, verified_subsidy, source, region, observed_at, created_at)
+       VALUES ('legacy-goods', 'legacy-1', '老库游戏 港版', 188, 1, 'activity', '港版', ?, ?)`,
+    )
+    .run(now, now);
+  legacy.prepare('INSERT INTO daily_best (game_id, day, final_price, updated_at) VALUES (?, ?, ?, ?)').run(
+    'legacy-1',
+    '2026-12-01',
+    188,
+    now,
+  );
+  legacy.close();
+
+  const migrated = openDb(legacyPath);
+  try {
+    const columns = (migrated.prepare('PRAGMA table_info(daily_best)').all() as { name: string }[]).map((row) => row.name);
+    assert.ok(columns.includes('region_key'));
+    assert.ok(columns.includes('edition_key'));
+    assert.ok(columns.includes('card_type_key'));
+    const gameCols = (migrated.prepare('PRAGMA table_info(games)').all() as { name: string }[]).map((row) => row.name);
+    assert.ok(gameCols.includes('card_type'));
+
+    const games = (migrated.prepare('SELECT COUNT(*) AS c FROM games').get() as { c: number }).c;
+    const observations = (migrated.prepare('SELECT COUNT(*) AS c FROM price_observations').get() as { c: number }).c;
+    assert.equal(games, 1);
+    assert.equal(observations, 1);
+
+    // daily_best is rebuilt from observations, now keyed by the full variant.
+    const history = getHistory(migrated, 'legacy-1');
+    assert.equal(history.length, 1);
+    assert.equal(history[0]?.finalPrice, 188);
+    const summary = getPriceSummaries(migrated).get('legacy-1');
+    assert.equal(summary?.lowestFinal, 188);
+    assert.deepEqual(summary?.regions, ['港版']);
+  } finally {
+    migrated.close();
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

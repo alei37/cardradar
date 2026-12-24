@@ -7,7 +7,11 @@ build/
 data/*
 !data/.gitkeep
 !data/catalog.json
+!data/catalog-zh.json
+!data/catalog-candidates.json
 !data/trailers.json
+!data/unmatched-candidates.json
+!data/catalog-expand-failures.json
 !data/media/
 !data/media/**
 logs/

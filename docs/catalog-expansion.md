@@ -1,0 +1,124 @@
+# 目录扩容（catalog expansion）
+
+`data/catalog.json` 里的 28 款游戏是手工维护的起点。`pnpm catalog:expand` 用公开数据源把目录
+增量扩到几百款，同时**绝不覆盖任何人工修正过的字段**。
+
+## 数据从哪来
+
+| 用途 | 来源 | 说明 |
+| --- | --- | --- |
+| 候选底座 | [TitleDB](https://github.com/blawar/titledb) `US.en.json` | 开源 eShop 索引（约 90 MB / 3.7 万条），只取基础游戏（id 以 `000` 结尾、非 Demo、非 DLC） |
+| 元数据 | [Nlib](https://api.nlib.cc/) `GET /nx/{titleId}` | 发售日、发行商、开发商、类型、横幅、图标、截图、简介 |
+| 盒绘 / 评分 | Metacritic finder + detail API | 先用标题搜到 slug，再取 2:3 盒绘与媒体评分 |
+| 中文名 | `data/catalog-zh.json` | 人工维护的 `titleId -> 中文名` 映射，缺省回退英文名 |
+
+TitleDB 本身不提供盒绘（`frontBoxArt` 全为空），所以盒绘以 Metacritic 为主；拿不到盒绘的条目会被跳过并记进
+`data/catalog-expand-failures.json`，而不是塞一个方形图标当封面。
+
+## 运行方式
+
+```bash
+# 预览：只拉元数据、算合并结果，不写任何文件
+pnpm catalog:expand -- --dry-run --limit=10
+
+# 真正扩容 20 款
+pnpm catalog:expand -- --limit=20
+
+# 只扩 Switch 2（依赖 data/catalog-candidates.json 或 --title-ids）
+pnpm catalog:expand -- --platform=switch2 --title-ids=0100ABCD00123000,0100FFFF00123000
+
+# 媒体写到别处（例如服务器上的挂载盘），不提交进 Git
+pnpm catalog:expand -- --limit=50 --media-dir=/srv/cardradar/data/media
+
+# 忽略缓存重新抓取
+pnpm catalog:expand -- --limit=20 --refresh
+```
+
+参数一览：
+
+| 参数 | 默认 | 说明 |
+| --- | --- | --- |
+| `--limit=<N>` | `20` | 本轮最多处理多少个**尚未入库**的候选 |
+| `--dry-run` | 关 | 只打印计划，不写 catalog / 图片 / 状态文件 |
+| `--platform=switch\|switch2\|all` | `switch` | `switch2` 只挑名字含 Switch 2 的条目（通常配合 `--title-ids`） |
+| `--media-dir=<path>` | `data/media` | 图片输出目录；写进 catalog 的仍是 `/media/<file>` |
+| `--sort=popular\|release\|name` | `popular` | 排序策略，见下 |
+| `--concurrency=<N>` | `3` | 抓取并发（上限 6），避免触发 Nlib / Metacritic 限速 |
+| `--title-ids=a,b` | 空 | 直接指定 title id，跳过 TitleDB |
+| `--refresh` | 关 | 忽略元数据缓存与断点，重新抓取 |
+
+### 热度排序
+
+`--sort=popular` 先看 `packages/catalog/src/popular.ts` 里的人工清单（约 200 款知名作品，按顺序），
+没有命中时退回启发式：任天堂第一方 + 系列关键词 + 发售年份。想让自己关心的游戏优先进来，直接往那个数组里加一行即可。
+
+### 断点续跑
+
+- 每款处理完写 `data/.cache/expand-state.json`（`added` / `failed` + 原因），下次运行自动跳过已成功的条目。
+- 元数据缓存：`data/.cache/expand/<titleId>.json`（Nlib + Metacritic 结果，避免重复请求）。
+- TitleDB 索引缓存：`data/.cache/titledb/US.en.json`，7 天自动刷新一次。
+
+## 合并规则（保护人工数据）
+
+1. 已存在的 `titleId` 永远优先：只补空缺字段（`cardType`、`releaseDate`、`publisher`、`genres`、`media`、`metacritic`）。
+2. `titleZh`、`descriptionZh`、`trailerUrl`、`featured` 与已有 `media` **不会被覆盖**。
+3. 新条目追加在已有条目之后，按发售日倒序。
+4. slug 冲突时追加 title id 尾号，保证 URL 唯一。
+5. 新条目默认 `cardType`：`switch` → `ns1`，`switch2` → `ns2_full`。
+
+## 未匹配候选池审核
+
+采集器（`tools/collect-brand-feed.mjs`）会把「看起来是 Switch / Switch 2 卡带、但目录里没有」的商品写进
+`data/unmatched-candidates.json`，按标题去重并累计出现次数与价格区间：
+
+```json
+[
+  {
+    "title": "任天堂 Switch 游戏 咚奇刚 蕉力全开 港版",
+    "normalizedTitle": "任天堂switch游戏咚奇刚蕉力全开港版",
+    "count": 4,
+    "firstSeenAt": "2026-12-24T04:10:00.000Z",
+    "lastSeenAt": "2026-12-24T06:40:00.000Z",
+    "region": "港版",
+    "cardType": "ns1",
+    "priceMin": 268,
+    "priceMax": 288
+  }
+]
+```
+
+审核流程：
+
+1. 按 `count` 倒序看，优先处理反复出现的商品。
+2. 用标题去 eShop / 商店页确认对应的 title id。
+3. 在 `data/catalog-zh.json` 里加中文名，然后二选一：
+   - `pnpm catalog:expand -- --title-ids=<id>` 拉元数据入库；
+   - 手工往 `data/catalog.json` 追加条目（适合有特殊简介 / 宣传片的重点作品）。
+4. 处理完可以把对应项从 `unmatched-candidates.json` 删掉，或整份重建。
+
+## 手动标记已知的 Switch 2 钥匙卡
+
+`Game-Key Card`（实体盒里只有下载码）在 eShop 上没有独立 SKU，只能在数据里标：
+
+- 单款游戏：编辑 `data/catalog.json`，把该条目的 `cardType` 改成 `key_card`（或 `ns2_full` / `ns2_hybrid`）。
+- 批量：在 `data/catalog-zh.json` 同级放一份 `data/catalog-candidates.json`：
+
+  ```json
+  {
+    "candidates": [
+      { "titleId": "0100ABCD00123000", "name": "Street Fighter 6", "genres": ["Fighting"] }
+    ]
+  }
+  ```
+
+  再执行 `pnpm catalog:expand -- --platform=switch2 --title-ids=...`，入库后按需改 `cardType`。
+
+采集侧的自动识别顺序（`packages/shared/src/variant.ts`）：`钥匙卡 / Game-Key Card / LP-` → `key_card`；
+`双版本 / 双兼容 / Switch 2 Edition / LN-` → `ns2_hybrid`；`Switch 2 / NS2 / LB-` → `ns2_full`；其余按平台默认。
+
+## 注意
+
+- TitleDB 与 Metacritic 都是第三方公开接口，请控制 `--concurrency` 与 `--limit`，不要高频全量抓取。
+- 图片默认写进 `data/media/` 并随仓库提交；量大时用 `--media-dir` 指到仓库外，页面仍按 `/media/<file>` 访问。
+- 新条目只有英文名时，页面会直接显示英文；确认中文名后写进 `data/catalog-zh.json` 并重跑 merge（或在 catalog 里手改）。
+- 部分老游戏在 Metacritic 上是合集页 / 分平台页，可能会缺盒绘，这类条目会被跳过并进入 failures 文件，等待人工补图。
