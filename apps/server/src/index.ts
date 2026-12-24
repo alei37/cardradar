@@ -5,6 +5,7 @@ import { cors } from 'hono/cors';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { z } from 'zod';
+import type { CardType } from '@cardradar/shared';
 import {
   getGameWithPrice,
   getHistory,
@@ -12,6 +13,7 @@ import {
   getOffers,
   getPriceSummaries,
   getStats,
+  getVariants,
   ingestObservations,
   DATA_DIR,
   listGamesWithPrice,
@@ -20,6 +22,7 @@ import {
   ROOT,
   seedFromCatalog,
   type DB,
+  type VariantFilter,
 } from './db.js';
 
 const db: DB = openDb();
@@ -44,6 +47,13 @@ app.get('/api/stats', (c) => c.json(getStats(db)));
 
 function normalize(value: string): string {
   return value.toLowerCase().replace(/[\s™®©\-_:：·]/g, '');
+}
+
+function parseCardTypeQuery(value?: string): CardType | undefined {
+  if (value === 'ns1' || value === 'ns2_full' || value === 'ns2_hybrid' || value === 'key_card') {
+    return value;
+  }
+  return undefined;
 }
 
 function sortGames(games: ReturnType<typeof listGamesWithPrice>, sort: string) {
@@ -80,6 +90,9 @@ app.get('/api/games', (c) => {
   const q = c.req.query('q')?.trim() ?? '';
   const platform = c.req.query('platform');
   const genre = c.req.query('genre')?.trim() ?? '';
+  const region = c.req.query('region')?.trim() ?? '';
+  const cardType = parseCardTypeQuery(c.req.query('cardType'));
+  const excludeKeyCard = c.req.query('excludeKeyCard') === '1' || c.req.query('excludeKeyCard') === 'true';
   const featured = c.req.query('featured') === '1';
   const minScore = queryNumber(c.req.query('minScore'));
   const maxScore = queryNumber(c.req.query('maxScore'));
@@ -87,7 +100,12 @@ app.get('/api/games', (c) => {
   const maxPrice = queryNumber(c.req.query('maxPrice'));
   const sort = c.req.query('sort') ?? 'featured';
 
-  const allGames = listGamesWithPrice(db);
+  const variantFilter: VariantFilter | undefined =
+    region || cardType || excludeKeyCard
+      ? { region: region || undefined, cardType, excludeKeyCard }
+      : undefined;
+
+  const allGames = listGamesWithPrice(db, variantFilter);
   let games = allGames;
   if (q) {
     const needle = normalize(q);
@@ -99,6 +117,15 @@ app.get('/api/games', (c) => {
   if (genre) {
     const g = genre.toLowerCase();
     games = games.filter((game) => game.genres.some((item) => item.toLowerCase() === g));
+  }
+  if (region) {
+    games = games.filter((game) => game.price?.regions?.includes(region));
+  }
+  if (cardType) {
+    games = games.filter((game) => game.cardType === cardType || game.price?.cardTypes?.includes(cardType));
+  }
+  if (excludeKeyCard) {
+    games = games.filter((game) => game.cardType !== 'key_card');
   }
   if (featured) games = games.filter((game) => game.featured);
   if (minScore != null) games = games.filter((game) => (game.metacritic?.score ?? -1) >= minScore);
@@ -114,6 +141,10 @@ app.get('/api/games', (c) => {
     filters: {
       platforms: Array.from(new Set(allGames.map((game) => game.platform))),
       genres: Array.from(new Set(allGames.flatMap((game) => game.genres))).sort(),
+      regions: Array.from(new Set(allGames.flatMap((game) => game.price?.regions ?? []))),
+      cardTypes: Array.from(
+        new Set(allGames.flatMap((game) => [game.cardType, ...(game.price?.cardTypes ?? [])]).filter(Boolean)),
+      ),
     },
   });
 });
@@ -121,11 +152,18 @@ app.get('/api/games', (c) => {
 app.get('/api/games/:slug', (c) => {
   const game = findGame(db, c.req.param('slug'));
   if (!game) return c.json({ error: 'NOT_FOUND', message: '游戏不存在' }, 404);
-  const summary = getPriceSummaries(db).get(game.id);
+  const region = c.req.query('region')?.trim() || undefined;
+  const edition = c.req.query('edition')?.trim() || undefined;
+  const cardType = parseCardTypeQuery(c.req.query('cardType'));
+  const excludeKeyCard = c.req.query('excludeKeyCard') === '1' || c.req.query('excludeKeyCard') === 'true';
+  const filter: VariantFilter | undefined =
+    region || edition || cardType || excludeKeyCard ? { region, edition, cardType, excludeKeyCard } : undefined;
+  const summary = getPriceSummaries(db, filter).get(game.id);
   return c.json({
     game: getGameWithPrice(db, game, summary),
-    offers: getOffers(db, game.id),
-    history: getHistory(db, game.id),
+    offers: getOffers(db, game.id, 30, filter),
+    history: getHistory(db, game.id, filter),
+    variants: getVariants(db, game.id),
     observations: getObservations(db, game.id, 40),
     stats: getStats(db),
   });
@@ -153,6 +191,7 @@ const observationSchema = z
     observedAt: z.string().max(50).optional(),
     region: z.string().max(40).optional(),
     edition: z.string().max(120).optional(),
+    cardType: z.enum(['ns1', 'ns2_full', 'ns2_hybrid', 'key_card']).optional(),
   })
   .refine((value) => value.listPrice != null || value.finalPrice != null, {
     message: 'listPrice 和 finalPrice 至少需要一个',
@@ -184,7 +223,6 @@ app.post('/api/ingest/observations', async (c) => {
   return c.json(result);
 });
 
-// Media and built web assets. API routes above take precedence.
 app.use('/media/*', async (c, next) => {
   await next();
   if (c.res.status === 200 && !(c.res.headers.get('content-type') ?? '').includes('text/html')) {

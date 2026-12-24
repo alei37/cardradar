@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -12,6 +13,7 @@ import {
   Gamepad2,
   Image as ImageIcon,
   Info,
+  KeyRound,
   Play,
   Radar,
   ShieldCheck,
@@ -21,8 +23,8 @@ import {
   X,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
-import type { GameWithPrice, ListingOffer } from '@cardradar/shared';
-import { discountPercent, formatYuan } from '@cardradar/shared';
+import type { CardType, ListingOffer, VariantOption } from '@cardradar/shared';
+import { cardTypeLabel, cardTypeShortLabel, defaultCardTypeForPlatform, discountPercent, formatYuan } from '@cardradar/shared';
 import { fetchGame, fetchGames, mediaUrl } from '../api';
 import type { GameDetailResponse, GamesResponse } from '../api';
 import { CartridgeStage } from '../components/CartridgeStage';
@@ -34,20 +36,19 @@ import {
   accentForSlug,
   cx,
   formatDate,
-  formatDateTime,
   genreLabel,
   isHttpUrl,
   pddSearchUrl,
   relativeTime,
   sentimentLabel,
-  yearOf,
 } from '../utils';
 
 function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
   const percent = discountPercent(offer.listPrice, offer.finalPrice);
   const href = isHttpUrl(offer.url) ? offer.url : pddSearchUrl(offer.title);
+  const isKeyCard = offer.cardType === 'key_card';
   return (
-    <article className="offer-card" style={{ '--offer-accent': accent } as CSSProperties}>
+    <article className={cx('offer-card', isKeyCard && 'is-keycard')} style={{ '--offer-accent': accent } as CSSProperties}>
       <div className="offer-head">
         <span className="offer-verified">
           <BadgeCheck size={14} /> 百亿补贴已核实
@@ -56,12 +57,16 @@ function OfferCard({ offer, accent }: { offer: ListingOffer; accent: string }) {
           <Clock3 size={13} /> {relativeTime(offer.observedAt)}
         </span>
       </div>
-      <h3 title={offer.title}>{offer.title}</h3>
-      <div className="offer-shop">
-        {offer.shopName ?? '拼多多店铺'}
-        {offer.region ? ` · ${offer.region}` : ''}
-        {offer.edition ? ` · ${offer.edition}` : ''}
+      <div className="offer-tags">
+        {offer.region && <span className="region-pill">{offer.region}</span>}
+        {offer.edition && offer.edition !== '标准版' && <span className="edition-pill">{offer.edition}</span>}
+        <span className={cx('cardtype-pill', isKeyCard && 'is-keycard')}>
+          {isKeyCard && <KeyRound size={11} />}
+          {cardTypeShortLabel(offer.cardType)}
+        </span>
       </div>
+      <h3 title={offer.title}>{offer.title}</h3>
+      <div className="offer-shop">{offer.shopName ?? '拼多多店铺'}</div>
       <div className="offer-price-row">
         <div>
           <span className="offer-price-label">券后参考价</span>
@@ -90,6 +95,7 @@ export function GamePage() {
   const { slug } = useParams();
   const [data, setData] = useState<GameDetailResponse | null>(null);
   const [allGames, setAllGames] = useState<GamesResponse | null>(null);
+  const [selectedVariant, setSelectedVariant] = useState<VariantOption | null>(null);
   const [error, setError] = useState('');
   const [activeShot, setActiveShot] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -101,15 +107,23 @@ export function GamePage() {
   useDocumentTitle(`${title} · 价格与走势 · CardRadar`);
 
   useEffect(() => {
+    setSelectedVariant(null);
+  }, [slug]);
+
+  useEffect(() => {
     if (!slug) return;
     let cancelled = false;
-    setLoading(true);
+    if (!data) setLoading(true);
     setError('');
-    setData(null);
-    setAllGames(null);
-    setActiveShot(null);
-    setDescOpen(false);
-    Promise.all([fetchGame(slug), fetchGames()])
+    const variantQuery = selectedVariant
+      ? {
+          region: selectedVariant.region !== '未标注' ? selectedVariant.region : undefined,
+          edition: selectedVariant.edition,
+          cardType: selectedVariant.cardType,
+        }
+      : undefined;
+
+    Promise.all([fetchGame(slug, variantQuery), allGames ? Promise.resolve(allGames) : fetchGames()])
       .then(([detail, games]) => {
         if (cancelled) return;
         setData(detail);
@@ -124,7 +138,7 @@ export function GamePage() {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, selectedVariant]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -181,11 +195,19 @@ export function GamePage() {
   const bestOffer = data.offers[0];
   const bestHref = isHttpUrl(bestOffer?.url) ? bestOffer.url : pddSearchUrl(`${game.titleZh} switch 卡带`);
   const discount = discountPercent(price?.listPrice ?? null, price?.finalPrice ?? null);
-  const cover = mediaUrl(game.media.cover ?? game.media.coverSmall);
   const screenshots = (game.media.screenshots ?? []).map(mediaUrl).filter(Boolean);
   const historyStart = data.history[0]?.t ?? null;
   const priceUpdated = price?.observedAt ?? null;
   const priceStale = Boolean(price?.stale);
+  const variants = data.variants ?? [];
+
+  const activeCardType: CardType =
+    selectedVariant?.cardType ??
+    bestOffer?.cardType ??
+    game.cardType ??
+    defaultCardTypeForPlatform(game.platform);
+  const showKeyCardAlert =
+    activeCardType === 'key_card' || game.cardType === 'key_card' || Boolean(price?.hasKeyCard);
 
   return (
     <div className="detail-page" style={{ '--accent': accent } as CSSProperties}>
@@ -204,12 +226,16 @@ export function GamePage() {
 
       <section className="detail-hero">
         <div className="detail-stage-column">
-          <CartridgeStage game={game} variant="detail" />
+          <CartridgeStage game={game} variant="detail" activeCardType={activeCardType} />
         </div>
         <div className="detail-copy">
           <div className="detail-badges">
             <span className={cx('platform-pill platform-pill-large', game.platform === 'switch2' && 'is-switch2')}>
               {game.platform === 'switch2' ? 'Nintendo Switch 2' : 'Nintendo Switch'}
+            </span>
+            <span className={cx('cardtype-pill cardtype-pill-large', activeCardType === 'key_card' && 'is-keycard')}>
+              {activeCardType === 'key_card' && <KeyRound size={13} />}
+              {cardTypeLabel(activeCardType)}
             </span>
             {hasPrice && (
               <span className="verified-pill">
@@ -240,12 +266,57 @@ export function GamePage() {
           </div>
           {game.descriptionZh && <p className="detail-summary">{game.descriptionZh}</p>}
 
+          {showKeyCardAlert && (
+            <div className="keycard-callout" role="note">
+              <AlertTriangle size={18} />
+              <div>
+                <strong>包含钥匙卡（Game-Key Card · LP 开头）版本提示</strong>
+                <p>
+                  钥匙卡内置下载凭证而非完整游戏数据，首次游玩需联网下载至机身存储；游玩时仍需插卡，但不绑定任天堂账号，可正常二手转卖。购买前请核对商品版本。
+                </p>
+              </div>
+            </div>
+          )}
+
+          {variants.length > 0 && (
+            <div className="variant-switcher" role="tablist" aria-label="切换卡带版本与形态">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedVariant === null}
+                className={cx('variant-tab', selectedVariant === null && 'is-active')}
+                onClick={() => setSelectedVariant(null)}
+              >
+                全部版本
+              </button>
+              {variants.map((variant) => {
+                const active = selectedVariant?.key === variant.key;
+                return (
+                  <button
+                    key={variant.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    className={cx('variant-tab', active && 'is-active', variant.cardType === 'key_card' && 'is-keycard')}
+                    onClick={() => setSelectedVariant(variant)}
+                  >
+                    {variant.cardType === 'key_card' && <KeyRound size={12} />}
+                    <span>{variant.label}</span>
+                    {variant.finalPrice != null && <em>{formatYuan(variant.finalPrice)}</em>}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="price-panel">
             {hasPrice ? (
               <>
                 <div className="price-panel-top">
                   <div>
-                    <span className="price-panel-kicker">百亿补贴 · 券后参考价</span>
+                    <span className="price-panel-kicker">
+                      百亿补贴 · {selectedVariant ? `${selectedVariant.label} · ` : ''}券后参考价
+                    </span>
                     <div className="price-panel-main">
                       <strong>{formatYuan(price?.finalPrice)}</strong>
                       {price?.listPrice != null && price.listPrice > (price.finalPrice ?? 0) && (
@@ -315,10 +386,10 @@ export function GamePage() {
             <span className="section-kicker">
               <Radar size={13} /> PRICE HISTORY
             </span>
-            <h2>价格走势</h2>
+            <h2>价格走势{selectedVariant ? ` · ${selectedVariant.label}` : ''}</h2>
             <p className="section-sub">
               {historyStart ? `记录起点 ${historyStart}，` : '数据从上线当天开始记录，'}
-              按天取已核实报价的最低价；不补零，不猜过去。
+              按版本与卡带形态独立统计每日最低已核实价；不补零，不混算。
             </p>
           </div>
           {hasPrice && (
@@ -356,7 +427,7 @@ export function GamePage() {
               <Tag size={13} /> VERIFIED OFFERS
             </span>
             <h2>在售报价</h2>
-            <p className="section-sub">同一商品只保留最新一笔；按券后价从低到高排。</p>
+            <p className="section-sub">同一商品只保留最新一笔；标注地区版本与卡带形态，按券后价从低到高排。</p>
           </div>
         </div>
         {data.offers.length > 0 ? (
@@ -411,6 +482,10 @@ export function GamePage() {
               <div>
                 <dt>平台</dt>
                 <dd>{game.platform === 'switch2' ? 'Nintendo Switch 2' : 'Nintendo Switch'}</dd>
+              </div>
+              <div>
+                <dt>卡带形态</dt>
+                <dd>{cardTypeLabel(activeCardType)}</dd>
               </div>
               <div>
                 <dt>发售日</dt>

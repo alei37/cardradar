@@ -1,5 +1,8 @@
 export type Platform = 'switch' | 'switch2';
 export type PriceSource = 'search' | 'detail' | 'activity';
+export type CardType = 'ns1' | 'ns2_full' | 'ns2_hybrid' | 'key_card';
+export type RegionCode = 'HK' | 'JP' | 'US' | 'EU' | 'CN' | 'UNKNOWN';
+export type EditionType = 'standard' | 'complete_dlc' | 'collector';
 
 export interface MetacriticInfo {
   score: number | null;
@@ -26,6 +29,7 @@ export interface Game {
   titleOriginal: string;
   aliases: string[];
   platform: Platform;
+  cardType?: CardType;
   releaseDate?: string;
   developer?: string;
   publisher?: string;
@@ -61,12 +65,14 @@ export interface PriceObservationInput {
   observedAt?: string;
   region?: string;
   edition?: string;
+  cardType?: CardType;
 }
 
 export interface PriceObservation extends PriceObservationInput {
   id: number;
   gameId?: string;
   observedAt: string;
+  cardType?: CardType;
 }
 
 export interface ListingOffer {
@@ -86,12 +92,24 @@ export interface ListingOffer {
   source: PriceSource;
   region?: string;
   edition?: string;
+  cardType?: CardType;
 }
 
 export interface PricePoint {
   t: string;
   listPrice: number | null;
   finalPrice: number | null;
+}
+
+export interface VariantOption {
+  key: string;
+  region: string;
+  edition: string;
+  cardType: CardType;
+  label: string;
+  finalPrice: number | null;
+  listPrice: number | null;
+  listingCount: number;
 }
 
 export interface GamePriceSummary {
@@ -103,6 +121,9 @@ export interface GamePriceSummary {
   observedAt: string | null;
   listingCount: number;
   stale: boolean;
+  regions?: string[];
+  cardTypes?: CardType[];
+  hasKeyCard?: boolean;
 }
 
 export interface GameWithPrice extends Game {

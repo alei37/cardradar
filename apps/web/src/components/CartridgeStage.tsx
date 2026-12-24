@@ -1,109 +1,49 @@
-import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
-import { useEffect, useRef, useState } from 'react';
-import { Box, CreditCard, Move3d, RotateCcw } from 'lucide-react';
-import type { GameWithPrice } from '@cardradar/shared';
+import type { CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Box, BookOpen, CreditCard, KeyRound, Move3d, RotateCcw } from 'lucide-react';
+import type { CardType, GameWithPrice } from '@cardradar/shared';
+import { defaultCardTypeForPlatform } from '@cardradar/shared';
 import { mediaUrl } from '../api';
 import { useDominantColor } from '../hooks';
-import { accentForSlug, clamp, cx } from '../utils';
+import { accentForSlug, cx } from '../utils';
 import { McScore } from './McScore';
 import { PriceSticker } from './PriceSticker';
+import type { StageViewMode } from './SwitchStage3D';
+
+const SwitchStage3D = lazy(() =>
+  import('./SwitchStage3D').then((mod) => ({ default: mod.SwitchStage3D })),
+);
 
 interface CartridgeStageProps {
   game: GameWithPrice;
   variant?: 'hero' | 'detail';
+  activeCardType?: CardType;
 }
 
-type View = 'box' | 'cart';
+const PREVIEW_TYPES: { value: CardType; label: string }[] = [
+  { value: 'ns1', label: 'NS1 黑卡' },
+  { value: 'ns2_full', label: 'NS2 红卡' },
+  { value: 'key_card', label: '钥匙卡' },
+];
 
-const ROTATION = {
-  box: { x: 7, y: -30 },
-  cart: { x: 2, y: -16 },
-};
-
-export function CartridgeStage({ game, variant = 'hero' }: CartridgeStageProps) {
+export function CartridgeStage({ game, variant = 'hero', activeCardType }: CartridgeStageProps) {
   const cover = mediaUrl(game.media.cover ?? game.media.coverSmall);
   const coverSmall = mediaUrl(game.media.coverSmall ?? game.media.cover);
   const icon = mediaUrl(game.media.icon ?? game.media.coverSmall ?? game.media.cover);
   const accent = useDominantColor(coverSmall, accentForSlug(game.slug));
-  const [view, setView] = useState<View>('box');
-  const [rotation, setRotation] = useState(ROTATION.box);
-  const [dragging, setDragging] = useState(false);
-  const dragRef = useRef<{ pointerId: number; startX: number; startY: number; baseX: number; baseY: number } | null>(
-    null,
-  );
+  const defaultType = activeCardType ?? game.cardType ?? defaultCardTypeForPlatform(game.platform);
+
+  const [mode, setMode] = useState<StageViewMode>('box');
+  const [previewCardType, setPreviewCardType] = useState<CardType>(defaultType);
+  const [resetToken, setResetToken] = useState(0);
 
   useEffect(() => {
-    setRotation(ROTATION[view]);
-  }, [view]);
-
-  useEffect(() => {
-    if (!cover) return;
-    // Warm the detail/large cover once the stage is visible; it is the only heavy visual.
-    const preload = new Image();
-    preload.src = cover;
-  }, [cover]);
-
-  const reset = () => setRotation(ROTATION[view]);
-
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    dragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      baseX: rotation.x,
-      baseY: rotation.y,
-    };
-    setDragging(true);
-  };
-
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    if (!drag) return;
-    const dx = event.clientX - drag.startX;
-    const dy = event.clientY - drag.startY;
-    setRotation({
-      x: clamp(drag.baseX - dy * 0.32, -34, 40),
-      y: clamp(drag.baseY + dx * 0.5, -78, 78),
-    });
-  };
-
-  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current) return;
-    dragRef.current = null;
-    setDragging(false);
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    }
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      setRotation((current) => ({
-        ...current,
-        y: clamp(current.y + (event.key === 'ArrowLeft' ? -8 : 8), -78, 78),
-      }));
-    } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-      event.preventDefault();
-      setRotation((current) => ({
-        ...current,
-        x: clamp(current.x + (event.key === 'ArrowUp' ? -6 : 6), -34, 40),
-      }));
-    } else if (event.key === '0' || event.key === 'r' || event.key === 'R') {
-      reset();
-    }
-  };
+    setPreviewCardType(activeCardType ?? game.cardType ?? defaultCardTypeForPlatform(game.platform));
+  }, [activeCardType, game.cardType, game.platform, game.slug]);
 
   const style = {
     '--accent': accent,
-    '--box-w': variant === 'hero' ? '232px' : '264px',
-    '--box-h': variant === 'hero' ? '326px' : '370px',
-    '--box-d': variant === 'hero' ? '38px' : '44px',
   } as CSSProperties;
-
-  const title = game.titleZh;
 
   return (
     <div className={cx('cartridge-wrap', `stage-${variant}`)} style={style}>
@@ -112,77 +52,34 @@ export function CartridgeStage({ game, variant = 'hero' }: CartridgeStageProps) 
         <span className="stage-bg-ring ring-one" />
         <span className="stage-bg-ring ring-two" />
         <span className="stage-bg-dots" />
-        <span className="stage-bg-spark spark-one">✦</span>
-        <span className="stage-bg-spark spark-two">✦</span>
       </div>
 
       <div
-        className={cx('stage', dragging && 'is-dragging')}
-        tabIndex={0}
+        className="stage stage-3d"
         role="group"
-        aria-label={`${title} 的 3D 卡带展示。拖拽旋转，双击回正，方向键也可以旋转。`}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        onDoubleClick={reset}
-        onKeyDown={onKeyDown}
+        aria-label={`${game.titleZh} 的 3D 卡带展示。支持 360 度拖拽旋转、开盒查看、双击回正。`}
       >
         <div className="stage-shadow" aria-hidden="true" />
-        <div
-          className="stage-rig"
-          style={{ transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)` }}
-          aria-hidden="true"
+        <Suspense
+          fallback={
+            <div className="stage-loading-shell">
+              {coverSmall && <img src={coverSmall} alt={game.titleZh} />}
+            </div>
+          }
         >
-          {view === 'box' ? (
-            <div className="stage-object" key="box">
-              <div className="game-box">
-                <div className="box-face box-front">
-                  {cover ? <img src={cover} alt="" draggable={false} /> : <span className="cover-fallback">{title}</span>}
-                  <span className="box-front-tag">{game.platform === 'switch2' ? 'SWITCH 2' : 'SWITCH'}</span>
-                  <span className="box-front-shine" />
-                </div>
-                <div className="box-face box-back">
-                  <div className="box-back-top">
-                    <span className="box-back-brand">CARD RADAR</span>
-                    <span className="box-back-chip">NO. {game.titleId?.slice(-4) ?? '0000'}</span>
-                  </div>
-                  <div className="box-back-center">
-                    {icon && <img src={icon} alt="" draggable={false} />}
-                    <strong>{title}</strong>
-                    <span>{game.titleOriginal}</span>
-                  </div>
-                  <div className="box-back-bottom">
-                    <span>{game.publisher ?? 'Nintendo'}</span>
-                    <span>{game.releaseDate?.slice(0, 4) ?? '—'}</span>
-                  </div>
-                </div>
-                <div className="box-face box-right">
-                  <span className="box-spine-top">{game.platform === 'switch2' ? 'SWITCH 2' : 'SWITCH'}</span>
-                  <span className="box-spine-title">{title}</span>
-                  <span className="box-spine-bottom">{game.platform === 'switch2' ? 'SWITCH 2' : 'NS'}</span>
-                </div>
-                <div className="box-face box-left" />
-                <div className="box-face box-top" />
-              </div>
-            </div>
-          ) : (
-            <div className="stage-object" key="cart">
-              <div className="game-cartridge">
-                <span className="cart-notch" />
-                <div className="cart-label">
-                  {coverSmall && <img src={coverSmall} alt="" draggable={false} />}
-                  <div className="cart-label-copy">
-                    <span className="cart-label-kicker">{game.platform === 'switch2' ? 'NINTENDO SWITCH 2' : 'NINTENDO SWITCH'}</span>
-                    <strong>{title}</strong>
-                    <span className="cart-label-bottom">{game.platform === 'switch2' ? 'SWITCH 2' : 'SWITCH'} · GAME CARD</span>
-                  </div>
-                </div>
-                <span className="cart-serial">HAC-008</span>
-              </div>
-            </div>
-          )}
-        </div>
+          <SwitchStage3D
+            titleZh={game.titleZh}
+            titleOriginal={game.titleOriginal}
+            publisher={game.publisher}
+            releaseYear={game.releaseDate?.slice(0, 4)}
+            titleId={game.titleId}
+            coverUrl={cover}
+            iconUrl={icon}
+            cardType={previewCardType}
+            mode={mode}
+            resetToken={resetToken}
+          />
+        </Suspense>
 
         <div className="stage-stickers" aria-hidden="true">
           <McScore score={game.metacritic?.score} size="lg" label="MC" />
@@ -201,26 +98,59 @@ export function CartridgeStage({ game, variant = 'hero' }: CartridgeStageProps) 
         <div className="segmented" role="group" aria-label="展示形态">
           <button
             type="button"
-            className={cx(view === 'box' && 'is-active')}
-            onClick={() => setView('box')}
-            aria-pressed={view === 'box'}
+            className={cx(mode === 'box' && 'is-active')}
+            onClick={() => setMode('box')}
+            aria-pressed={mode === 'box'}
           >
             <Box size={15} /> 卡带盒
           </button>
           <button
             type="button"
-            className={cx(view === 'cart' && 'is-active')}
-            onClick={() => setView('cart')}
-            aria-pressed={view === 'cart'}
+            className={cx(mode === 'open' && 'is-active')}
+            onClick={() => setMode('open')}
+            aria-pressed={mode === 'open'}
+          >
+            <BookOpen size={15} /> 开盒
+          </button>
+          <button
+            type="button"
+            className={cx(mode === 'cart' && 'is-active')}
+            onClick={() => setMode('cart')}
+            aria-pressed={mode === 'cart'}
           >
             <CreditCard size={15} /> 卡带
           </button>
         </div>
-        <button type="button" className="icon-button stage-reset" onClick={reset} aria-label="回正视角" title="回正视角">
-          <RotateCcw size={16} />
+
+        <div className="segmented segmented-subtle" role="group" aria-label="卡带外壳形态">
+          {PREVIEW_TYPES.map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              className={cx(
+                previewCardType === item.value && 'is-active',
+                item.value === 'key_card' && 'is-keycard-btn',
+              )}
+              onClick={() => setPreviewCardType(item.value)}
+              aria-pressed={previewCardType === item.value}
+            >
+              {item.value === 'key_card' && <KeyRound size={12} />}
+              {item.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="icon-button stage-reset"
+          onClick={() => setResetToken((n) => n + 1)}
+          aria-label="回正视角"
+          title="回正视角"
+        >
+          <RotateCcw size={15} />
         </button>
         <span className="stage-hint">
-          <Move3d size={14} /> 拖拽旋转 · 双击回正
+          <Move3d size={14} /> 360° 拖拽 · 双击回正
         </span>
       </div>
     </div>

@@ -1,16 +1,9 @@
 #!/usr/bin/env node
 /**
- * Collect Switch cartridge offers from Pinduoduo's official 百亿补贴 activity feed.
+ * Collect Switch / Switch 2 cartridge offers from Pinduoduo's official 百亿补贴 activity feed.
  *
- * Why this exists: PDD's search page currently redirects this account to its
- * official "安全验证" challenge. The 百亿补贴 activity page is a public, direct
- * listing page and remains readable, so this collector uses it first. It never
- * bypasses verification: if the activity page itself asks for verification,
- * the run stops and reports it.
- *
- * Temporary dependency: the existing local PDD assistant's browser session is
- * reused until the browser/core package is migrated in M2. Set PDD_ASSISTANT_PATH
- * if your checkout is elsewhere.
+ * Detects region (港版/日版/美版/欧版/国行), edition (标准版/含DLC完整版/典藏版),
+ * and cardType (ns1 / ns2_full / ns2_hybrid / key_card) without dropping Game-Key Cards.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -26,12 +19,14 @@ const ASSISTANT_DIR = process.env.PDD_ASSISTANT_PATH
   : path.resolve(ROOT, '..', 'dsh-pdd-web-assistant');
 const ASSISTANT_ENTRY = path.join(ASSISTANT_DIR, 'lib', 'browser.js');
 
+// Note: '钥匙卡' is intentionally NOT excluded here; Game-Key Cards are tagged with cardType='key_card'.
+// Pure digital download codes / loose carts / second-hand items remain excluded.
 const ACCESSORY_WORDS = [
   '手柄', 'joy-con', 'joycon', '收纳', '保护', '保护套', '卡盒', '卡套', '配件', 'sd卡', 'sd 卡',
   '内存卡', 'amiibo', '摆件', '毛绒', '手办', '玩偶', '挂件', '贴膜', '充电', '底座', '支架',
   '读卡器', '转接头', '摇杆', '模型', '周边', '背包', '帆布包', '衣服', 't恤', 'cos', '贴纸',
   '海报', '画集', '攻略', '二手', '2手', '数字版', '下载码', '兑换码', '账号', '租赁', '模拟器',
-  'pc', 'steam', 'xbox', 'ps4', 'ps5', '钥匙卡', '扩容', '存储',
+  'pc', 'steam', 'xbox', 'ps4', 'ps5', '扩容', '存储', '裸卡', '无盒', '散卡',
 ];
 
 const PDD_ALIASES = {
@@ -45,7 +40,7 @@ const PDD_ALIASES = {
   'super-smash-bros-ultimate': ['任天堂明星大乱斗 特别版', '任天堂明星大乱斗'],
   'pokemon-scarlet': ['宝可梦 朱'],
   'pokemon-violet': ['宝可梦 紫'],
-  'pokemon-legends-arceus': ['宝可梦传说 阿尔宙斯', '宝可梦传说 阿尔宙斯'],
+  'pokemon-legends-arceus': ['宝可梦传说 阿尔宙斯'],
   'xenoblade-chronicles-3': ['异度神剑3', '异度之刃3'],
   'fire-emblem-engage': ['火焰纹章 Engage', '火焰纹章Engage', '火焰之纹章 Engage'],
   'fire-emblem-three-houses': ['火焰纹章 风花雪月', '火焰纹章风花雪月', '火焰之纹章 风花雪月', '火纹 风花雪月'],
@@ -55,8 +50,8 @@ const PDD_ALIASES = {
   'bayonetta-3': ['猎天使魔女3', '猎天使魔女 3'],
   'monster-hunter-rise': ['怪物猎人 崛起', '怪物猎人崛起'],
   'persona-5-royal': ['女神异闻录5 皇家版', '女神异闻录5皇家版', '女神异闻录 5 皇家版'],
-  'octopath-traveler-ii': ['歧路旅人 II', '歧路旅人2', '八方旅人2', '歧路旅人 II'],
-  'stardew-valley': ['星露谷物语', '星露谷物语'],
+  'octopath-traveler-ii': ['歧路旅人 II', '歧路旅人2', '八方旅人2'],
+  'stardew-valley': ['星露谷物语'],
   'hollow-knight': ['空洞骑士'],
   hades: ['哈迪斯'],
   'nintendo-switch-sports': ['任天堂运动', 'Nintendo Switch Sports'],
@@ -80,6 +75,36 @@ function normalize(value) {
     .replace(/[^a-z0-9\u4e00-\u9fff]+/g, '');
 }
 
+function parseVariant(text, fallbackPlatform = 'switch') {
+  const raw = String(text || '');
+  let region;
+  if (/港版|港行|香港|港中|\bHK\b|\bCHT\b/i.test(raw)) region = '港版';
+  else if (/日版|日行|日本|日文版|\bJP\b|\bJPN\b/i.test(raw)) region = '日版';
+  else if (/美版|美行|美国|北美|\bUS\b|\bUSA\b/i.test(raw)) region = '美版';
+  else if (/欧版|欧行|欧洲|\bEU\b|\bEUR\b/i.test(raw)) region = '欧版';
+  else if (/国行|腾讯版|中国大陆|\bCN\b|\bCHN\b/i.test(raw)) region = '国行';
+
+  let edition = '标准版';
+  if (/含\s*dlc|带\s*dlc|全\s*dlc|完整版|终极版|年度版|complete\s*edition|季票版/i.test(raw)) {
+    edition = '含DLC完整版';
+  } else if (/典藏版|限定版|豪华收藏|collector|limited\s*edition|特装版/i.test(raw)) {
+    edition = '典藏版';
+  }
+
+  let cardType;
+  if (/钥匙卡|game[\s-]*key\s*card|game[\s-]*key|key\s*card|\blp-[a-z0-9-]+/i.test(raw)) {
+    cardType = 'key_card';
+  } else if (/双版本|双兼容|switch\s*2\s*edition|switch2\s*edition|\bln-[a-z0-9-]+/i.test(raw)) {
+    cardType = 'ns2_hybrid';
+  } else if (/switch\s*2|switch2|\bns2\b|\blb-[a-z0-9-]+/i.test(raw)) {
+    cardType = 'ns2_full';
+  } else {
+    cardType = fallbackPlatform === 'switch2' ? 'ns2_full' : 'ns1';
+  }
+
+  return { region, edition, cardType };
+}
+
 function cleanPrice(text) {
   const matches = [...text.matchAll(/[¥￥]\s*([0-9]+(?:\.[0-9]+)?)/g)]
     .map((match) => Number.parseFloat(match[1]))
@@ -100,10 +125,6 @@ function isAccessory(text) {
     }
     return lower.includes(word);
   });
-}
-
-function isSwitch2Title(text) {
-  return /switch\s*2|switch2|ns2\b|ns 2\b/i.test(String(text || ''));
 }
 
 function buildMatchers(games) {
@@ -172,7 +193,6 @@ async function main() {
         const game = matchGame(matchers, text);
         if (!game) continue;
         if (onlyGame && game.slug !== onlyGame) continue;
-        if (isSwitch2Title(text)) continue;
         const { finalPrice, listPrice } = cleanPrice(text);
         if (finalPrice == null || finalPrice < 20 || finalPrice > 2000) continue;
         const lines = rawText
@@ -184,7 +204,8 @@ async function main() {
           lines.find((line) => /switch|ns2|任天堂/i.test(line) && line.length > 8) ||
           lines[0] ||
           '';
-        const key = `${game.slug}|${finalPrice}|${normalize(titleLine)}`;
+        const variant = parseVariant(text, game.platform);
+        const key = `${game.slug}|${variant.region ?? ''}|${variant.cardType}|${finalPrice}|${normalize(titleLine)}`;
         if (!candidates.has(key)) {
           candidates.set(key, {
             game,
@@ -192,6 +213,7 @@ async function main() {
             title: titleLine.slice(0, 300),
             finalPrice,
             listPrice,
+            variant,
             priceKey: `¥${finalPrice}`,
           });
         }
@@ -208,9 +230,11 @@ async function main() {
 
     const observations = [];
     let processed = 0;
-    for (const [key, candidate] of candidates) {
+    for (const [, candidate] of candidates) {
       processed += 1;
-      console.log(`[brand] (${processed}/${candidates.size}) ${candidate.game.titleZh} ¥${candidate.finalPrice}`);
+      console.log(
+        `[brand] (${processed}/${candidates.size}) ${candidate.game.titleZh} [${candidate.variant.region ?? '未知'}/${candidate.variant.cardType}] ¥${candidate.finalPrice}`,
+      );
       await page.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
       await delay(900);
       const findPoint = () =>
@@ -267,11 +291,6 @@ async function main() {
         const url = new URL(page.url());
         const goodsId = url.searchParams.get('goods_id');
         if (!goodsId) throw new Error('goods_id missing from URL');
-        const region = /香港|港版|港行/.test(candidate.text)
-          ? '港版'
-          : /日本|日版|日行/.test(candidate.text)
-            ? '日版'
-            : undefined;
         const observation = {
           goodsId,
           gameId: candidate.game.slug,
@@ -285,7 +304,9 @@ async function main() {
             ? '百亿补贴活动页 · 补贴神价'
             : '百亿补贴活动页展示价',
           source: 'activity',
-          region,
+          region: candidate.variant.region,
+          edition: candidate.variant.edition,
+          cardType: candidate.variant.cardType,
           observedAt: new Date().toISOString(),
         };
         observations.push(observation);

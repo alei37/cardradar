@@ -8,9 +8,11 @@ import {
   priceTone,
   round2,
 } from '../packages/shared/src/price.ts';
+import { parseListingVariant } from '../packages/shared/src/variant.ts';
 import type { ListingOffer, PricePoint } from '../packages/shared/src/types.ts';
 
 const baseOffer: ListingOffer = {
+  id: 1,
   goodsId: '1',
   title: '测试商品',
   listPrice: 300,
@@ -68,4 +70,24 @@ test('priceTone buckets scores consistently', () => {
 test('round2 handles floating point noise', () => {
   assert.equal(round2(185.005), 185.01);
   assert.equal(round2(1.004), 1);
+});
+
+test('parseListingVariant detects region, edition, Switch 2, and key_card', () => {
+  const hk = parseListingVariant('任天堂香港直邮 超级马里奥 奥德赛 港版中文 现货');
+  assert.equal(hk.region, '港版');
+  assert.equal(hk.edition, '标准版');
+  assert.equal(hk.cardType, 'ns1');
+
+  const keyCard = parseListingVariant('街霸6 Switch 2 港版 钥匙卡 Game-Key Card 全新');
+  assert.equal(keyCard.region, '港版');
+  assert.equal(keyCard.cardType, 'key_card');
+
+  const hybrid = parseListingVariant('塞尔达传说 王国之泪 Switch 2 Edition 双兼容版 日版');
+  assert.equal(hybrid.region, '日版');
+  assert.equal(hybrid.cardType, 'ns2_hybrid');
+
+  const dlc = parseListingVariant('宝可梦 朱 含DLC完整版 美版 全新未拆');
+  assert.equal(dlc.region, '美版');
+  assert.equal(dlc.edition, '含DLC完整版');
+  assert.equal(dlc.cardType, 'ns1');
 });

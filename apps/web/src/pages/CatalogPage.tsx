@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpDown, Filter, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpDown, Filter, KeyRound, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
-import type { GameWithPrice } from '@cardradar/shared';
+import type { CardType, GameWithPrice } from '@cardradar/shared';
 import { fetchGames } from '../api';
 import type { GamesResponse } from '../api';
 import { GameCard } from '../components/GameCard';
@@ -20,6 +20,23 @@ const PLATFORM_OPTIONS = [
   { value: '', label: '全部平台' },
   { value: 'switch', label: 'Switch' },
   { value: 'switch2', label: 'Switch 2' },
+];
+
+const REGION_OPTIONS = [
+  { value: '', label: '全部地区' },
+  { value: '港版', label: '港版' },
+  { value: '日版', label: '日版' },
+  { value: '美版', label: '美版' },
+  { value: '欧版', label: '欧版' },
+  { value: '国行', label: '国行' },
+];
+
+const CARD_TYPE_OPTIONS: { value: '' | CardType; label: string }[] = [
+  { value: '', label: '全部形态' },
+  { value: 'ns1', label: 'Switch 1 实体卡' },
+  { value: 'ns2_full', label: 'Switch 2 完整卡' },
+  { value: 'ns2_hybrid', label: 'Switch 2 双兼容' },
+  { value: 'key_card', label: '钥匙卡 (Key-Card)' },
 ];
 
 const SCORE_OPTIONS = [
@@ -85,13 +102,20 @@ export function CatalogPage() {
   const qParam = searchParams.get('q') ?? '';
   const sort = searchParams.get('sort') ?? 'featured';
   const platform = searchParams.get('platform') ?? '';
+  const region = searchParams.get('region') ?? '';
+  const cardType = (searchParams.get('cardType') ?? '') as '' | CardType;
+  const excludeKeyCard = searchParams.get('excludeKeyCard') === '1';
   const genre = searchParams.get('genre') ?? '';
   const score = searchParams.get('score') ?? '';
   const priceRange = searchParams.get('price') ?? '';
 
   useEffect(() => {
     let cancelled = false;
-    fetchGames()
+    fetchGames({
+      region: region || undefined,
+      cardType: cardType || undefined,
+      excludeKeyCard,
+    })
       .then((result) => {
         if (!cancelled) setData(result);
       })
@@ -101,7 +125,7 @@ export function CatalogPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [region, cardType, excludeKeyCard]);
 
   useEffect(() => {
     setQuery(qParam);
@@ -111,6 +135,10 @@ export function CatalogPage() {
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value);
     else next.delete(key);
+    if (key === 'cardType' && value === 'key_card') next.delete('excludeKeyCard');
+    if (key === 'excludeKeyCard' && value === '1' && next.get('cardType') === 'key_card') {
+      next.delete('cardType');
+    }
     setSearchParams(next, { replace: true });
   };
 
@@ -157,7 +185,9 @@ export function CatalogPage() {
     return result;
   }, [games, genre]);
 
-  const hasFilters = Boolean(qParam || sort !== 'featured' || platform || genre || score || priceRange);
+  const hasFilters = Boolean(
+    qParam || sort !== 'featured' || platform || region || cardType || excludeKeyCard || genre || score || priceRange,
+  );
   const pricedCount = games.filter((game) => game.price?.finalPrice != null).length;
 
   return (
@@ -169,7 +199,7 @@ export function CatalogPage() {
           </span>
           <h1>卡带库</h1>
           <p>
-            共收录 {games.length} 款卡带，其中 {pricedCount} 款有已核实报价。按评分、价格或类型慢慢挑。
+            共收录 {games.length} 款卡带，其中 {pricedCount} 款有已核实报价。支持按地区版本、卡带形态（含钥匙卡屏蔽）与评分筛选。
           </p>
         </div>
         <div className="catalog-count">
@@ -219,6 +249,44 @@ export function CatalogPage() {
                 type="button"
                 className={cx('filter-pill', platform === option.value && 'is-active')}
                 onClick={() => updateParam('platform', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={cx('filter-pill filter-pill-keycard', excludeKeyCard && 'is-active')}
+              onClick={() => updateParam('excludeKeyCard', excludeKeyCard ? '' : '1')}
+              aria-pressed={excludeKeyCard}
+            >
+              <KeyRound size={12} /> {excludeKeyCard ? '已隐藏钥匙卡' : '隐藏钥匙卡'}
+            </button>
+          </div>
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">版本</span>
+          <div className="filter-pills">
+            {REGION_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', region === option.value && 'is-active')}
+                onClick={() => updateParam('region', option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">形态</span>
+          <div className="filter-pills">
+            {CARD_TYPE_OPTIONS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={cx('filter-pill', cardType === option.value && 'is-active')}
+                onClick={() => updateParam('cardType', option.value)}
               >
                 {option.label}
               </button>

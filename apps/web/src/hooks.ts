@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 
-export type Theme = 'dark' | 'light';
+export type Theme = 'light' | 'dark';
 
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'dark';
+    if (typeof window === 'undefined') return 'light';
     const stored = window.localStorage.getItem('cardradar-theme');
-    return stored === 'light' ? 'light' : 'dark';
+    return stored === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function useDominantColor(src: string | undefined, fallback = '#E60012'):
           if (!best || bucket.count > best.count) best = bucket;
         }
         if (!best) return;
-        const boost = 1.18;
+        const boost = 1.15;
         const to255 = (value: number) => Math.min(255, Math.round(value * boost));
         const r = to255(best.r / best.count);
         const g = to255(best.g / best.count);

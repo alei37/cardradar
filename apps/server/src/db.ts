@@ -1,14 +1,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import type {
-  Game,
-  GamePriceSummary,
-  GameWithPrice,
-  ListingOffer,
-  PriceObservation,
-  PriceObservationInput,
-  PricePoint,
+import {
+  defaultCardTypeForPlatform,
+  formatVariantLabel,
+  normalizeRegion,
+  parseListingVariant,
+  type CardType,
+  type Game,
+  type GamePriceSummary,
+  type GameWithPrice,
+  type ListingOffer,
+  type PriceObservation,
+  type PriceObservationInput,
+  type PricePoint,
+  type VariantOption,
 } from '@cardradar/shared';
 
 export const ROOT = path.resolve(import.meta.dirname, '../../..');
@@ -35,6 +41,7 @@ CREATE TABLE IF NOT EXISTS games (
   title_original TEXT NOT NULL,
   aliases TEXT NOT NULL DEFAULT '[]',
   platform TEXT NOT NULL DEFAULT 'switch',
+  card_type TEXT,
   release_date TEXT,
   developer TEXT,
   publisher TEXT,
@@ -66,6 +73,7 @@ CREATE TABLE IF NOT EXISTS listings (
   image_url TEXT,
   region TEXT,
   edition TEXT,
+  card_type TEXT,
   first_seen_at TEXT NOT NULL,
   last_seen_at TEXT NOT NULL,
   active INTEGER NOT NULL DEFAULT 1,
@@ -88,6 +96,7 @@ CREATE TABLE IF NOT EXISTS price_observations (
   source TEXT NOT NULL DEFAULT 'search',
   region TEXT,
   edition TEXT,
+  card_type TEXT,
   observed_at TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
@@ -96,18 +105,62 @@ CREATE INDEX IF NOT EXISTS idx_obs_game_time ON price_observations (game_id, obs
 
 CREATE TABLE IF NOT EXISTS daily_best (
   game_id TEXT NOT NULL,
+  region_key TEXT NOT NULL DEFAULT '',
+  edition_key TEXT NOT NULL DEFAULT '标准版',
+  card_type_key TEXT NOT NULL DEFAULT 'ns1',
   day TEXT NOT NULL,
   list_price REAL,
   final_price REAL,
   updated_at TEXT NOT NULL,
-  PRIMARY KEY (game_id, day)
+  PRIMARY KEY (game_id, region_key, edition_key, card_type_key, day)
 );
 `;
+
+function tableColumns(db: DB, table: string): Set<string> {
+  const rows = db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+  return new Set(rows.map((r) => r.name));
+}
+
+function migrateSchema(db: DB): void {
+  if (!tableColumns(db, 'games').has('card_type')) {
+    db.exec('ALTER TABLE games ADD COLUMN card_type TEXT');
+  }
+  if (!tableColumns(db, 'listings').has('card_type')) {
+    db.exec('ALTER TABLE listings ADD COLUMN card_type TEXT');
+  }
+  if (!tableColumns(db, 'price_observations').has('card_type')) {
+    db.exec('ALTER TABLE price_observations ADD COLUMN card_type TEXT');
+  }
+  const dailyCols = tableColumns(db, 'daily_best');
+  if (!dailyCols.has('card_type_key') || !dailyCols.has('region_key') || !dailyCols.has('edition_key')) {
+    db.exec(`
+      DROP TABLE IF EXISTS daily_best;
+      CREATE TABLE daily_best (
+        game_id TEXT NOT NULL,
+        region_key TEXT NOT NULL DEFAULT '',
+        edition_key TEXT NOT NULL DEFAULT '标准版',
+        card_type_key TEXT NOT NULL DEFAULT 'ns1',
+        day TEXT NOT NULL,
+        list_price REAL,
+        final_price REAL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (game_id, region_key, edition_key, card_type_key, day)
+      );
+    `);
+    const gameRows = db
+      .prepare('SELECT DISTINCT game_id FROM price_observations WHERE game_id IS NOT NULL AND verified_subsidy = 1')
+      .all() as { game_id: string }[];
+    for (const row of gameRows) {
+      refreshDailyBest(db, row.game_id);
+    }
+  }
+}
 
 export function openDb(dbPath = DB_PATH): DB {
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec(SCHEMA);
+  migrateSchema(db);
   return db;
 }
 
@@ -120,14 +173,24 @@ function parseJson<T>(value: unknown, fallback: T): T {
   }
 }
 
+function normalizeCardType(value: unknown, fallback: CardType = 'ns1'): CardType {
+  if (value === 'ns1' || value === 'ns2_full' || value === 'ns2_hybrid' || value === 'key_card') {
+    return value;
+  }
+  return fallback;
+}
+
 function gameFromRow(row: Record<string, unknown>): Game {
+  const platform = row.platform === 'switch2' ? 'switch2' : 'switch';
+  const defaultCard = defaultCardTypeForPlatform(platform);
   return {
     id: String(row.id),
     slug: String(row.slug),
     titleZh: String(row.title_zh),
     titleOriginal: String(row.title_original),
     aliases: parseJson<string[]>(row.aliases, []),
-    platform: row.platform === 'switch2' ? 'switch2' : 'switch',
+    platform,
+    cardType: normalizeCardType(row.card_type, defaultCard),
     releaseDate: row.release_date ? String(row.release_date) : undefined,
     developer: row.developer ? String(row.developer) : undefined,
     publisher: row.publisher ? String(row.publisher) : undefined,
@@ -155,17 +218,18 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
   const now = new Date().toISOString();
   const statement = db.prepare(`
     INSERT INTO games (
-      id, slug, title_zh, title_original, aliases, platform, release_date, developer, publisher,
+      id, slug, title_zh, title_original, aliases, platform, card_type, release_date, developer, publisher,
       genres, description_zh, description_original, description_source, media, trailer_url,
       trailer_title, trailer_source, official_url, metacritic, title_id, nsu_id, featured,
       tracked, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       slug = excluded.slug,
       title_zh = excluded.title_zh,
       title_original = excluded.title_original,
       aliases = excluded.aliases,
       platform = excluded.platform,
+      card_type = excluded.card_type,
       release_date = excluded.release_date,
       developer = excluded.developer,
       publisher = excluded.publisher,
@@ -188,6 +252,7 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
   db.exec('BEGIN');
   try {
     for (const game of games) {
+      const cardType = normalizeCardType(game.cardType, defaultCardTypeForPlatform(game.platform));
       statement.run(
         game.id,
         game.slug,
@@ -195,6 +260,7 @@ export function seedFromCatalog(db: DB, catalogPath = CATALOG_PATH): number {
         game.titleOriginal,
         JSON.stringify(Array.from(new Set([game.titleZh, game.titleOriginal, ...(game.aliases ?? [])]))),
         game.platform,
+        cardType,
         game.releaseDate ?? null,
         game.developer ?? null,
         game.publisher ?? null,
@@ -240,6 +306,7 @@ const EXCLUDE_WORDS = [
   '保护壳', '保护套', '收纳包', '收纳盒', '钢化膜', '贴膜', '摇杆', '手柄', '充电', '底座', '配件',
   '二手', '数字版', '兑换码', '下载码', '账号', '卡盒', '壳', '包', '贴纸', '挂件', '钥匙扣',
   'amiibo', '收纳', 'pro手柄', 'joy-con', 'joycon', '掌机', 'switch 2 主机', 'switch2 主机',
+  '裸卡', '无盒', '散卡',
 ];
 
 export function normalizeTitle(value: string): string {
@@ -293,31 +360,62 @@ export interface IngestResult {
 function refreshDailyBest(db: DB, gameId: string): void {
   const rows = db
     .prepare(
-      `SELECT observed_at, list_price, final_price
+      `SELECT observed_at, list_price, final_price, region, edition, card_type
        FROM price_observations
        WHERE game_id = ? AND verified_subsidy = 1
        ORDER BY observed_at ASC`,
     )
-    .all(gameId) as { observed_at: string; list_price: number | null; final_price: number | null }[];
-  const days = new Map<string, { listPrice: number | null; finalPrice: number | null }>();
+    .all(gameId) as {
+    observed_at: string;
+    list_price: number | null;
+    final_price: number | null;
+    region: string | null;
+    edition: string | null;
+    card_type: string | null;
+  }[];
+  const buckets = new Map<
+    string,
+    { regionKey: string; editionKey: string; cardTypeKey: string; day: string; listPrice: number | null; finalPrice: number | null }
+  >();
   for (const row of rows) {
-    const key = dayKey(toDate(row.observed_at));
-    const current = days.get(key) ?? { listPrice: null, finalPrice: null };
+    const day = dayKey(toDate(row.observed_at));
+    const regionKey = normalizeRegion(row.region) ?? '';
+    const editionKey = row.edition?.trim() || '标准版';
+    const cardTypeKey = normalizeCardType(row.card_type, 'ns1');
+    const bucketKey = `${regionKey}|${editionKey}|${cardTypeKey}|${day}`;
+    const current = buckets.get(bucketKey) ?? {
+      regionKey,
+      editionKey,
+      cardTypeKey,
+      day,
+      listPrice: null,
+      finalPrice: null,
+    };
     if (row.final_price != null && (current.finalPrice == null || row.final_price < current.finalPrice)) {
       current.finalPrice = row.final_price;
     }
     if (row.list_price != null && (current.listPrice == null || row.list_price < current.listPrice)) {
       current.listPrice = row.list_price;
     }
-    days.set(key, current);
+    buckets.set(bucketKey, current);
   }
   db.prepare('DELETE FROM daily_best WHERE game_id = ?').run(gameId);
   const insert = db.prepare(
-    'INSERT INTO daily_best (game_id, day, list_price, final_price, updated_at) VALUES (?, ?, ?, ?, ?)',
+    `INSERT INTO daily_best (game_id, region_key, edition_key, card_type_key, day, list_price, final_price, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   const now = new Date().toISOString();
-  for (const [day, value] of days) {
-    insert.run(gameId, day, value.listPrice, value.finalPrice, now);
+  for (const value of buckets.values()) {
+    insert.run(
+      gameId,
+      value.regionKey,
+      value.editionKey,
+      value.cardTypeKey,
+      value.day,
+      value.listPrice,
+      value.finalPrice,
+      now,
+    );
   }
 }
 
@@ -333,8 +431,8 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
      LIMIT 1`,
   );
   const listingStmt = db.prepare(`
-    INSERT INTO listings (goods_id, game_id, title, shop_name, url, image_url, region, edition, first_seen_at, last_seen_at, active)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    INSERT INTO listings (goods_id, game_id, title, shop_name, url, image_url, region, edition, card_type, first_seen_at, last_seen_at, active)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
     ON CONFLICT(goods_id) DO UPDATE SET
       game_id = COALESCE(excluded.game_id, listings.game_id),
       title = excluded.title,
@@ -343,6 +441,7 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
       image_url = COALESCE(excluded.image_url, listings.image_url),
       region = COALESCE(excluded.region, listings.region),
       edition = COALESCE(excluded.edition, listings.edition),
+      card_type = COALESCE(excluded.card_type, listings.card_type),
       last_seen_at = excluded.last_seen_at,
       active = 1
   `);
@@ -350,8 +449,8 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
   const insertStmt = db.prepare(`
     INSERT INTO price_observations (
       goods_id, game_id, title, shop_name, url, image_url, list_price, final_price,
-      subsidy, verified_subsidy, coupon_text, source, region, edition, observed_at, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      subsidy, verified_subsidy, coupon_text, source, region, edition, card_type, observed_at, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   db.exec('BEGIN');
@@ -368,6 +467,13 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
         | { game_id: string | null }
         | undefined;
       const gameId = resolvedBefore ?? existingListing?.game_id ?? null;
+      const matchedGame = gameId ? findGame(db, gameId) : null;
+      const parsed = parseListingVariant(input.title, matchedGame?.platform ?? 'switch');
+      const region = normalizeRegion(input.region) ?? parsed.region ?? null;
+      const edition = input.edition?.trim() || parsed.edition || '标准版';
+      const cardType = input.cardType
+        ? normalizeCardType(input.cardType, parsed.cardType)
+        : parsed.cardType;
 
       const duplicate = duplicateStmt.get(
         input.goodsId,
@@ -388,8 +494,9 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
         input.shopName ?? null,
         input.url ?? null,
         input.imageUrl ?? null,
-        input.region ?? null,
-        input.edition ?? null,
+        region,
+        edition,
+        cardType,
         observedAt,
         observedAt,
       );
@@ -409,8 +516,9 @@ export function ingestObservations(db: DB, inputs: PriceObservationInput[]): Ing
         input.verifiedSubsidy ? 1 : 0,
         input.couponText ?? null,
         input.source ?? 'search',
-        input.region ?? null,
-        input.edition ?? null,
+        region,
+        edition,
+        cardType,
         observedAt,
         now,
       );
@@ -443,6 +551,7 @@ interface LatestObservationRow {
   source: string;
   region: string | null;
   edition: string | null;
+  card_type: string | null;
   observed_at: string;
 }
 
@@ -483,47 +592,88 @@ function offerFromRow(row: LatestObservationRow): ListingOffer {
     couponText: row.coupon_text ?? undefined,
     observedAt: row.observed_at,
     source: row.source === 'activity' ? 'activity' : row.source === 'detail' ? 'detail' : 'search',
-    region: row.region ?? undefined,
+    region: normalizeRegion(row.region) ?? row.region ?? undefined,
     edition: row.edition ?? undefined,
+    cardType: normalizeCardType(row.card_type, 'ns1'),
   };
 }
 
-export function getPriceSummaries(db: DB): Map<string, GamePriceSummary> {
+export interface VariantFilter {
+  region?: string;
+  edition?: string;
+  cardType?: CardType;
+  excludeKeyCard?: boolean;
+}
+
+function matchesVariantRow(
+  row: { region?: string | null; edition?: string | null; card_type?: string | null },
+  filter?: VariantFilter,
+): boolean {
+  if (!filter) return true;
+  const rowRegion = normalizeRegion(row.region) ?? '';
+  const rowEdition = row.edition?.trim() || '标准版';
+  const rowCardType = normalizeCardType(row.card_type, 'ns1');
+  if (filter.excludeKeyCard && rowCardType === 'key_card') return false;
+  if (filter.region && rowRegion !== normalizeRegion(filter.region) && rowRegion !== filter.region) return false;
+  if (filter.edition && rowEdition !== filter.edition) return false;
+  if (filter.cardType && rowCardType !== filter.cardType) return false;
+  return true;
+}
+
+export function getPriceSummaries(db: DB, filter?: VariantFilter): Map<string, GamePriceSummary> {
   const latest = latestOffers(db);
-  const grouped = new Map<string, LatestObservationRow[]>();
+  const groupedAll = new Map<string, LatestObservationRow[]>();
+  const groupedFiltered = new Map<string, LatestObservationRow[]>();
   for (const row of latest) {
     if (!row.game_id || row.final_price == null) continue;
-    const list = grouped.get(row.game_id) ?? [];
-    list.push(row);
-    grouped.set(row.game_id, list);
+    const allList = groupedAll.get(row.game_id) ?? [];
+    allList.push(row);
+    groupedAll.set(row.game_id, allList);
+    if (matchesVariantRow(row, filter)) {
+      const list = groupedFiltered.get(row.game_id) ?? [];
+      list.push(row);
+      groupedFiltered.set(row.game_id, list);
+    }
   }
 
-  const lowFinalStmt = db.prepare(
-    `SELECT final_price, observed_at FROM price_observations
-     WHERE game_id = ? AND verified_subsidy = 1 AND final_price IS NOT NULL
-     ORDER BY final_price ASC, observed_at ASC LIMIT 1`,
-  );
-  const lowListStmt = db.prepare(
-    `SELECT MIN(list_price) AS low FROM price_observations
-     WHERE game_id = ? AND verified_subsidy = 1 AND list_price IS NOT NULL`,
-  );
   const result = new Map<string, GamePriceSummary>();
-  for (const [gameId, rows] of grouped) {
+  for (const [gameId, rows] of groupedFiltered) {
     const sorted = [...rows].sort((a, b) => (a.final_price ?? Infinity) - (b.final_price ?? Infinity));
     const best = sorted[0];
-    const lowFinal = lowFinalStmt.get(gameId) as { final_price: number; observed_at: string } | undefined;
-    const lowList = lowListStmt.get(gameId) as { low: number | null } | undefined;
+    const allRowsForGame = groupedAll.get(gameId) ?? rows;
+    const history = getHistory(db, gameId, filter);
+    let lowestFinal: number | null = null;
+    let lowestList: number | null = null;
+    let lowestAt: string | null = null;
+    for (const pt of history) {
+      if (pt.finalPrice != null && (lowestFinal == null || pt.finalPrice < lowestFinal)) {
+        lowestFinal = pt.finalPrice;
+        lowestAt = `${pt.t}T00:00:00.000Z`;
+      }
+      if (pt.listPrice != null && (lowestList == null || pt.listPrice < lowestList)) {
+        lowestList = pt.listPrice;
+      }
+    }
     const observedAt = rows.reduce((latestAt, row) => (row.observed_at > latestAt ? row.observed_at : latestAt), '');
     const observedTime = Date.parse(observedAt);
+    const regions = Array.from(
+      new Set(allRowsForGame.map((r) => normalizeRegion(r.region)).filter((v): v is string => Boolean(v))),
+    );
+    const cardTypes = Array.from(
+      new Set(allRowsForGame.map((r) => normalizeCardType(r.card_type, 'ns1'))),
+    );
     result.set(gameId, {
       finalPrice: best?.final_price ?? null,
       listPrice: best?.list_price ?? null,
-      lowestFinal: lowFinal?.final_price ?? null,
-      lowestList: lowList?.low ?? null,
-      lowestAt: lowFinal?.observed_at ?? null,
+      lowestFinal,
+      lowestList,
+      lowestAt,
       observedAt: observedAt || null,
       listingCount: rows.length,
       stale: Number.isFinite(observedTime) && Date.now() - observedTime > 7 * 24 * 60 * 60 * 1000,
+      regions,
+      cardTypes,
+      hasKeyCard: cardTypes.includes('key_card'),
     });
   }
   return result;
@@ -534,22 +684,76 @@ export function getGameWithPrice(db: DB, game: Game, summary?: GamePriceSummary)
   return { ...game, price: summary ?? summaries?.get(game.id) };
 }
 
-export function listGamesWithPrice(db: DB): GameWithPrice[] {
-  const summaries = getPriceSummaries(db);
+export function listGamesWithPrice(db: DB, filter?: VariantFilter): GameWithPrice[] {
+  const summaries = getPriceSummaries(db, filter);
   return listGames(db).map((game) => ({ ...game, price: summaries.get(game.id) }));
 }
 
-export function getOffers(db: DB, gameId: string, limit = 20): ListingOffer[] {
+export function getOffers(db: DB, gameId: string, limit = 20, filter?: VariantFilter): ListingOffer[] {
   return latestOffers(db)
-    .filter((row) => row.game_id === gameId && row.final_price != null)
+    .filter((row) => row.game_id === gameId && row.final_price != null && matchesVariantRow(row, filter))
     .slice(0, limit)
     .map(offerFromRow);
 }
 
-export function getHistory(db: DB, gameId: string): PricePoint[] {
+export function getVariants(db: DB, gameId: string): VariantOption[] {
+  const rows = latestOffers(db).filter((row) => row.game_id === gameId && row.final_price != null);
+  const map = new Map<string, VariantOption>();
+  for (const row of rows) {
+    const region = normalizeRegion(row.region) ?? '未标注';
+    const edition = row.edition?.trim() || '标准版';
+    const cardType = normalizeCardType(row.card_type, 'ns1');
+    const key = `${region}|${edition}|${cardType}`;
+    const existing = map.get(key);
+    if (!existing) {
+      map.set(key, {
+        key,
+        region,
+        edition,
+        cardType,
+        label: formatVariantLabel(region, edition, cardType),
+        finalPrice: row.final_price,
+        listPrice: row.list_price,
+        listingCount: 1,
+      });
+    } else {
+      existing.listingCount += 1;
+      if (row.final_price != null && (existing.finalPrice == null || row.final_price < existing.finalPrice)) {
+        existing.finalPrice = row.final_price;
+        existing.listPrice = row.list_price;
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => (a.finalPrice ?? Infinity) - (b.finalPrice ?? Infinity));
+}
+
+export function getHistory(db: DB, gameId: string, filter?: VariantFilter): PricePoint[] {
+  const clauses = ['game_id = ?'];
+  const params: (string | number)[] = [gameId];
+  if (filter?.region) {
+    clauses.push('region_key = ?');
+    params.push(normalizeRegion(filter.region) ?? filter.region);
+  }
+  if (filter?.edition) {
+    clauses.push('edition_key = ?');
+    params.push(filter.edition);
+  }
+  if (filter?.cardType) {
+    clauses.push('card_type_key = ?');
+    params.push(filter.cardType);
+  }
+  if (filter?.excludeKeyCard) {
+    clauses.push("card_type_key != 'key_card'");
+  }
   const rows = db
-    .prepare('SELECT day, list_price, final_price FROM daily_best WHERE game_id = ? ORDER BY day ASC')
-    .all(gameId) as { day: string; list_price: number | null; final_price: number | null }[];
+    .prepare(
+      `SELECT day, MIN(list_price) AS list_price, MIN(final_price) AS final_price
+       FROM daily_best
+       WHERE ${clauses.join(' AND ')}
+       GROUP BY day
+       ORDER BY day ASC`,
+    )
+    .all(...params) as { day: string; list_price: number | null; final_price: number | null }[];
   return rows.map((row) => ({ t: row.day, listPrice: row.list_price, finalPrice: row.final_price }));
 }
 
@@ -559,24 +763,7 @@ export function getObservations(db: DB, gameId: string, limit = 200): PriceObser
       `SELECT * FROM price_observations WHERE game_id = ? AND verified_subsidy = 1
        ORDER BY observed_at DESC LIMIT ?`,
     )
-    .all(gameId, limit) as unknown as {
-    id: number;
-    goods_id: string;
-    game_id: string | null;
-    title: string;
-    shop_name: string | null;
-    url: string | null;
-    image_url: string | null;
-    list_price: number | null;
-    final_price: number | null;
-    subsidy: number;
-    verified_subsidy: number;
-    coupon_text: string | null;
-    source: string;
-    region: string | null;
-    edition: string | null;
-    observed_at: string;
-  }[];
+    .all(gameId, limit) as unknown as LatestObservationRow[];
   return rows.map((row) => ({
     id: row.id,
     goodsId: row.goods_id,
@@ -592,8 +779,9 @@ export function getObservations(db: DB, gameId: string, limit = 200): PriceObser
     couponText: row.coupon_text ?? undefined,
     source: row.source === 'activity' ? 'activity' : row.source === 'detail' ? 'detail' : 'search',
     observedAt: row.observed_at,
-    region: row.region ?? undefined,
+    region: normalizeRegion(row.region) ?? row.region ?? undefined,
     edition: row.edition ?? undefined,
+    cardType: normalizeCardType(row.card_type, 'ns1'),
   }));
 }
 

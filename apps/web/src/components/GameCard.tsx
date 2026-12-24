@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
-import { ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight, KeyRound, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { GameWithPrice } from '@cardradar/shared';
+import { cardTypeShortLabel } from '@cardradar/shared';
 import { mediaUrl } from '../api';
 import { accentForSlug, cx, genreLabel, yearOf } from '../utils';
 import { McScore } from './McScore';
@@ -23,6 +24,9 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
     price.lowestFinal != null &&
     price.finalPrice <= price.lowestFinal + 0.005 &&
     Boolean(price.lowestAt && price.observedAt && price.lowestAt < price.observedAt);
+  const isKeyCard = game.cardType === 'key_card' || Boolean(price?.hasKeyCard);
+  const primaryRegion = price?.regions?.[0];
+
   return (
     <Link
       to={`/games/${game.slug}`}
@@ -46,11 +50,18 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
         )}
         <div className="game-card-art-top">
           <McScore score={game.metacritic?.score} size="sm" />
-          {game.featured && (
-            <span className="mini-flag">
-              <Sparkles size={11} /> 精选
-            </span>
-          )}
+          <div className="game-card-top-flags">
+            {isKeyCard && (
+              <span className="keycard-flag" title="钥匙卡：不含游戏本体，首次需联网下载">
+                <KeyRound size={11} /> 钥匙卡
+              </span>
+            )}
+            {game.featured && (
+              <span className="mini-flag">
+                <Sparkles size={11} /> 精选
+              </span>
+            )}
+          </div>
         </div>
         <div className="game-card-art-bottom">
           {price?.stale ? (
@@ -68,6 +79,12 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
           <span className={cx('platform-pill', game.platform === 'switch2' && 'is-switch2')}>
             {game.platform === 'switch2' ? 'Switch 2' : 'Switch'}
           </span>
+          {primaryRegion && <span className="region-pill">{primaryRegion}</span>}
+          {game.cardType && game.cardType !== 'ns1' && (
+            <span className={cx('cardtype-pill', game.cardType === 'key_card' && 'is-keycard')}>
+              {cardTypeShortLabel(game.cardType)}
+            </span>
+          )}
           {game.releaseDate && <span>{yearOf(game.releaseDate)}</span>}
           {game.genres?.[0] && <span>{genreLabel(game.genres[0])}</span>}
         </div>

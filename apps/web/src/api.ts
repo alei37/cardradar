@@ -1,9 +1,11 @@
 import type {
+  CardType,
   CatalogStats,
   GameWithPrice,
   ListingOffer,
   PriceObservation,
   PricePoint,
+  VariantOption,
 } from '@cardradar/shared';
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -36,6 +38,8 @@ export interface GamesResponse {
   filters: {
     platforms: string[];
     genres: string[];
+    regions?: string[];
+    cardTypes?: CardType[];
   };
 }
 
@@ -43,14 +47,33 @@ export interface GameDetailResponse {
   game: GameWithPrice;
   offers: ListingOffer[];
   history: PricePoint[];
+  variants: VariantOption[];
   observations: PriceObservation[];
   stats: CatalogStats;
 }
 
-export function fetchGames(): Promise<GamesResponse> {
-  return getJson<GamesResponse>('/api/games');
+export interface GameQueryParams {
+  region?: string;
+  edition?: string;
+  cardType?: CardType;
+  excludeKeyCard?: boolean;
 }
 
-export function fetchGame(slug: string): Promise<GameDetailResponse> {
-  return getJson<GameDetailResponse>(`/api/games/${encodeURIComponent(slug)}`);
+export function fetchGames(params?: GameQueryParams): Promise<GamesResponse> {
+  const qs = new URLSearchParams();
+  if (params?.region) qs.set('region', params.region);
+  if (params?.cardType) qs.set('cardType', params.cardType);
+  if (params?.excludeKeyCard) qs.set('excludeKeyCard', '1');
+  const suffix = qs.toString() ? `?${qs.toString()}` : '';
+  return getJson<GamesResponse>(`/api/games${suffix}`);
+}
+
+export function fetchGame(slug: string, params?: GameQueryParams): Promise<GameDetailResponse> {
+  const qs = new URLSearchParams();
+  if (params?.region) qs.set('region', params.region);
+  if (params?.edition) qs.set('edition', params.edition);
+  if (params?.cardType) qs.set('cardType', params.cardType);
+  if (params?.excludeKeyCard) qs.set('excludeKeyCard', '1');
+  const suffix = qs.toString() ? `?${qs.toString()}` : '';
+  return getJson<GameDetailResponse>(`/api/games/${encodeURIComponent(slug)}${suffix}`);
 }
