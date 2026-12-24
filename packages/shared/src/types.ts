@@ -201,6 +201,15 @@ export interface GameWithPrice extends Game {
   eshopPrices?: EshopPrice[];
   /** 最低价区与港服摘要。 */
   eshopSummary?: EshopPriceSummary;
+  /** 社区历史好价摘要；没有当前报价时作为历史参考单独展示。 */
+  communitySummary?: CommunityPriceSummary;
+}
+
+export interface CommunityPriceSummary {
+  lowest: number;
+  latest: number;
+  latestDate: string;
+  count: number;
 }
 
 export interface CatalogStats {

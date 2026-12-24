@@ -9,6 +9,7 @@ import {
   round2,
   type CardType,
   type CommunityPricePoint,
+  type CommunityPriceSummary,
   type EshopHistory,
   type EshopHistoryPoint,
   type EshopPrice,
@@ -862,6 +863,7 @@ export function getGameWithPrice(
     variantPrices: getVariantPriceSummaries(db).get(game.id),
     eshopPrices: getEshopPrices(db, game.id),
     eshopSummary: getEshopSummary(db, game.id),
+    communitySummary: getCommunitySummaries(db).get(game.id),
   };
 }
 
@@ -1184,10 +1186,12 @@ export function getEshopHistory(db: DB, gameId: string): EshopHistory {
 export function listGamesWithPrice(db: DB, filter?: VariantFilter): GameWithPrice[] {
   const summaries = getPriceSummaries(db, filter);
   const variantSummaries = getVariantPriceSummaries(db);
+  const communitySummaries = getCommunitySummaries(db);
   return listGames(db).map((game) => ({
     ...game,
     price: summaries.get(game.id),
     variantPrices: variantSummaries.get(game.id),
+    communitySummary: communitySummaries.get(game.id),
   }));
 }
 
@@ -1466,6 +1470,30 @@ export function getCommunityHistory(db: DB, gameId: string, limit = 1200): Commu
     note: row.note ? String(row.note) : undefined,
     retrievedAt: row.retrieved_at ? String(row.retrieved_at) : undefined,
   }));
+}
+
+export function getCommunitySummaries(db: DB): Map<string, CommunityPriceSummary> {
+  const rows = db
+    .prepare('SELECT game_id, day, price FROM community_prices ORDER BY day ASC, id ASC')
+    .all() as { game_id: string; day: string; price: number }[];
+  const summaries = new Map<string, CommunityPriceSummary>();
+  for (const row of rows) {
+    const current = summaries.get(row.game_id);
+    if (!current) {
+      summaries.set(row.game_id, {
+        lowest: row.price,
+        latest: row.price,
+        latestDate: row.day,
+        count: 1,
+      });
+      continue;
+    }
+    current.lowest = Math.min(current.lowest, row.price);
+    current.latest = row.price;
+    current.latestDate = row.day;
+    current.count += 1;
+  }
+  return summaries;
 }
 
 export function getObservations(db: DB, gameId: string, limit = 200): PriceObservation[] {

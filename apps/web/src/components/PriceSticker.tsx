@@ -8,6 +8,8 @@ interface PriceStickerProps {
   emptyLabel?: string;
   /** 价格来源/形态说明，例如“Switch 1 实体卡带 到手参考价”。 */
   label?: string;
+  /** 没有当前报价时的历史参考价（例如社区历史最低），会明确标注口径。 */
+  reference?: { label: string; price: number } | null;
 }
 
 export function PriceSticker({
@@ -15,6 +17,7 @@ export function PriceSticker({
   size = 'md',
   emptyLabel = '暂无报价',
   label,
+  reference,
 }: PriceStickerProps) {
   const finalPrice = price?.finalPrice;
   const listPrice = price?.listPrice;
@@ -22,7 +25,12 @@ export function PriceSticker({
   const isEmpty = finalPrice == null;
   return (
     <span className={cx('price-sticker', `price-${size}`, isEmpty && 'is-empty')}>
-      {isEmpty ? (
+      {isEmpty && reference ? (
+        <>
+          <small>{reference.label}</small>
+          <strong>{formatYuan(reference.price)}</strong>
+        </>
+      ) : isEmpty ? (
         <>
           <small>{label ?? '百亿补贴'}</small>
           <strong>{emptyLabel}</strong>

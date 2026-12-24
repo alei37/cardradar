@@ -132,6 +132,11 @@ export function GameCard({ game, priority = false, showLowest = false }: GameCar
               size="sm"
               label={singleSourceLabel}
               emptyLabel="暂无报价"
+              reference={
+                game.communitySummary
+                  ? { label: '社区历史最低', price: game.communitySummary.lowest }
+                  : null
+              }
             />
           )}
         </div>

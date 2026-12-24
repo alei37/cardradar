@@ -453,6 +453,12 @@ export function GamePage() {
                   <span className="price-panel-kicker">价格采集</span>
                   <strong>暂无报价</strong>
                   <p>有百亿补贴核实价时优先展示；没有百亿补贴报价时，展示普通店铺价并标明来源。</p>
+                  {game.communitySummary && (
+                    <p>
+                      社区历史最低 {formatYuan(game.communitySummary.lowest)}（
+                      {game.communitySummary.count} 条记录，最近 {game.communitySummary.latestDate}）；社区价仅作历史参考，不代表当前可购买。
+                    </p>
+                  )}
                 </div>
                 <a className="button button-secondary" href={pddSearchUrl(`${game.titleZh} switch 卡带`)} target="_blank" rel="noreferrer noopener">
                   去拼多多搜索 <ExternalLink size={15} />
