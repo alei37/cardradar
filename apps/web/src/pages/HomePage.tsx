@@ -34,7 +34,12 @@ export function HomePage() {
   const stats = data?.stats;
   const heroGames = useMemo(() => {
     const featured = games.filter((game) => game.featured);
-    return (featured.length > 0 ? featured : games).slice(0, 5);
+    if (featured.length === 0) return games.slice(0, 5);
+    // 首页第一张卡固定给最新的第一方重磅作品（当前是《塞尔达传说 时之笛 重制版》），
+    // 其余按发售日从新到旧排。
+    return [...featured]
+      .sort((a, b) => String(b.releaseDate ?? '').localeCompare(String(a.releaseDate ?? '')))
+      .slice(0, 5);
   }, [games]);
   const safeHeroIndex = Math.min(heroIndex, Math.max(heroGames.length - 1, 0));
   const heroGame = heroGames[safeHeroIndex] ?? games[0];

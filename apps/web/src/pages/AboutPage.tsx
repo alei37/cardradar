@@ -92,6 +92,12 @@ export function AboutPage() {
             </article>
           ))}
         </div>
+        <p className="about-panel-text">
+          这些数字怎么减出来的、券从哪来、为什么同款价格不一样，见{' '}
+          <Link to="/coupon-guide" className="text-link">
+            拼多多领券说明 →
+          </Link>
+        </p>
       </section>
 
       <section className="about-section about-two-col">

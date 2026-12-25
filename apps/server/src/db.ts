@@ -770,6 +770,19 @@ export interface VariantFilter {
   excludeKeyCard?: boolean;
 }
 
+
+/** NS2 卡带排在 NS1 前面：ns2_full → ns2_hybrid → key_card → ns1。 */
+const NS2_CARD_RANK: Record<CardType, number> = {
+  ns2_full: 0,
+  ns2_hybrid: 1,
+  key_card: 2,
+  ns1: 3,
+};
+
+function cardTypeRank(value: string | null | undefined): number {
+  return NS2_CARD_RANK[normalizeCardType(value, 'ns1')] ?? 9;
+}
+
 function matchesVariantRow(
   row: { region?: string | null; edition?: string | null; card_type?: string | null },
   filter?: VariantFilter,
@@ -804,7 +817,11 @@ export function getPriceSummaries(db: DB, filter?: VariantFilter): Map<string, G
   const result = new Map<string, GamePriceSummary>();
   for (const [gameId, rows] of groupedFiltered) {
     const verifiedRows = rows.filter((row) => row.verified_subsidy === 1);
-    const sourceRows = verifiedRows.length > 0 ? verifiedRows : rows;
+    const baseRows = verifiedRows.length > 0 ? verifiedRows : rows;
+    // 同一款游戏同时有 NS1 与 NS2 卡带时，列表价与详情默认价都取 NS2 的，
+    // 否则会被更便宜的 NS1 版本盖住，和用户实际想买的东西不是一回事。
+    const ns2Rows = baseRows.filter((row) => cardTypeRank(row.card_type) < NS2_CARD_RANK.ns1);
+    const sourceRows = ns2Rows.length > 0 ? ns2Rows : baseRows;
     const sorted = [...sourceRows].sort((a, b) => (a.final_price ?? Infinity) - (b.final_price ?? Infinity));
     const best = sorted[0];
     const allRowsForGame = groupedAll.get(gameId) ?? rows;
@@ -1284,7 +1301,11 @@ export function getVariants(db: DB, gameId: string): VariantOption[] {
       }
     }
   }
-  return Array.from(map.values()).sort((a, b) => (a.finalPrice ?? Infinity) - (b.finalPrice ?? Infinity));
+  return Array.from(map.values()).sort(
+    (a, b) =>
+      (NS2_CARD_RANK[a.cardType] ?? 9) - (NS2_CARD_RANK[b.cardType] ?? 9) ||
+      (a.finalPrice ?? Infinity) - (b.finalPrice ?? Infinity),
+  );
 }
 
 export function getHistory(db: DB, gameId: string, filter?: VariantFilter): PricePoint[] {

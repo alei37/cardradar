@@ -3,6 +3,7 @@ import { RadarCartridgeEmblem } from './components/CardIcons';
 import { Layout } from './components/Layout';
 import { AboutPage } from './pages/AboutPage';
 import { CatalogPage } from './pages/CatalogPage';
+import { CouponGuidePage } from './pages/CouponGuidePage';
 import { GamePage } from './pages/GamePage';
 import { HomePage } from './pages/HomePage';
 
@@ -27,6 +28,7 @@ export function App() {
         <Route path="catalog" element={<CatalogPage />} />
         <Route path="games/:slug" element={<GamePage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="coupon-guide" element={<CouponGuidePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

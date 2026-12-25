@@ -102,6 +102,29 @@ function createPlasticGrainTexture(): THREE.CanvasTexture {
  * 2. Geometry Profiles (Exact Nintendo Switch Hardware Specs)
  * ============================================================================ */
 
+
+/** 托盘上的模压文字（凸起质感：深色描边 + 高光错位）。 */
+function createMoldedTextTexture(text: string, anisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = '600 54px "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
+    ctx.fillStyle = 'rgba(120, 112, 98, 0.55)';
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 - 1);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = anisotropy;
+  return texture;
+}
+
 function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
   const shape = new THREE.Shape();
   const hw = w / 2;
@@ -315,7 +338,9 @@ function createFrontCoverTexture(
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   const isSwitch2 = cardType === 'ns2_full' || cardType === 'ns2_hybrid' || cardType === 'key_card';
-  const topOffset = isSwitch2 ? 148 : 0;
+  // 封面本身（官方盒装或我们重排的版本）已经带品牌条，这里再画一条会重复；
+  // 让主视觉铺满整个封面，品牌条交给封面图自己。
+  const topOffset = 0;
   const bottomReserve = cardType === 'key_card' ? 188 : 0;
 
   if (img && img.naturalWidth > 0) {
@@ -332,20 +357,11 @@ function createFrontCoverTexture(
     ctx.fillText(titleZh.slice(0, 12), canvas.width / 2, canvas.height / 2);
   }
 
-  if (isSwitch2) {
-    // Official Nintendo Switch 2 top red banner
+  if (isSwitch2 && img && img.naturalWidth === 0) {
+    // 没有封面图时的兜底品牌条
     ctx.fillStyle = '#e60012';
-    ctx.fillRect(0, 0, canvas.width, topOffset);
-    drawSwitchJoyConLogo(ctx, 110, topOffset / 2, 64, '#ffffff');
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 44px Inter, system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(
-      cardType === 'ns2_hybrid' ? 'NINTENDO SWITCH 2 EDITION' : 'NINTENDO SWITCH 2',
-      canvas.width / 2 + 24,
-      topOffset / 2,
-    );
+    ctx.fillRect(0, 0, canvas.width, 148);
+    drawSwitchJoyConLogo(ctx, 110, 74, 64, '#ffffff');
   }
 
   // Authentic Switch 2 Game-Key Card white bottom banner + crisp key badge
@@ -1349,6 +1365,45 @@ export function SwitchStage3D({
     });
     const trayPlate = new THREE.Mesh(trayGeo, trayMat);
     caseGroup.add(trayPlate);
+
+    // 托盘边框的凹槽（真内托四周有一圈压痕）
+    const trayGroove = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(
+        (() => {
+          const outer = createRoundedRectShape(trayW * 0.995, trayH * 0.995, 0.05);
+          outer.holes.push(createRoundedRectPath(trayW * 0.95, trayH * 0.95, 0.045));
+          return outer;
+        })(),
+        { depth: 0.002, bevelEnabled: false, curveSegments: 12 },
+      ),
+      new THREE.MeshBasicMaterial({ color: 0xc9c1b1, transparent: true, opacity: 0.55 }),
+    );
+    trayGroove.position.set(0, 0, 0.0365);
+    caseGroup.add(trayGroove);
+
+    // 模压文字：托盘底部那一行小字
+    const moldedTex = createMoldedTextTexture('NINTENDO SWITCH · GAME CARD CASE', maxAnisotropy);
+    const moldedText = new THREE.Mesh(
+      new THREE.PlaneGeometry(trayW * 0.52, trayW * 0.065),
+      new THREE.MeshBasicMaterial({ map: moldedTex, transparent: true, toneMapped: false, opacity: 0.9 }),
+    );
+    moldedText.position.set(0, -trayH * 0.44, 0.0375);
+    caseGroup.add(moldedText);
+
+    // 上下壳之间的分模线：一圈很薄的暗色环，塑料感主要来自缺了它
+    const seamRing = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(
+        (() => {
+          const outer = createRoundedRectShape(W * 1.004, H * 1.004, 0.074);
+          outer.holes.push(createRoundedRectPath(W * 0.988, H * 0.988, 0.07));
+          return outer;
+        })(),
+        { depth: 0.006, bevelEnabled: false, curveSegments: 14 },
+      ),
+      new THREE.MeshBasicMaterial({ color: 0x8f9298, transparent: true, opacity: 0.34 }),
+    );
+    seamRing.position.set(0, 0, -0.004);
+    caseGroup.add(seamRing);
 
     // 槽底（略暗，制造凹陷的明暗关系）
     const recessFloor = new THREE.Mesh(
