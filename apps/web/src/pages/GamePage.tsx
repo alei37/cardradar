@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import {
   AlertTriangle,
@@ -230,6 +230,26 @@ export function GamePage() {
       })
       .slice(0, 4);
   }, [data, allGames]);
+
+  // NS2 优先：同一款游戏只要有 Switch 2 版本，默认就展示 NS2 的价格与实体卡带，
+  // 而不是「全部版本最低价」（那个价通常来自 NS1 版本，容易误导）。
+  const ns2Variant = useMemo(() => {
+    const list = (data?.variants ?? []).filter((variant) => variant.finalPrice != null);
+    const rank = (type: CardType) => (type === 'ns2_full' ? 0 : type === 'ns2_hybrid' ? 1 : type === 'key_card' ? 2 : 9);
+    const candidates = list.filter((variant) => rank(variant.cardType) < 9);
+    if (candidates.length === 0) return null;
+    return [...candidates].sort(
+      (a, b) => rank(a.cardType) - rank(b.cardType) || (a.finalPrice ?? Infinity) - (b.finalPrice ?? Infinity),
+    )[0];
+  }, [data?.variants]);
+
+  const autoNs2Slug = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ns2Variant || selectedVariant) return;
+    if (autoNs2Slug.current === (slug ?? null)) return;
+    autoNs2Slug.current = slug ?? null;
+    setSelectedVariant(ns2Variant);
+  }, [ns2Variant, selectedVariant, slug]);
 
   if (loading && !data) {
     return (

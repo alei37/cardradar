@@ -119,6 +119,24 @@ function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
   return shape;
 }
 
+/** 圆角矩形路径，用来在托盘上挖出卡槽（ExtrudeGeometry 支持 holes）。 */
+function createRoundedRectPath(w: number, h: number, r: number, cx = 0, cy = 0): THREE.Path {
+  const path = new THREE.Path();
+  const hw = w / 2;
+  const hh = h / 2;
+  const cr = Math.min(r, hw, hh);
+  path.moveTo(cx - hw + cr, cy - hh);
+  path.lineTo(cx + hw - cr, cy - hh);
+  path.quadraticCurveTo(cx + hw, cy - hh, cx + hw, cy - hh + cr);
+  path.lineTo(cx + hw, cy + hh - cr);
+  path.quadraticCurveTo(cx + hw, cy + hh, cx + hw - cr, cy + hh);
+  path.lineTo(cx - hw + cr, cy + hh);
+  path.quadraticCurveTo(cx - hw, cy + hh, cx - hw, cy + hh - cr);
+  path.lineTo(cx - hw, cy - hh + cr);
+  path.quadraticCurveTo(cx - hw, cy - hh, cx - hw + cr, cy - hh);
+  return path;
+}
+
 /**
  * Exact Nintendo Switch cartridge silhouette (21 x 31 mm):
  * - Smoothly rounded top corners (r ≈ 1.8mm)
@@ -1295,33 +1313,93 @@ export function SwitchStage3D({
     const realCartH = (realCartW * CARTRIDGE_NATIVE_HEIGHT) / CARTRIDGE_NATIVE_WIDTH;
     const realCartD = (realCartW * CARTRIDGE_NATIVE_DEPTH) / CARTRIDGE_NATIVE_WIDTH;
 
-    // Molded interior cartridge holder cradle (sits in lower-center of right tray, just like real Switch case)
+    // ── 内托：真实的模压托盘 ────────────────────────────────────────────────
+    // 真正的卡盒是「透明外壳 + 米白色模压托盘 + 一个压进去的卡槽」，卡带是**嵌**在
+    // 槽里的。之前这里只有一块平板加几个小方块，所以卡带看起来像浮在白纸上。
+    // 现在用带孔挤出体做出托盘本体：孔的侧壁就是卡槽内壁，配合后面的印刷内衬
+    // 构成真正的凹槽，卡带落到槽底。
     const cradleY = -H * 0.14;
-    const cradleGroup = new THREE.Group();
-    cradleGroup.position.set(0.02, cradleY, 0.008);
+    const cradleX = 0.02;
+    // 槽口比卡带宽一圈：真卡盒的凹槽有肉眼可见的余量，太贴边会看不出是"陷进去"的。
+    const slotW = realCartW * 1.38;
+    const slotH = realCartH * 1.2;
+    const recessFloorZ = 0.003;
+    const trayW = W * 0.962;
+    const trayH = H * 0.966;
+    const trayShape = createRoundedRectShape(trayW, trayH, 0.055);
+    trayShape.holes.push(createRoundedRectPath(slotW, slotH, 0.028, cradleX, cradleY));
 
-    const cradleBase = new THREE.Mesh(
-      new THREE.BoxGeometry(realCartW * 1.24, realCartH * 1.18, 0.014),
-      clipPlasticMat,
+    const trayGeo = new THREE.ExtrudeGeometry(trayShape, {
+      depth: 0.026,
+      bevelEnabled: true,
+      bevelThickness: 0.005,
+      bevelSize: 0.005,
+      bevelSegments: 3,
+      curveSegments: 12,
+    });
+    trayGeo.translate(0, 0, 0.006);
+    const trayMat = new THREE.MeshPhysicalMaterial({
+      color: 0xeee7d8,
+      roughness: 0.78,
+      metalness: 0.0,
+      clearcoat: 0.06,
+      clearcoatRoughness: 0.85,
+      envMapIntensity: 0.32,
+      side: THREE.DoubleSide,
+    });
+    const trayPlate = new THREE.Mesh(trayGeo, trayMat);
+    caseGroup.add(trayPlate);
+
+    // 槽底（略暗，制造凹陷的明暗关系）
+    const recessFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(slotW * 0.97, slotH * 0.97),
+      new THREE.MeshPhysicalMaterial({ color: 0xb9b2a3, roughness: 0.95, metalness: 0.0, envMapIntensity: 0.1 }),
     );
-    cradleGroup.add(cradleBase);
+    recessFloor.position.set(cradleX, cradleY, recessFloorZ);
+    caseGroup.add(recessFloor);
 
-    // Left & right retention snap walls around the 1:1 cartridge
-    const wallH = realCartH * 0.72;
-    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.016, wallH, realCartD * 0.9), clipPlasticMat);
-    leftWall.position.set(-realCartW * 0.56, 0, realCartD * 0.35);
-    cradleGroup.add(leftWall);
+    // 槽口内壁描边：一圈很薄的深色环，让凹槽的边界在浅色托盘上看得见
+    const slotRing = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(
+        (() => {
+          const outer = createRoundedRectShape(slotW * 1.34, slotH * 1.26, 0.05);
+          outer.holes.push(createRoundedRectPath(slotW, slotH, 0.028));
+          return outer;
+        })(),
+        { depth: 0.004, bevelEnabled: false, curveSegments: 12 },
+      ),
+      new THREE.MeshPhysicalMaterial({ color: 0x8b8478, roughness: 0.95, metalness: 0, envMapIntensity: 0.05 }),
+    );
+    slotRing.position.set(cradleX, cradleY, 0.0285);
+    caseGroup.add(slotRing);
 
-    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.016, wallH, realCartD * 0.9), clipPlasticMat);
-    rightWall.position.set(realCartW * 0.56, 0, realCartD * 0.35);
-    cradleGroup.add(rightWall);
+    // 卡带底部的接触阴影（假 AO），让它看起来是坐进槽里的
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(slotW * 1.02, slotH * 0.98),
+      new THREE.MeshBasicMaterial({ color: 0x2a2620, transparent: true, opacity: 0.22, depthWrite: false }),
+    );
+    contactShadow.position.set(cradleX, cradleY, 0.0318);
+    caseGroup.add(contactShadow);
 
-    // Top stop bar & bottom finger scoop tab
-    const topStop = new THREE.Mesh(new THREE.BoxGeometry(realCartW * 0.8, 0.016, realCartD * 0.85), clipPlasticMat);
-    topStop.position.set(0, realCartH * 0.54, realCartD * 0.32);
-    cradleGroup.add(topStop);
+    // 上下两个卡位挡片（真卡盒靠它们把卡带压住），做成浮雕感的小台阶
+    [
+      { y: cradleY + slotH * 0.46, h: 0.014 },
+      { y: cradleY - slotH * 0.46, h: 0.014 },
+    ].forEach(({ y, h }) => {
+      const lip = new THREE.Mesh(new THREE.BoxGeometry(slotW * 0.44, h, 0.012), clipPlasticMat);
+      lip.position.set(cradleX, y, 0.0295);
+      caseGroup.add(lip);
+    });
 
-    caseGroup.add(cradleGroup);
+    // 槽口两侧的斜向取卡凹口（拇指位）
+    [-1, 1].forEach((dir) => {
+      const scoop = new THREE.Mesh(
+        new THREE.BoxGeometry(0.018, slotH * 0.34, 0.016),
+        new THREE.MeshPhysicalMaterial({ color: 0xcfc9bd, roughness: 0.9, metalness: 0 }),
+      );
+      scoop.position.set(cradleX + dir * (slotW * 0.5 - 0.006), cradleY, 0.02);
+      caseGroup.add(scoop);
+    });
 
     const innerCart = new THREE.Group();
     innerCart.add(
@@ -1331,7 +1409,9 @@ export function SwitchStage3D({
         depth: realCartD,
       }),
     );
-    innerCart.position.set(0.02, cradleY, 0.038);
+    // 卡带落进凹槽：背面对着槽底，正面略高于托表面。
+    const innerCartZ = recessFloorZ + realCartD / 2 + 0.008;
+    innerCart.position.set(cradleX, cradleY, innerCartZ);
     caseGroup.add(innerCart);
 
     // Front Door Pivot on Left Hinge (x = -W/2)
@@ -1561,7 +1641,6 @@ export function SwitchStage3D({
       const open = s.openProgress;
       const eject = s.cartProgress;
       frontHinge.rotation.y = -open * (Math.PI * 0.62);
-      cradleGroup.visible = open > 0.05;
       innerCart.visible = open > 0.05 && eject < 0.02;
       cartGroup.visible = isCart || eject > 0.001;
       caseGroup.visible = !isCart || eject < 0.985;
@@ -1577,26 +1656,31 @@ export function SwitchStage3D({
       // eject=0 时展示用卡带正好占住内托的卡槽，接手时视觉连续。
       const startX = openCaseX + openCaseScale * 0.02;
       const startY = openCaseScale * cradleY;
-      const startZ = openCaseScale * 0.038;
+      const startZ = openCaseScale * innerCartZ;
       const startScale = openCaseScale * (realCartW / CARTRIDGE_HERO_WIDTH);
 
-      // 分两段：先保持原尺寸沿 +z/+y 从盒内抽出来（此时盒壁是实心的，
-      // 放大太早会直接穿过内托和盒盖，就是穿模的来源），离开盒子之后再
-      // 放大并移动到正中展示位。
+      // 分三段：① 先沿 +y 把卡带从卡槽里**拔出来**（真卡带是从槽里往上取，直接
+      // 往前拖会刮过槽口挡片）；② 再保持原尺寸平移到盒外；③ 离开盒子之后才放大。
       const easeInOut = (value: number) => {
         const v = Math.min(1, Math.max(0, value));
         return v * v * (3 - 2 * v);
       };
-      const pullT = easeInOut(eject / 0.45);
+      const liftT = easeInOut(eject / 0.18);
+      const pullT = easeInOut((eject - 0.15) / 0.3);
       const growT = easeInOut((eject - 0.45) / 0.55);
 
+      const liftY = openCaseScale * realCartH * 0.95;
       const outX = startX + 0.34;
-      const outY = startY + 0.22;
+      const outY = startY + liftY + 0.08;
       const outZ = 0.78;
 
-      const pullX = startX + (outX - startX) * pullT;
-      const pullY = startY + (outY - startY) * pullT;
-      const pullZ = startZ + (outZ - startZ) * pullT;
+      const liftX = startX;
+      const liftZ = startZ + (outZ - startZ) * 0.12 * liftT;
+      const liftedY = startY + liftY * liftT;
+
+      const pullX = liftX + (outX - liftX) * pullT;
+      const pullY = liftedY + (outY - liftedY) * pullT;
+      const pullZ = liftZ + (outZ - liftZ) * pullT;
 
       cartGroup.position.set(
         pullX + (0 - pullX) * growT,

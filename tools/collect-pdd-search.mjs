@@ -284,8 +284,10 @@ async function main() {
   const now = Date.now();
   const cooldownMs = cooldownHours * 60 * 60 * 1000;
   const emptyRetireMs = 7 * 24 * 60 * 60 * 1000;
+  const freshSkipMs = Math.max(1, Number(args['fresh-hours']) || 6) * 60 * 60 * 1000;
   const candidates = [];
   let retired = 0;
+  let freshSkipped = 0;
   for (const game of games) {
     if (onlyGame && game.slug !== onlyGame) continue;
     if (game.tracked === false) continue;
@@ -294,6 +296,14 @@ async function main() {
     const bucket = !liveGame || !liveGame.price?.finalPrice ? 0 : missing.length > 0 ? 1 : 2;
     const lastAttempt = Date.parse(state[game.slug]?.lastAttemptAt ?? '');
     if (!onlyGame && !force && Number.isFinite(lastAttempt) && now - lastAttempt < cooldownMs) continue;
+    // 活动页每 20 分钟就会把在架商品刷一遍，价格比搜索更新鲜。这里只补活动页覆盖不到的
+    // 游戏：6 小时内刚拿到过报价的直接跳过，把有限的搜索配额留给真正过期的条目。
+    const observedAt = Date.parse(liveGame?.price?.observedAt ?? '');
+    const isFresh = Number.isFinite(observedAt) && now - observedAt < freshSkipMs;
+    if (!onlyGame && !force && isFresh) {
+      freshSkipped += 1;
+      continue;
+    }
     // 连续 N 轮搜索都匹配不到报价（限流已单独排除），说明这类长尾在普通店铺搜索里确实没有货，
     // 降到慢车道：一周再碰一次，把有限的配额让给真正有货的游戏。
     const emptyRuns = Number(state[game.slug]?.emptyRuns ?? 0);
@@ -301,11 +311,14 @@ async function main() {
       retired += 1;
       continue;
     }
-    candidates.push({ game, missing, bucket, emptyRuns });
+    candidates.push({ game, missing, bucket, emptyRuns, observedAt: Number.isFinite(observedAt) ? observedAt : 0 });
   }
-  candidates.sort((a, b) => a.bucket - b.bucket || a.emptyRuns - b.emptyRuns || compareGames(a, b));
+  candidates.sort(
+    (a, b) => a.bucket - b.bucket || a.observedAt - b.observedAt || a.emptyRuns - b.emptyRuns || compareGames(a, b),
+  );
   const targets = candidates.slice(0, limit);
   if (retired > 0) console.log(`[pdd-search] 慢车道跳过 ${retired} 款（连续 3 轮无匹配，7 天内不再查询）`);
+  if (freshSkipped > 0) console.log(`[pdd-search] 跳过 ${freshSkipped} 款刚更新过的游戏（活动页已覆盖）`);
   if (targets.length === 0) {
     console.log('[pdd-search] 没有需要查询的游戏');
     return;
