@@ -1,0 +1,10 @@
+[Unit]
+Description=CardRadar 百亿补贴活动页每 20 分钟采集
+
+[Timer]
+OnCalendar=*-*-* *:05/20:00
+RandomizedDelaySec=45
+Persistent=true
+
+[Install]
+WantedBy=timers.target
