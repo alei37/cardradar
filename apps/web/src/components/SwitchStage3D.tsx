@@ -1331,7 +1331,7 @@ export function SwitchStage3D({
         depth: realCartD,
       }),
     );
-    innerCart.position.set(0.02, cradleY, 0.026);
+    innerCart.position.set(0.02, cradleY, 0.038);
     caseGroup.add(innerCart);
 
     // Front Door Pivot on Left Hinge (x = -W/2)
@@ -1385,7 +1385,7 @@ export function SwitchStage3D({
         toneMapped: false,
       }),
     );
-    innerTray.position.set(0, 0, 0.004);
+    innerTray.position.set(0, 0, -0.002);
     caseGroup.add(innerTray);
 
     // Two molded transparent booklet clips on inside-left cover
@@ -1562,30 +1562,50 @@ export function SwitchStage3D({
       const eject = s.cartProgress;
       frontHinge.rotation.y = -open * (Math.PI * 0.62);
       cradleGroup.visible = open > 0.05;
-      innerCart.visible = open > 0.05 && eject < 0.06;
+      innerCart.visible = open > 0.05 && eject < 0.02;
       cartGroup.visible = isCart || eject > 0.001;
       caseGroup.visible = !isCart || eject < 0.985;
 
       const openCaseScale = 1 - 0.32 * open;
       const openCaseX = open * 0.34;
-      caseGroup.position.x = openCaseX + eject * 0.26;
-      caseGroup.position.z = -0.18 * eject;
-      caseGroup.scale.setScalar(openCaseScale * (1 - 0.16 * eject));
+      // 卡片飞出的同时把盒子往侧后推开并缩小，避免半大不小的卡带叠在盒子上，
+      // 看起来像插在盒子里。
+      caseGroup.position.x = openCaseX + eject * 0.95;
+      caseGroup.position.z = -0.62 * eject;
+      caseGroup.scale.setScalar(openCaseScale * (1 - 0.34 * eject));
 
-      // At eject=0 the showcase cartridge occupies exactly the cradle slot, so
-      // the handoff from the inner cartridge is visually continuous.
+      // eject=0 时展示用卡带正好占住内托的卡槽，接手时视觉连续。
       const startX = openCaseX + openCaseScale * 0.02;
       const startY = openCaseScale * cradleY;
-      const startZ = openCaseScale * 0.026;
+      const startZ = openCaseScale * 0.038;
       const startScale = openCaseScale * (realCartW / CARTRIDGE_HERO_WIDTH);
+
+      // 分两段：先保持原尺寸沿 +z/+y 从盒内抽出来（此时盒壁是实心的，
+      // 放大太早会直接穿过内托和盒盖，就是穿模的来源），离开盒子之后再
+      // 放大并移动到正中展示位。
+      const easeInOut = (value: number) => {
+        const v = Math.min(1, Math.max(0, value));
+        return v * v * (3 - 2 * v);
+      };
+      const pullT = easeInOut(eject / 0.45);
+      const growT = easeInOut((eject - 0.45) / 0.55);
+
+      const outX = startX + 0.34;
+      const outY = startY + 0.22;
+      const outZ = 0.78;
+
+      const pullX = startX + (outX - startX) * pullT;
+      const pullY = startY + (outY - startY) * pullT;
+      const pullZ = startZ + (outZ - startZ) * pullT;
+
       cartGroup.position.set(
-        startX + (0 - startX) * eject,
-        startY + (0 - startY) * eject,
-        startZ + (0.12 - startZ) * eject,
+        pullX + (0 - pullX) * growT,
+        pullY + (0 - pullY) * growT,
+        pullZ + (0.12 - pullZ) * growT,
       );
-      cartGroup.scale.setScalar(startScale + (1 - startScale) * eject);
-      cartGroup.rotation.x = -Math.sin(eject * Math.PI) * 0.06;
-      cartGroup.rotation.z = Math.sin(eject * Math.PI) * 0.04;
+      cartGroup.scale.setScalar(startScale + (1 - startScale) * growT);
+      cartGroup.rotation.x = -Math.sin(growT * Math.PI) * 0.05;
+      cartGroup.rotation.z = Math.sin(growT * Math.PI) * 0.035;
 
       const floatY = Math.sin(t * 1.4) * 0.028;
       rootGroup.position.y = floatY;
