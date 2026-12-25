@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ExternalLink, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme, useScrollTopOnRoute } from '../hooks';
 import { cx } from '../utils';
@@ -142,10 +142,22 @@ export function Layout() {
             <span>与拼多多、任天堂无隶属关系</span>
             <span>价格以结算页为准</span>
           </div>
+          <div className="footer-col">
+            <strong>开源</strong>
+            <a href="https://github.com/alei37/cardradar" target="_blank" rel="noreferrer noopener">
+              GitHub 仓库 · 点个 star
+              <ExternalLink size={11} />
+            </a>
+            <span>代码 MIT 开源</span>
+            <a href="mailto:alei37@qq.com">侵权联系 alei37@qq.com</a>
+          </div>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} CardRadar · 开源项目（MIT）</span>
-          <span>游戏封面、简介与评分版权归各自权利人所有 · 数据来源 Nintendo eShop / Nlib / Metacritic</span>
+          <span>
+            游戏封面、简介与评分版权归各自权利人所有 · 数据来源 Nintendo eShop / Nlib / Metacritic · 如有侵权请邮件联系{' '}
+            <a href="mailto:alei37@qq.com">alei37@qq.com</a>，我们会尽快处理
+          </span>
         </div>
       </footer>
     </div>

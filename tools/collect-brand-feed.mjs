@@ -164,6 +164,8 @@ function delay(ms) {
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
+  const scrollArg = process.argv.find((arg) => arg.startsWith('--scrolls='));
+  const scrollPasses = Math.min(80, Math.max(1, Number(scrollArg?.split('=')[1]) || 12));
   const onlyGame = process.argv.find((value) => value.startsWith('--game='))?.split('=')[1] || null;
   const catalog = JSON.parse(await fs.readFile(CATALOG_PATH, 'utf8'));
   const matchers = buildMatchers(catalog.games ?? []);
@@ -264,7 +266,7 @@ async function main() {
     };
 
     await extract();
-    for (let index = 0; index < 12; index += 1) {
+    for (let index = 0; index < scrollPasses; index += 1) {
       await page.evaluate(() => window.scrollBy(0, 900));
       await delay(1300);
       await extract();

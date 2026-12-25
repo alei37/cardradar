@@ -1,4 +1,4 @@
-import { ArrowRight, Clock3, Database, History } from 'lucide-react';
+import { ArrowRight, Clock3, Database, Github, History, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   AboutRadarEmblem,
@@ -221,6 +221,68 @@ export function AboutPage() {
           <Link to="/catalog" className="button button-secondary">
             去挑一张卡带 <ArrowRight size={16} />
           </Link>
+        </div>
+      </section>
+
+      <section className="about-section">
+        <div className="about-two-col">
+          <div className="about-panel">
+            <span className="section-kicker">
+              <Github size={13} /> OPEN SOURCE
+            </span>
+            <h2>代码是开源的</h2>
+            <p className="about-panel-text">
+              CardRadar 的代码以 MIT 许可证开源在 GitHub。如果这个页面帮你省了比价的时间，欢迎去仓库点个 star，
+              这是对它最直接的鼓励。
+            </p>
+            <div className="about-hero-actions">
+              <a
+                className="button button-primary"
+                href="https://github.com/alei37/cardradar"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <Github size={16} /> 去 GitHub 点 star
+              </a>
+              <a
+                className="button button-ghost"
+                href="mailto:alei37@qq.com"
+              >
+                侵权联系 alei37@qq.com
+              </a>
+            </div>
+          </div>
+          <div className="about-panel about-panel-dark">
+            <span className="section-kicker">
+              <Mail size={13} /> CONTACT
+            </span>
+            <h2>版权与联系</h2>
+            <ul className="about-list about-list-dark">
+              <li>
+                <Mail size={16} />
+                <div>
+                  <strong>侵权处理</strong>
+                  <span>
+                    站内游戏封面、简介、截图与商标归各自权利人所有。若你认为本站内容侵犯了你的权利，请邮件至{' '}
+                    <a href="mailto:alei37@qq.com">alei37@qq.com</a>，说明具体页面与权利依据，我们会尽快核实并处理。
+                  </span>
+                </div>
+              </li>
+              <li>
+                <Github size={16} />
+                <div>
+                  <strong>问题与建议</strong>
+                  <span>
+                    数据错误、价格异常或功能建议，欢迎到{' '}
+                    <a href="https://github.com/alei37/cardradar/issues" target="_blank" rel="noreferrer noopener">
+                      GitHub Issues
+                    </a>{' '}
+                    提交，也可以直接发邮件。
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
     </div>

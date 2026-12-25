@@ -3514,6 +3514,23 @@ html[data-theme="light"] .text-button {
   color: var(--cream);
 }
 
+.about-panel-text {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.about-panel-dark a {
+  color: var(--yellow);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.about-panel-dark a:hover {
+  color: var(--cream);
+}
+
 .about-panel h2 {
   margin: 8px 0 0;
   font-family: var(--display);
@@ -3678,7 +3695,7 @@ html[data-theme="light"] .site-footer {
   margin: 0 auto;
   padding: 38px 24px 28px;
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, minmax(0, 0.6fr));
+  grid-template-columns: 1.3fr repeat(4, minmax(0, 0.62fr));
   gap: 30px;
 }
 
