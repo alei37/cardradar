@@ -326,6 +326,7 @@ function createFrontCoverTexture(
   titleZh: string,
   cardType: CardType,
   maxAnisotropy: number,
+  pendingArt = false,
 ): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
@@ -345,6 +346,14 @@ function createFrontCoverTexture(
 
   if (img && img.naturalWidth > 0) {
     drawSmartArtwork(ctx, img, 0, topOffset, canvas.width, canvas.height - topOffset - bottomReserve, 0.2);
+  } else if (pendingArt) {
+    // 封面图还在路上：用中性底色过渡，避免先闪一个和正式封面完全不同的画面，
+    // 看起来像"打开了另一个版本"。
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, '#23262d');
+    grad.addColorStop(1, '#15171c');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
   } else {
     const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
     grad.addColorStop(0, '#e60012');
@@ -1227,7 +1236,7 @@ export function SwitchStage3D({
     scene.add(rootGroup);
 
     const grainTex = createPlasticGrainTexture();
-    let frontTex = createFrontCoverTexture(null, titleZh, cardType, maxAnisotropy);
+    let frontTex = createFrontCoverTexture(null, titleZh, cardType, maxAnisotropy, Boolean(coverUrl));
     const spineTex = createSpineTexture(titleZh, cardType, maxAnisotropy);
     let backTex = createBackCoverTexture(null, titleZh, titleOriginal, publisher, releaseYear, titleId, cardType, maxAnisotropy);
     let cartLabelTex = createCartridgeLabelTexture(null, titleZh, titleId, cardType, maxAnisotropy);

@@ -142,6 +142,19 @@ const composed = args.plain
 
 const composedSmall = await sharp(composed).resize(380, 555, { fit: 'cover' }).webp({ quality: 78 }).toBuffer();
 
+// 顺带生成方形图标：卡带贴纸、盒背内嵌图都用它，如果还留着旧平台的原画，
+// 就会出现“封面换了、卡带贴纸还是旧图”的割裂感。
+const iconBuffer = await sharp(artBuffer)
+  .resize(512, 512, { fit: 'cover', position: 'attention' })
+  .modulate({ brightness: 1.02, saturation: 1.05 })
+  .sharpen({ sigma: 0.6 })
+  .webp({ quality: 88 })
+  .toBuffer();
+const iconHash = crypto.createHash('sha1').update(iconBuffer).digest('hex').slice(0, 10);
+const iconFile = `${slug}-icon-${iconHash}.webp`;
+await fs.writeFile(path.join(MEDIA_DIR, iconFile), iconBuffer);
+game.media = { ...game.media, icon: `/media/${iconFile}` };
+
 const coverPath = await writeCover(composed, '');
 const smallPath = await writeCover(composedSmall, '-small');
 
