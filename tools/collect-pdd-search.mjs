@@ -384,8 +384,10 @@ async function main() {
     };
   }
   await writeJsonAtomic(STATE_PATH, state);
+  const failedCount = targets.length - attempted.size;
   console.log(
-    `[pdd-search] 完成：尝试 ${attempted.size} 款，写入 ${observations.length} 条观察（${new Set(observations.map((item) => item.gameId)).size} 款游戏）`,
+    `[pdd-search] 完成：查询 ${targets.length} 款（失败/跳过 ${failedCount}），` +
+      `写入 ${observations.length} 条观察（${new Set(observations.map((item) => item.gameId)).size} 款游戏）`,
   );
 }
 
