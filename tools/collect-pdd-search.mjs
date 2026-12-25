@@ -283,7 +283,9 @@ async function main() {
   const state = await readJson(STATE_PATH, {});
   const now = Date.now();
   const cooldownMs = cooldownHours * 60 * 60 * 1000;
+  const emptyRetireMs = 7 * 24 * 60 * 60 * 1000;
   const candidates = [];
+  let retired = 0;
   for (const game of games) {
     if (onlyGame && game.slug !== onlyGame) continue;
     if (game.tracked === false) continue;
@@ -292,10 +294,18 @@ async function main() {
     const bucket = !liveGame || !liveGame.price?.finalPrice ? 0 : missing.length > 0 ? 1 : 2;
     const lastAttempt = Date.parse(state[game.slug]?.lastAttemptAt ?? '');
     if (!onlyGame && !force && Number.isFinite(lastAttempt) && now - lastAttempt < cooldownMs) continue;
-    candidates.push({ game, missing, bucket });
+    // 连续 N 轮搜索都匹配不到报价（限流已单独排除），说明这类长尾在普通店铺搜索里确实没有货，
+    // 降到慢车道：一周再碰一次，把有限的配额让给真正有货的游戏。
+    const emptyRuns = Number(state[game.slug]?.emptyRuns ?? 0);
+    if (!onlyGame && !force && emptyRuns >= 3 && Number.isFinite(lastAttempt) && now - lastAttempt < emptyRetireMs) {
+      retired += 1;
+      continue;
+    }
+    candidates.push({ game, missing, bucket, emptyRuns });
   }
-  candidates.sort((a, b) => a.bucket - b.bucket || compareGames(a, b));
+  candidates.sort((a, b) => a.bucket - b.bucket || a.emptyRuns - b.emptyRuns || compareGames(a, b));
   const targets = candidates.slice(0, limit);
+  if (retired > 0) console.log(`[pdd-search] 慢车道跳过 ${retired} 款（连续 3 轮无匹配，7 天内不再查询）`);
   if (targets.length === 0) {
     console.log('[pdd-search] 没有需要查询的游戏');
     return;
@@ -417,10 +427,12 @@ async function main() {
   for (const { game } of targets) {
     if (!attempted.has(game.slug)) continue;
     const previous = state[game.slug] ?? {};
+    const found = observations.some((item) => item.gameId === game.id);
     state[game.slug] = {
       ...previous,
       lastAttemptAt: timestamp,
-      lastFindingAt: observations.some((item) => item.gameId === game.id) ? timestamp : previous.lastFindingAt,
+      lastFindingAt: found ? timestamp : previous.lastFindingAt,
+      emptyRuns: found ? 0 : Number(previous.emptyRuns ?? 0) + 1,
     };
   }
   await writeJsonAtomic(STATE_PATH, state);
