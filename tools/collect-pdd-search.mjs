@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -18,6 +19,37 @@ const ASSISTANT_DIR = process.env.PDD_ASSISTANT_PATH
   ? path.resolve(process.env.PDD_ASSISTANT_PATH)
   : path.resolve(ROOT, '..', 'dsh-pdd-web-assistant');
 const ASSISTANT_ENTRY = path.join(ASSISTANT_DIR, 'lib', 'browser.js');
+const VERIFY_WINDOW_SCRIPT = path.join(ROOT, 'tools', 'pdd-verify-window.mjs');
+
+/**
+ * 撞到拼多多“安全验证”时，把用户叫过来：弹出桌面通知，并在主屏打开验证窗口。
+ * 验证必须由人点一次，这里不做任何自动破解。
+ */
+function openVerificationWindow(reason) {
+  const env = {
+    ...process.env,
+    DISPLAY: process.env.DISPLAY || ':0',
+  };
+  const passThrough = ['DISPLAY', 'XDG_RUNTIME_DIR', 'DBUS_SESSION_BUS_ADDRESS', 'PDD_WEB_DATA_DIR', 'PDD_WEB_CHROME', 'PDD_ASSISTANT_PATH'];
+  const envArgs = passThrough
+    .filter((key) => env[key])
+    .map((key) => `${key}=${env[key]}`);
+  // systemd-run 让窗口脱离采集用的 oneshot 单元，否则服务结束时窗口会被一起杀掉。
+  const unit = `cardradar-pdd-verify-${Date.now().toString().slice(-6)}`;
+  const child = spawn(
+    'systemd-run',
+    ['--user', '--collect', `--unit=${unit}`, '/usr/bin/env', ...envArgs, process.execPath, VERIFY_WINDOW_SCRIPT],
+    { detached: true, stdio: 'ignore', env },
+  );
+  let fellBack = false;
+  child.on('error', () => {
+    fellBack = true;
+    spawn(process.execPath, [VERIFY_WINDOW_SCRIPT], { detached: true, stdio: 'ignore', env }).unref();
+  });
+  child.unref();
+  console.warn(`[pdd-search] 需要人工完成安全验证：${reason}；已尝试在主屏打开验证窗口`);
+  if (fellBack) console.warn('[pdd-search] systemd-run 不可用，已用普通子进程兜底（窗口可能随本服务结束而关闭）');
+}
 const API_BASE = (process.env.CARD_API_URL || '').replace(/\/+$/, '');
 const INGEST_URL =
   process.env.CARD_INGEST_URL ||
@@ -284,6 +316,14 @@ async function main() {
     results = await session.searchBatch(requests, { headless: true });
   } finally {
     await session._closeBrowser().catch(() => {});
+  }
+
+  const verifyHit = results.find(
+    (result) => typeof result?.error === 'string' && result.error.includes('安全验证'),
+  );
+  if (verifyHit) {
+    // 验证一旦出现，同一批次后面全是同一道墙，直接收工，别把配额耗在家门口。
+    openVerificationWindow(`首个命中查询：${verifyHit.query}`);
   }
 
   const observations = [];

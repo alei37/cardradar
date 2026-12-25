@@ -125,6 +125,7 @@ INGEST_TOKEN=你的token node tools/collect-brand-feed.mjs
 补充采集：
 
 - `tools/collect-pdd-search.mjs` 通过普通店铺搜索结果补缺，过滤数字版、铁盒/空壳、周边、双版本错配等；按状态文件轮换，每天 09:10 / 12:10 / 15:10 / 18:10 由 `cardradar-pdd-price.timer` 自动执行（每次最多 20 款）。
+- **安全验证处理**：拼多多会用 `psnl_verification.html` 拦截搜索。采集器识别到验证页会立即停止本批，并通过 `systemd-run` 拉起 `tools/pdd-verify-window.mjs`：在主显示器弹桌面通知、打开可见的 Chrome 窗口停在验证页，人工点一次即恢复；验证通过后自动通知并关窗。全程不自动破解验证；限流（“系统繁忙”）不会触发这个窗口。
 - 同一个定时服务在采集后会运行 `tools/sync-eshop-prices.mjs`，同步任天堂官方 eShop 美服、港服、日服与英服价格：`data/eshop-nsuids.json` 由 `tools/build-eshop-nsuids.mjs` 从缓存 TitleDB 生成；汇率来自 `open.er-api.com` 的 CNY 表，按采集时汇率换算人民币仅用于跨区比较。服务端写入 `eshop_prices` 最新价与 `eshop_price_history` 按天历史。
 - `tools/monitor-new-games.mjs` 每日 07:40 检查拼多多百亿补贴新上架商品与 TitleDB 近期/预售条目，写入 `data/new-game-candidates.json`；人工确认后用 `tools/add-new-games.mjs` 加入目录。新游戏不会在未经审核时自动上线。
 
